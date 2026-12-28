@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { CHANNEL } from "@/lib/channel";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -6,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://tinh-luong-thue-vn.vercel.app/sitemap.xml",
+    sitemap: `${CHANNEL.siteUrl}/sitemap.xml`,
   };
 }

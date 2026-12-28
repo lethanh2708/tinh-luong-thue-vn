@@ -1,40 +1,34 @@
-# Tính Lương & Thuế VN
+# Tài Chính Thực Tế
 
-MVP website tiếng Việt: Gross → Net 2026, thuế hộ kinh doanh (NĐ 141/2026), lương tối thiểu vùng (NĐ 293/2025).
+Trang chính thức của kênh Tài Chính Thực Tế: công cụ tính lương và thuế miễn phí, thư viện video.
 
 ## Công cụ
 
-- `/` — Trang chủ
+- `/` — Trang chủ, máy tính Gross → Net
 - `/tinh-luong` — Gross → Net
-- `/thue-ho-kinh-doanh` — Ước tính thuế HKD
-- `/luong-toi-thieu` — Lương tối thiểu vùng I–IV
+- `/thue-ho-kinh-doanh` — Ước tính thuế hộ kinh doanh
+- `/luong-toi-thieu` — Lương tối thiểu vùng 2026 và 2027
+- `/video` — Thư viện video theo chủ đề
 
 ## Tech
 
 - Next.js App Router + TypeScript + Tailwind
-- Client components cho máy tính
-- Hằng số: lib/tax-2026.ts
-- app/sitemap.ts, app/robots.ts
-- AdSense placeholder: components/AdSlot.tsx
+- Máy tính chạy trên trình duyệt, không gửi số liệu người xem nhập
+- Số liệu và căn cứ pháp lý: `lib/legal.ts` (sửa tại đây khi quy định đổi)
+- `lib/tax-2026.ts` chỉ xuất lại từ `lib/legal.ts`
+- Kiểm thử: `npm test`
 
 ## Chạy local
 
 ```bash
-cd tinh-luong-thue-vn
 npm install
 npm run dev
 ```
-
-Mở http://localhost:3000
 
 Build: `npm run build` rồi `npm start`.
 
 ## Lưu ý
 
-- MVP Gross→Net: không áp trần BH (ghi rõ trên UI).
-- Thuế HKD là ước tính theo preset ngành.
-- Footer disclaimer trên mọi trang.
-
-## Repo
-
-Bước tiếp theo: push thủ công lên GitHub repo lethanh2708/tinh-luong-thue-vn
+- Kết quả chỉ để tham khảo.
+- Trần BHXH/BHYT = 20 × 2.530.000 = 50.600.000 đ/tháng (NĐ 161/2026).
+- Năm 2027 dùng lương tối thiểu NĐ 399/2026.

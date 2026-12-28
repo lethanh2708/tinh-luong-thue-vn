@@ -1,111 +1,174 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { formatPercent, formatVnd, parseVndInput } from "@/lib/format";
-import { calcHkdTax } from "@/lib/hkd";
+import { useEffect, useMemo, useState } from "react";
+import { YearSelect } from "@/components/YearSelect";
 import {
-  HKD_INDUSTRY_PRESETS,
-  HKD_REVENUE_THRESHOLDS,
-  type HkdIndustryId,
-} from "@/lib/tax-2026";
+  formatPercent,
+  formatVnd,
+  formatVndInput,
+  parseVndInput,
+} from "@/lib/format";
+import { calcHkdTax, resolveHkdGroup, type HkdMethod } from "@/lib/hkd";
+import { HKD_INDUSTRY_PRESETS, type HkdIndustryId } from "@/lib/tax-2026";
+import { defaultTaxYear, type TaxYear } from "@/lib/year";
 
 export function HkdCalculator() {
-  const [revenueRaw, setRevenueRaw] = useState("2000000000");
+  const [year, setYear] = useState<TaxYear>(2026);
+  const [revenueRaw, setRevenueRaw] = useState("2.000.000.000");
+  const [costsRaw, setCostsRaw] = useState("");
   const [industryId, setIndustryId] = useState<HkdIndustryId>(
     HKD_INDUSTRY_PRESETS[0].id
   );
+  const [method, setMethod] = useState<HkdMethod>("ty_le");
+
+  useEffect(() => {
+    setYear(defaultTaxYear());
+  }, []);
 
   const revenue = parseVndInput(revenueRaw);
+  const group = resolveHkdGroup(revenue, year);
   const result = useMemo(
-    () => calcHkdTax(revenue, industryId),
-    [revenue, industryId]
+    () =>
+      calcHkdTax({
+        revenue,
+        industryId,
+        year,
+        method,
+        costs: parseVndInput(costsRaw),
+      }),
+    [revenue, industryId, year, method, costsRaw]
   );
 
+  const needCosts = result.method === "thu_nhap";
+
   return (
-    <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2">
+    <div className="card space-y-6">
+      <YearSelect year={year} onChange={setYear} />
+
+      <label className="block space-y-1.5">
+        <span className="text-base font-medium text-ink">Doanh thu năm (đồng)</span>
+        <input
+          type="text"
+          inputMode="numeric"
+          value={revenueRaw}
+          onChange={(e) => setRevenueRaw(formatVndInput(e.target.value))}
+          className="field-input"
+          placeholder="Ví dụ: 2000000000"
+          autoComplete="off"
+        />
+      </label>
+
+      <label className="block space-y-1.5">
+        <span className="text-base font-medium text-ink">Nhóm ngành</span>
+        <select
+          value={industryId}
+          onChange={(e) => setIndustryId(e.target.value as HkdIndustryId)}
+          className="field-input"
+        >
+          {HKD_INDUSTRY_PRESETS.map((i) => (
+            <option key={i.id} value={i.id}>
+              {i.label} (GTGT{" "}
+              {i.gtgtExempt ? "không chịu" : formatPercent(i.gtgtRate, 1)} / TNCN{" "}
+              {formatPercent(i.tncnRate, 1)})
+            </option>
+          ))}
+        </select>
+      </label>
+
+      {group.canChooseMethod ? (
+        <fieldset className="space-y-2">
+          <legend className="text-base font-medium text-ink">Cách tính thuế TNCN</legend>
+          <label className="flex items-start gap-3 text-base">
+            <input
+              type="radio"
+              className="mt-1 h-5 w-5"
+              checked={method === "ty_le"}
+              onChange={() => setMethod("ty_le")}
+            />
+            <span>Tỷ lệ % ngành trên phần doanh thu vượt 1 tỷ</span>
+          </label>
+          <label className="flex items-start gap-3 text-base">
+            <input
+              type="radio"
+              className="mt-1 h-5 w-5"
+              checked={method === "thu_nhap"}
+              onChange={() => setMethod("thu_nhap")}
+            />
+            <span>Thu nhập (doanh thu − chi phí) × thuế suất</span>
+          </label>
+        </fieldset>
+      ) : null}
+
+      {needCosts ? (
         <label className="block space-y-1.5">
-          <span className="text-sm font-medium text-ink">Doanh thu năm (VND)</span>
+          <span className="text-base font-medium text-ink">
+            Chi phí hợp lệ trong năm (đồng)
+          </span>
           <input
             type="text"
             inputMode="numeric"
-            value={revenueRaw}
-            onChange={(e) => setRevenueRaw(e.target.value)}
-            className="w-full rounded-lg border border-ink/15 bg-white px-3 py-2.5 text-ink outline-none ring-accent focus:ring-2"
-            placeholder="VD: 2000000000"
+            value={costsRaw}
+            onChange={(e) => setCostsRaw(formatVndInput(e.target.value))}
+            className="field-input"
+            placeholder="Bắt buộc khi tính theo thu nhập"
+            autoComplete="off"
           />
         </label>
-        <label className="block space-y-1.5">
-          <span className="text-sm font-medium text-ink">Ngành (preset)</span>
-          <select
-            value={industryId}
-            onChange={(e) => setIndustryId(e.target.value as HkdIndustryId)}
-            className="w-full rounded-lg border border-ink/15 bg-white px-3 py-2.5 text-ink outline-none ring-accent focus:ring-2"
-          >
-            {HKD_INDUSTRY_PRESETS.map((i) => (
-              <option key={i.id} value={i.id}>
-                {i.label} (GTGT {formatPercent(i.gtgtRate, 1)} / TNCN{" "}
-                {formatPercent(i.tncnRate, 1)})
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
+      ) : null}
 
-      <p className="rounded-lg border border-ink/10 bg-cream-dark/40 px-3 py-2 text-xs leading-relaxed text-ink-muted">
-        <strong className="text-ink">Ước tính</strong> theo khung nhóm doanh thu và
-        tỷ lệ ngành kiểu NĐ 141/2026. Ngưỡng: ≤{" "}
-        {formatVnd(HKD_REVENUE_THRESHOLDS.exemptUpTo)} miễn GTGT+TNCN; rồi tới{" "}
-        {formatVnd(HKD_REVENUE_THRESHOLDS.group2UpTo)};{" "}
-        {formatVnd(HKD_REVENUE_THRESHOLDS.group3UpTo)}; trên nữa là nhóm còn lại.
-        Kết quả không thay thế kê khai / tư vấn thuế.
+      <p className="text-sm leading-relaxed text-ink-muted">
+        Số liệu bạn nhập chỉ tính trên trình duyệt, không gửi đi và không lưu lại.
       </p>
 
       <div className="grid gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-ink/10 bg-white/50 p-4 sm:col-span-1">
+        <div className="rounded-xl border border-ink/10 bg-cream p-4">
           <p className="text-sm text-ink-muted">Nhóm</p>
-          <p className="mt-1 text-sm font-semibold text-ink">{result.groupLabel}</p>
+          <p className="mt-1 text-base font-semibold text-ink">{result.groupLabel}</p>
         </div>
-        <div className="rounded-xl border border-ink/10 bg-white/50 p-4">
+        <div className="rounded-xl border border-ink/10 bg-cream p-4">
           <p className="text-sm text-ink-muted">GTGT ước tính</p>
           <p className="mt-1 text-xl font-semibold text-ink">{formatVnd(result.gtgt)}</p>
-          <p className="text-xs text-ink-muted">
-            {formatPercent(result.gtgtRate, 1)} doanh thu
-          </p>
         </div>
-        <div className="rounded-xl border border-accent/30 bg-white/70 p-4">
+        <div className="rounded-xl border border-gold/50 bg-cream p-4">
           <p className="text-sm text-ink-muted">Tổng thuế ước tính</p>
-          <p className="mt-1 text-xl font-semibold text-accent">
-            {formatVnd(result.total)}
-          </p>
-          <p className="text-xs text-ink-muted">
-            TNCN {formatVnd(result.tncn)} ({formatPercent(result.tncnRate, 1)})
-          </p>
+          <p className="mt-1 text-xl font-semibold text-ink">{formatVnd(result.total)}</p>
         </div>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-ink/10 bg-white/50">
-        <table className="w-full min-w-[300px] text-left text-sm">
+      <div className="overflow-x-auto rounded-xl border border-ink/10">
+        <table className="w-full min-w-[300px] text-left text-base">
           <tbody className="text-ink">
             <tr className="border-b border-ink/5">
               <td className="px-3 py-2">Doanh thu năm</td>
               <td className="px-3 py-2 text-right">{formatVnd(result.revenue)}</td>
             </tr>
             <tr className="border-b border-ink/5">
-              <td className="px-3 py-2">Ngành</td>
-              <td className="px-3 py-2 text-right">{result.industryLabel}</td>
+              <td className="px-3 py-2">Cách tính TNCN</td>
+              <td className="px-3 py-2 text-right">{result.methodLabel}</td>
             </tr>
             <tr className="border-b border-ink/5">
               <td className="px-3 py-2">GTGT</td>
               <td className="px-3 py-2 text-right">{formatVnd(result.gtgt)}</td>
             </tr>
             <tr className="border-b border-ink/5">
-              <td className="px-3 py-2">TNCN</td>
+              <td className="px-3 py-2">TNCN trước giảm</td>
+              <td className="px-3 py-2 text-right">
+                {formatVnd(result.tncnBeforeReduction)}
+              </td>
+            </tr>
+            <tr className="border-b border-ink/5">
+              <td className="px-3 py-2">Giảm 30% TNCN</td>
+              <td className="px-3 py-2 text-right">
+                −{formatVnd(result.tncnReduction)}
+              </td>
+            </tr>
+            <tr className="border-b border-ink/5">
+              <td className="px-3 py-2">TNCN phải nộp</td>
               <td className="px-3 py-2 text-right">{formatVnd(result.tncn)}</td>
             </tr>
             <tr>
               <td className="px-3 py-2 font-semibold">Tổng</td>
-              <td className="px-3 py-2 text-right font-semibold text-accent">
+              <td className="px-3 py-2 text-right font-semibold">
                 {formatVnd(result.total)}
               </td>
             </tr>
@@ -113,7 +176,10 @@ export function HkdCalculator() {
         </table>
       </div>
 
-      <p className="text-xs leading-relaxed text-ink-muted">{result.note}</p>
+      <p className="text-sm leading-relaxed text-ink-muted">{result.note}</p>
+      <p className="text-sm leading-relaxed text-ink-muted">
+        Kết quả chỉ mang tính tham khảo, không thay thế kê khai chính thức.
+      </p>
     </div>
   );
 }

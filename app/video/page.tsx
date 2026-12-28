@@ -1,0 +1,28 @@
+import type { Metadata } from "next";
+import { FollowButtons } from "@/components/FollowButtons";
+import { VideoLibrary } from "@/components/VideoLibrary";
+import { CHANNEL } from "@/lib/channel";
+
+export const metadata: Metadata = {
+  title: "Thư viện video",
+  description:
+    `Video công khai của ${CHANNEL.name}, nhóm theo chủ đề thuế, lương, bảo hiểm, nhà đất và đời sống.`,
+};
+
+export default function VideoPage() {
+  return (
+    <div className="space-y-6">
+      <header className="space-y-3">
+        <h1 className="text-3xl font-semibold tracking-tight text-ink">
+          Thư viện video
+        </h1>
+        <p className="text-lg leading-relaxed text-ink-muted">
+          Các video công khai mới của {CHANNEL.name}, nhóm theo chủ đề. Bấm vào
+          từng video để xem trên YouTube.
+        </p>
+        <FollowButtons />
+      </header>
+      <VideoLibrary />
+    </div>
+  );
+}

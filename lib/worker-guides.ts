@@ -21,7 +21,8 @@ export type WorkerGuide = {
   deadlines: string[];
   mistakes: string[];
   citations: string[];
-  videoIds: string[];
+  /** Video hướng dẫn riêng, gắn sau khi kênh làm xong. Hiện chưa hiện trên trang. */
+  guideVideoId: string | null;
   relatedHref?: { href: string; label: string };
   officialLinks?: { href: string; label: string }[];
   note?: string;
@@ -65,7 +66,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       CITATIONS.dependentIncome,
       "Nghị định 253/2026/NĐ-CP Điều 47 về đối tượng người phụ thuộc",
     ],
-    videoIds: ["E8N5SWPYXHA"],
+    guideVideoId: null,
     officialLinks: [
       { href: "https://www.gdt.gov.vn", label: "Cổng thông tin của cơ quan thuế" },
     ],
@@ -107,7 +108,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       CITATIONS.otherDeductions,
       CITATIONS.familyDeduction,
     ],
-    videoIds: ["3dOfUxD6Bec", "p3jR-BwT7Hk"],
+    guideVideoId: null,
     relatedHref: { href: "/tinh-luong", label: "Mở máy tính lương và quyết toán" },
     officialLinks: [
       { href: "https://www.gdt.gov.vn", label: "Cổng thông tin của cơ quan thuế" },
@@ -148,7 +149,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       CITATIONS.bhxhRates,
       CITATIONS.bhxhBhytCeiling,
     ],
-    videoIds: ["6fbuzgsiPl0"],
+    guideVideoId: null,
     officialLinks: [
       {
         href: "https://baohiemxahoi.gov.vn",
@@ -185,8 +186,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       "Nhờ người lạ làm hồ sơ và đưa giấy tờ gốc, mật khẩu.",
     ],
     citations: [CITATIONS.bhxhLumpSum],
-    videoIds: [],
-    note: "Trong 60 video mới nhất của kênh chưa có video riêng về hưởng bảo hiểm xã hội một lần.",
+    guideVideoId: null,
     officialLinks: [
       {
         href: "https://baohiemxahoi.gov.vn",
@@ -230,8 +230,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       `Mức hưởng hằng tháng bằng ${WORKER_FIGURES.unemploymentRate * 100}% bình quân tiền lương đóng bảo hiểm thất nghiệp của 6 tháng gần nhất, tối đa ${WORKER_FIGURES.unemploymentCapMultiple} lần lương tối thiểu vùng.`,
       CITATIONS.minWage2027,
     ],
-    videoIds: [],
-    note: "Trong 60 video mới nhất chưa có video riêng về trợ cấp thất nghiệp. Video “Trợ cấp mất việc” nói về khoản công ty trả khi mất việc, khác với trợ cấp thất nghiệp.",
+    guideVideoId: null,
     officialLinks: [
       {
         href: "https://baohiemxahoi.gov.vn",
@@ -269,7 +268,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       "Đưa ảnh thẻ và giấy tờ cho người lạ trên mạng.",
     ],
     citations: [CITATIONS.bhytContinuous, CITATIONS.bhytRates],
-    videoIds: ["y4qzDNq0bYE"],
+    guideVideoId: null,
     officialLinks: [
       {
         href: "https://baohiemxahoi.gov.vn",
@@ -307,7 +306,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       "Nghỉ ngang rồi nghĩ mình vẫn phải bồi thường như khi đã ký hợp đồng chính thức. Trong thử việc, luật cho mỗi bên hủy mà không phải bồi thường.",
     ],
     citations: [CITATIONS.labourProbation],
-    videoIds: ["baZ6Xs6KTnc"],
+    guideVideoId: null,
   },
   {
     slug: "phep-nam",
@@ -339,8 +338,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       "Nhầm phép năm với ngày nghỉ lễ.",
     ],
     citations: [CITATIONS.labourLeave, CITATIONS.labourEndPay],
-    videoIds: [],
-    note: "Trong 60 video mới nhất chưa có video riêng về phép năm.",
+    guideVideoId: null,
   },
   {
     slug: "tang-ca",
@@ -371,7 +369,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       "Nhầm tiền làm thêm ngày lễ với tiền lương của chính ngày lễ.",
     ],
     citations: [CITATIONS.labourOvertime, CITATIONS.labourLatePay],
-    videoIds: ["0j5jO2J1OHg"],
+    guideVideoId: null,
   },
   {
     slug: "cong-ty-cham-tra-luong",
@@ -404,7 +402,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       "Ký giấy đã nhận đủ lương khi thực tế chưa nhận.",
     ],
     citations: [CITATIONS.labourLatePay, CITATIONS.labourNotice],
-    videoIds: ["pZmd-05smZg", "ZrcIUqMeYqY", "PKc1lqtkCBg"],
+    guideVideoId: null,
   },
   {
     slug: "thuong-tet-thang-13",
@@ -435,7 +433,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       "Nhầm tiền thưởng với tiền lương tháng cuối.",
     ],
     citations: [CITATIONS.labourBonus],
-    videoIds: ["U2SSW6TP3F4", "3mxsVY3KFYA", "nrV6tA-p_0w"],
+    guideVideoId: null,
   },
   {
     slug: "nghi-viec-dung-luat",
@@ -474,7 +472,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       CITATIONS.labourLeave,
       CITATIONS.labourSeverance,
     ],
-    videoIds: ["OK47gmV93F0", "2sjle_id55M"],
+    guideVideoId: null,
   },
   {
     slug: "sa-thai-ep-nghi-trai-luat",
@@ -505,7 +503,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       "Nhầm trợ cấp thôi việc với khoản bồi thường khi công ty cho nghỉ trái luật.",
     ],
     citations: [CITATIONS.labourWrongfulEnd, CITATIONS.labourSeverance],
-    videoIds: ["2eiwY-TOYpY"],
+    guideVideoId: null,
     note: "Trang này không tính sẵn số tiền bồi thường cho từng người, vì còn tùy việc người lao động có muốn trở lại làm việc hay không và các khoản đã nhận.",
   },
   {
@@ -540,8 +538,8 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       "Nhờ người lạ làm hồ sơ và giao giấy tờ gốc.",
     ],
     citations: [CITATIONS.accidentReport2027],
-    videoIds: [],
-    note: "Trong 60 video mới nhất chưa có video về tai nạn lao động. Các bước cấp cứu và giữ giấy tờ là việc nên làm ngay; phần quyền tự báo chỉ ghi theo luật có hiệu lực từ 01/03/2027.",
+    guideVideoId: null,
+    note: "Các bước cấp cứu và giữ giấy tờ là việc nên làm ngay. Quyền tự báo chỉ ghi theo luật có hiệu lực từ 01/03/2027.",
   },
   {
     slug: "doi-can-cuoc-het-han",
@@ -573,7 +571,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       "Nghĩ tiền trong tài khoản mất khi giao dịch bị tạm dừng. Thông tư nói tạm dừng giao dịch, không nói tiền bị xóa.",
     ],
     citations: [CITATIONS.idCardRenew, CITATIONS.bankIdExpiry],
-    videoIds: ["0nNIuaaXKkk"],
+    guideVideoId: null,
     officialLinks: [
       {
         href: "https://dichvucong.gov.vn",
@@ -610,8 +608,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       "Nhận nợ hoặc chuyển tiền khi bị đòi một khoản vay không rõ nguồn gốc.",
     ],
     citations: [CITATIONS.cicLookup],
-    videoIds: ["PdPm8wmG0uU"],
-    note: "Video gắn kèm nói về việc lộ ảnh căn cước rồi bị đòi nợ chưa từng vay. Đây là tình huống liên quan, không phải video hướng dẫn từng bước tra CIC.",
+    guideVideoId: null,
     officialLinks: [
       { href: "https://cic.gov.vn", label: "Trang của Trung tâm Thông tin tín dụng Quốc gia" },
     ],
@@ -651,7 +648,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       CITATIONS.housingLease,
       "Bộ luật Dân sự 91/2015/QH13 Điều 479 và Điều 482 về nghĩa vụ của bên thuê",
     ],
-    videoIds: ["jHJulYcwK2k", "KkXb2W5cbH0"],
+    guideVideoId: null,
   },
 ];
 

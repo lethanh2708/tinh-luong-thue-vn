@@ -88,7 +88,7 @@ export default function HomePage() {
 
       <section className="space-y-4">
         <div className="flex items-end justify-between gap-3">
-          <h2 className="text-2xl font-semibold text-ink">Video mới</h2>
+          <h2 className="text-2xl font-semibold text-ink">Video của kênh</h2>
           <Link href="/video" className="text-base font-medium text-accent underline-offset-4 hover:underline">
             Xem tất cả
           </Link>
@@ -101,7 +101,10 @@ export default function HomePage() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-semibold text-ink">Video dài đáng xem</h2>
+        <h2 className="text-2xl font-semibold text-ink">Video dài của kênh</h2>
+        <p className="text-lg text-ink-muted">
+          Đây là video câu chuyện của kênh, không phải bài hướng dẫn từng bước.
+        </p>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((video) => (
             <VideoCard key={video.id} video={video} />

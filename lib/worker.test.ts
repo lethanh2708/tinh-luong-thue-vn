@@ -3,11 +3,9 @@ import { GUIDE_ACTIONS } from "./guide-actions";
 import { STEP_SCENES } from "./step-scenes";
 import { GUIDE_FACTS } from "./guide-facts";
 import { foldVi, searchGuides } from "./guide-search";
-import { ALL_VIDEOS } from "./videos";
 import { WORKER_CALENDAR } from "./worker-calendar";
 import { GUIDE_GROUPS, WORKER_GUIDES } from "./worker-guides";
 
-const ids = new Set(ALL_VIDEOS.map((v) => v.id));
 const slugs = new Set(WORKER_GUIDES.map((g) => g.slug));
 
 describe("góc người đi làm", () => {
@@ -22,9 +20,7 @@ describe("góc người đi làm", () => {
       expect(guide.deadlines.length).toBeGreaterThan(0);
       expect(guide.mistakes.length).toBeGreaterThan(0);
       expect(guide.citations.length).toBeGreaterThan(0);
-      for (const id of guide.videoIds) {
-        expect(ids.has(id)).toBe(true);
-      }
+      expect(guide.guideVideoId).toBeNull();
     }
   });
 

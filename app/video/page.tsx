@@ -17,8 +17,9 @@ export default function VideoPage() {
           Thư viện video
         </h1>
         <p className="text-lg leading-relaxed text-ink-muted">
-          Các video công khai mới của {CHANNEL.name}, nhóm theo chủ đề. Bấm vào
-          từng video để xem trên YouTube.
+          Các video công khai của {CHANNEL.name}, nhóm theo chủ đề. Đây là video
+          câu chuyện của kênh, không phải bài hướng dẫn từng bước. Bấm vào từng
+          video để xem trên YouTube.
         </p>
         <FollowButtons />
       </header>

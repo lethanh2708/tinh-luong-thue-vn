@@ -1,16 +1,11 @@
 import Link from "next/link";
-import { ChannelVideoEmbed } from "@/components/ChannelVideoEmbed";
 import { StepPicture } from "@/components/StepPicture";
 import { GUIDE_ACTIONS } from "@/lib/guide-actions";
 import { GUIDE_FACTS } from "@/lib/guide-facts";
 import { GUIDE_DISCLAIMER_VI } from "@/lib/legal";
 import { GUIDE_UPDATED_ON, type WorkerGuide } from "@/lib/worker-guides";
-import { ALL_VIDEOS } from "@/lib/videos";
 
 export function WorkerGuideView({ guide }: { guide: WorkerGuide }) {
-  const videos = guide.videoIds
-    .map((id) => ALL_VIDEOS.find((v) => v.id === id))
-    .filter((v) => v !== undefined);
   const facts = GUIDE_FACTS[guide.slug];
 
   return (
@@ -130,24 +125,9 @@ export function WorkerGuideView({ guide }: { guide: WorkerGuide }) {
         </section>
       ) : null}
 
-      <section className="space-y-3">
-        <h2 className="text-2xl font-semibold text-ink">Video của kênh</h2>
-        {videos.length ? (
-          <div className="grid gap-4">
-            {videos.map((video) => (
-              <ChannelVideoEmbed key={video.id} video={video} />
-            ))}
-          </div>
-        ) : (
-          <p className="text-lg text-ink-muted">
-            {guide.note ??
-              "Trong danh sách video mới nhất của kênh chưa có video khớp chủ đề này."}
-          </p>
-        )}
-        {videos.length && guide.note ? (
-          <p className="text-lg text-ink-muted">{guide.note}</p>
-        ) : null}
-      </section>
+      {guide.note ? (
+        <p className="text-lg leading-relaxed text-ink-muted">{guide.note}</p>
+      ) : null}
 
       <section className="space-y-2">
         <h2 className="text-2xl font-semibold text-ink">Căn cứ</h2>

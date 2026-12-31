@@ -1,25 +1,6 @@
 import Link from "next/link";
+import { TopicIcon } from "@/components/TopicIcon";
 import { WORKER_GUIDES } from "@/lib/worker-guides";
-
-const ICONS: Record<string, string> = {
-  "dang-ky-nguoi-phu-thuoc": "👨‍👩‍👧",
-  "quyet-toan-thue-tncn": "🧾",
-  "xem-qua-trinh-dong-bhxh": "📒",
-  "rut-bhxh-mot-lan": "📤",
-  "tro-cap-that-nghiep": "🧭",
-  "quyen-loi-bhyt": "🏥",
-  "thu-viec": "📝",
-  "phep-nam": "🌴",
-  "tang-ca": "⏱️",
-  "cong-ty-cham-tra-luong": "💵",
-  "thuong-tet-thang-13": "🎁",
-  "nghi-viec-dung-luat": "🚪",
-  "sa-thai-ep-nghi-trai-luat": "⚖️",
-  "tai-nan-lao-dong": "🦺",
-  "doi-can-cuoc-het-han": "🪪",
-  "tra-no-xau-cic": "🔎",
-  "doi-lai-coc-thue-tro": "🏠",
-};
 
 const SHORT: Record<string, string> = {
   "dang-ky-nguoi-phu-thuoc": "Người phụ thuộc",
@@ -41,6 +22,9 @@ const SHORT: Record<string, string> = {
   "doi-lai-coc-thue-tro": "Đòi tiền cọc",
 };
 
+const tileClass =
+  "flex min-h-[8.5rem] flex-col items-center justify-center gap-3 rounded-2xl border-2 border-gold bg-paper px-3 py-4 text-center shadow-card";
+
 export function TopicTiles() {
   return (
     <section className="space-y-3" aria-labelledby="topic-tiles-title">
@@ -50,13 +34,8 @@ export function TopicTiles() {
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {WORKER_GUIDES.map((guide) => (
           <li key={guide.slug}>
-            <Link
-              href={`/goc-nguoi-di-lam/${guide.slug}`}
-              className="flex min-h-[7.5rem] flex-col items-center justify-center gap-2 rounded-2xl border-2 border-ink bg-gold px-3 py-4 text-center shadow-card"
-            >
-              <span className="text-4xl leading-none" aria-hidden="true">
-                {ICONS[guide.slug] ?? "📌"}
-              </span>
+            <Link href={`/goc-nguoi-di-lam/${guide.slug}`} className={tileClass}>
+              <TopicIcon name={guide.slug} />
               <span className="text-lg font-semibold leading-snug text-ink">
                 {SHORT[guide.slug] ?? guide.title}
               </span>
@@ -64,14 +43,9 @@ export function TopicTiles() {
           </li>
         ))}
         <li>
-          <Link
-            href="/lich-viec-can-lam"
-            className="flex min-h-[7.5rem] flex-col items-center justify-center gap-2 rounded-2xl border-2 border-ink bg-ink px-3 py-4 text-center"
-          >
-            <span className="text-4xl leading-none" aria-hidden="true">
-              📅
-            </span>
-            <span className="text-lg font-semibold leading-snug text-gold">
+          <Link href="/lich-viec-can-lam" className={tileClass}>
+            <TopicIcon name="lich" />
+            <span className="text-lg font-semibold leading-snug text-ink">
               Lịch cả năm
             </span>
           </Link>

@@ -3,6 +3,7 @@ import { GUIDE_ACTIONS } from "./guide-actions";
 import { STEP_SCENES } from "./step-scenes";
 import { GUIDE_FACTS } from "./guide-facts";
 import { foldVi, searchGuides } from "./guide-search";
+import { ALL_VIDEOS, HIDDEN_VIDEO_IDS } from "./videos";
 import { WORKER_CALENDAR } from "./worker-calendar";
 import { GUIDE_GROUPS, WORKER_GUIDES } from "./worker-guides";
 
@@ -53,7 +54,28 @@ describe("góc người đi làm", () => {
       expect(STEP_SCENES[guide.slug]).toHaveLength(guide.steps.length);
       for (const scene of STEP_SCENES[guide.slug] ?? []) {
         expect(scene.alt.length).toBeGreaterThan(12);
+        const drawn = JSON.stringify(scene.draw);
+        expect(drawn).not.toMatch(/Ghi số thật|Đọc kỹ|Giấy tờ điều kiện|Các khoản khác|Giấy tờ đang có|có thể khác/);
+        expect(drawn.toLowerCase()).not.toContain("chuyển khoản");
+        if (scene.draw.kind === "phone") {
+          expect(scene.draw.sourceUrl.startsWith("https://")).toBe(true);
+        }
+        if (scene.draw.kind === "form") {
+          for (const field of scene.draw.fields) {
+            expect(field.value).not.toMatch(/^(Ghi số thật|Đọc kỹ|Số tiền|Tên việc)$/);
+          }
+        }
       }
     }
+  });
+
+  it("ẩn hai video có chữ chuyển khoản khỏi danh sách trên trang", () => {
+    expect(HIDDEN_VIDEO_IDS).toEqual(["0nNIuaaXKkk", "vf2mg_M9Q4M"]);
+    expect(ALL_VIDEOS.some((video) => video.title.toLowerCase().includes("chuyển khoản"))).toBe(
+      false
+    );
+    expect(ALL_VIDEOS.some((video) => HIDDEN_VIDEO_IDS.includes(video.id as (typeof HIDDEN_VIDEO_IDS)[number]))).toBe(
+      false
+    );
   });
 });

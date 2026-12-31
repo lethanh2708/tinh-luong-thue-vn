@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FollowButtons } from "@/components/FollowButtons";
 import { CHANNEL } from "@/lib/channel";
+import { canonical } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Liên hệ",
   description:
     `Liên hệ ${CHANNEL.name} qua trang Facebook.`,
+  ...canonical("/lien-he"),
 };
 
 export default function LienHePage() {

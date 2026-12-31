@@ -3,11 +3,13 @@ import Link from "next/link";
 import { AdSlot } from "@/components/AdSlot";
 import { GrossNetCalculator } from "@/components/GrossNetCalculator";
 import { LEGAL_CHECKED_ON } from "@/lib/legal";
+import { canonical } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Tính lương Gross sang Net",
   description:
     "Công cụ tính lương Gross sang Net: BHXH, BHYT, BHTN, giảm trừ gia cảnh và thuế TNCN 5 bậc cho năm 2026 và 2027.",
+  ...canonical("/tinh-luong"),
 };
 
 export default function TinhLuongPage() {

@@ -40,36 +40,33 @@ export function CookieNotice() {
     <div
       role="dialog"
       aria-labelledby="cookie-title"
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-gold/40 bg-ink px-4 py-4 text-white shadow-card"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-gold/40 bg-ink px-3 py-2 text-white shadow-card sm:px-4 sm:py-4"
     >
-      <div className="mx-auto flex max-w-5xl flex-col gap-3">
-        <p id="cookie-title" className="text-lg font-semibold text-gold">
+      <div className="mx-auto flex max-w-5xl flex-col gap-2 sm:gap-3">
+        <p id="cookie-title" className="text-base font-semibold text-gold sm:text-lg">
           Cookie đo lường và quảng cáo
         </p>
-        <p className="text-base leading-relaxed text-white/85">
-          Trang chỉ bật thống kê lượt xem và mã quảng cáo nếu bạn đồng ý. Việc
-          theo dõi trang để đo lường hoặc quảng cáo có thể là dữ liệu theo dõi
-          hành vi. Số liệu bạn nhập vào máy tính không được gửi đi. Im lặng
-          không được coi là đồng ý. Xem{" "}
+        <p className="text-sm leading-snug text-white/85 sm:text-base sm:leading-relaxed">
+          Thống kê và quảng cáo chỉ bật khi bạn đồng ý. Số liệu máy tính không
+          gửi đi. Im lặng không phải là đồng ý.{" "}
           <Link href="/chinh-sach-bao-mat" className="text-gold underline">
-            chính sách bảo mật
+            Chính sách bảo mật
           </Link>
-          .
         </p>
-        <div className="flex flex-col gap-2 sm:flex-row">
+        <div className="flex flex-row gap-2">
           <button
             type="button"
-            className="rounded-xl bg-gold px-4 py-3 text-base font-semibold text-ink"
+            className="min-h-11 flex-1 rounded-xl bg-gold px-3 py-2 text-sm font-semibold text-ink sm:px-4 sm:py-3 sm:text-base"
             onClick={() => save("optional")}
           >
-            Đồng ý đo lường và quảng cáo
+            Đồng ý
           </button>
           <button
             type="button"
-            className="rounded-xl border border-white/40 px-4 py-3 text-base font-semibold text-white"
+            className="min-h-11 flex-1 rounded-xl border border-white/40 px-3 py-2 text-sm font-semibold text-white sm:px-4 sm:py-3 sm:text-base"
             onClick={() => save("necessary")}
           >
-            Chỉ dùng các phần cần thiết
+            Chỉ phần cần thiết
           </button>
         </div>
       </div>
@@ -81,7 +78,7 @@ export function CookieSettingsButton() {
   return (
     <button
       type="button"
-      className="text-white underline-offset-4 hover:text-gold hover:underline"
+      className="inline-flex min-h-11 items-center text-gold underline underline-offset-4 hover:text-white"
       onClick={() => window.dispatchEvent(new Event("tctt-open-cookie"))}
     >
       Tùy chọn cookie

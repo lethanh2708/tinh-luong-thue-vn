@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { AdSlot } from "@/components/AdSlot";
 import { MinWageTable } from "@/components/MinWageTable";
 import { CITATIONS, LEGAL_CHECKED_ON } from "@/lib/legal";
+import { canonical } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Lương tối thiểu vùng 2026 và 2027",
+  title: "Lương tối thiểu vùng",
   description:
     "Bảng lương tối thiểu vùng I–IV năm 2026 (NĐ 293/2025) và năm 2027 (NĐ 399/2026), mức tháng và giờ.",
+  ...canonical("/luong-toi-thieu"),
 };
 
 export default function LuongToiThieuPage() {

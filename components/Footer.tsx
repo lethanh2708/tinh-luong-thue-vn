@@ -37,7 +37,7 @@ export function Footer() {
           quan nhà nước, không cấp giấy tờ và không làm hồ sơ thay bạn. Liên hệ:{" "}
           <a
             href={CHANNEL.facebook}
-            className="text-gold underline-offset-4 hover:underline"
+            className="inline-flex min-h-11 items-center text-gold underline underline-offset-4 hover:text-white"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -46,12 +46,12 @@ export function Footer() {
           .
         </p>
         <FollowButtons compact />
-        <nav className="flex flex-wrap gap-x-4 gap-y-2 text-base">
+        <nav className="flex flex-wrap gap-x-4 gap-y-1 text-base">
           {footerLinks.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="text-white underline-offset-4 hover:text-gold hover:underline"
+              className="inline-flex min-h-11 items-center text-gold underline underline-offset-4 hover:text-white"
             >
               {l.label}
             </Link>

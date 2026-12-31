@@ -8,11 +8,13 @@ import {
   VERIFICATION_NOTES,
 } from "@/lib/legal";
 import { formatPercent } from "@/lib/format";
+import { canonical } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Thuế hộ kinh doanh: nhóm doanh thu và ngành",
   description:
     "Giải thích thuế hộ kinh doanh: ngưỡng 1 tỷ, cách tỷ lệ hoặc thu nhập năm 2026–2027, giảm 30% TNCN theo NĐ 398/2026.",
+  ...canonical("/huong-dan/thue-ho-kinh-doanh-2026"),
 };
 
 export default function ThueHkdGuidePage() {

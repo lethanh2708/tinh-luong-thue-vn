@@ -8,6 +8,7 @@ import { TopicTiles } from "@/components/TopicTiles";
 import { VideoCard } from "@/components/VideoCard";
 import { CHANNEL } from "@/lib/channel";
 import { LEGAL_CHECKED_ON } from "@/lib/legal";
+import { canonical } from "@/lib/seo";
 import { featuredVideos, latestVideos } from "@/lib/videos";
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     absolute: `${CHANNEL.name} — tính lương Gross sang Net và thuế TNCN`,
   },
   description: `Tính lương Gross sang Net, thuế TNCN 5 bậc, bảo hiểm và giảm trừ gia cảnh. Công cụ miễn phí của ${CHANNEL.name}.`,
+  ...canonical("/"),
 };
 
 const otherTools = [

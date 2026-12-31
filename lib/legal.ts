@@ -105,6 +105,18 @@ export const WORKER_FIGURES = {
   endContractPayMaxDays: 30,
   bhytGapDays: 90,
   cicNegativeYears: 5,
+  probationCollegeDays: 60,
+  probationMidDays: 30,
+  probationOtherWorkingDays: 6,
+  leaveHeavyDays: 14,
+  leaveVeryHeavyDays: 16,
+  leaveBonusEveryYears: 5,
+  leaveBonusDays: 1,
+  overtimeNightExtra: 0.3,
+  overtimeNightOtExtra: 0.2,
+  wrongfulEndMinMonths: 2,
+  lumpSumPensionMinYears: 15,
+  idRenewAges: [14, 25, 40, 60],
 } as const;
 
 export const VERIFICATION_NOTES = {

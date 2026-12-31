@@ -3,11 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { FollowButtons } from "@/components/FollowButtons";
 import { CHANNEL } from "@/lib/channel";
+import { canonical } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Giới thiệu",
   description:
     `Giới thiệu ${CHANNEL.name} và các công cụ miễn phí trên trang này.`,
+  ...canonical("/gioi-thieu"),
 };
 
 const tools = [

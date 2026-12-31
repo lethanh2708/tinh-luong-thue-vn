@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { FollowButtons } from "@/components/FollowButtons";
 import { VideoLibrary } from "@/components/VideoLibrary";
 import { CHANNEL } from "@/lib/channel";
+import { canonical } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Thư viện video",
   description:
     `Video công khai của ${CHANNEL.name}, nhóm theo chủ đề thuế, lương, bảo hiểm, nhà đất và đời sống.`,
+  ...canonical("/video"),
 };
 
 export default function VideoPage() {

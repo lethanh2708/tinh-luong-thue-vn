@@ -2,7 +2,7 @@ import { FOLLOW_LINKS } from "@/lib/channel";
 
 const styles: Record<(typeof FOLLOW_LINKS)[number]["id"], string> = {
   youtube: "bg-label-red text-white hover:opacity-90",
-  facebook: "bg-[#1877F2] text-white hover:opacity-90",
+  facebook: "bg-[#0D65D9] text-white hover:opacity-90",
   tiktok: "border border-gold bg-ink text-gold hover:opacity-90",
 };
 

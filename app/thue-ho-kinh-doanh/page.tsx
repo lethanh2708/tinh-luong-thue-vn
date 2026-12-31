@@ -3,11 +3,13 @@ import Link from "next/link";
 import { AdSlot } from "@/components/AdSlot";
 import { HkdCalculator } from "@/components/HkdCalculator";
 import { CITATIONS, LEGAL_CHECKED_ON } from "@/lib/legal";
+import { canonical } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Thuế hộ kinh doanh",
   description:
     "Ước tính GTGT và TNCN hộ kinh doanh theo doanh thu năm: ngưỡng 1 tỷ, cách tỷ lệ hoặc thu nhập, giảm 30% TNCN năm 2026–2027.",
+  ...canonical("/thue-ho-kinh-doanh"),
 };
 
 export default function ThueHkdPage() {

@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CHANNEL } from "@/lib/channel";
 import { CITATIONS, LEGAL_CHECKED_ON } from "@/lib/legal";
+import { canonical } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Chính sách bảo mật",
   description: `Chính sách bảo mật của ${CHANNEL.name}: máy tính không gửi số liệu, cookie đo lường và quảng cáo chỉ bật khi bạn đồng ý.`,
+  ...canonical("/chinh-sach-bao-mat"),
 };
 
 export default function ChinhSachBaoMatPage() {

@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CHANNEL } from "@/lib/channel";
 import { GUIDE_DISCLAIMER_VI } from "@/lib/legal";
+import { canonical } from "@/lib/seo";
 import { CALENDAR_UPDATED_ON, WORKER_CALENDAR } from "@/lib/worker-calendar";
 
 export const metadata: Metadata = {
   title: "Lịch việc cần làm cả năm",
   description: `Lịch theo tháng các hạn thuế, bảo hiểm và việc người đi làm nên nhớ. Thông tin chung của ${CHANNEL.name}.`,
+  ...canonical("/lich-viec-can-lam"),
 };
 
 export default function WorkerCalendarPage() {

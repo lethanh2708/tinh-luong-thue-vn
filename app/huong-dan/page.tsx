@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CHANNEL } from "@/lib/channel";
+import { canonical } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Hướng dẫn",
   description: `Hướng dẫn tính lương net, thuế TNCN và thuế hộ kinh doanh trên trang ${CHANNEL.name}.`,
+  ...canonical("/huong-dan"),
 };
 
 const guides = [

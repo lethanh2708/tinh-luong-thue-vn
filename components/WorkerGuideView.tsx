@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { GuideVideoSlot } from "@/components/GuideVideoSlot";
 import { StepPicture } from "@/components/StepPicture";
 import { GUIDE_ACTIONS } from "@/lib/guide-actions";
 import { GUIDE_FACTS } from "@/lib/guide-facts";
@@ -44,6 +45,8 @@ export function WorkerGuideView({ guide }: { guide: WorkerGuide }) {
           </dl>
         </section>
       ) : null}
+
+      <GuideVideoSlot videoId={guide.guideVideoId} />
 
       <section className="space-y-6">
         <h2 className="text-2xl font-semibold text-ink">Làm từng bước</h2>

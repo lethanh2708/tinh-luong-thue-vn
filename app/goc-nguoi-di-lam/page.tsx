@@ -4,11 +4,13 @@ import { GuideSearch } from "@/components/GuideSearch";
 import { TopicTiles } from "@/components/TopicTiles";
 import { CHANNEL } from "@/lib/channel";
 import { GUIDE_DISCLAIMER_VI, LEGAL_CHECKED_ON } from "@/lib/legal";
+import { canonical } from "@/lib/seo";
 import { GUIDE_GROUPS, guidesByGroup } from "@/lib/worker-guides";
 
 export const metadata: Metadata = {
   title: "Góc người đi làm",
   description: `Hướng dẫn từng bước cho người đi làm: thuế, bảo hiểm, lương, nghỉ việc và giấy tờ. Thông tin chung của ${CHANNEL.name}.`,
+  ...canonical("/goc-nguoi-di-lam"),
 };
 
 export default function WorkerHubPage() {

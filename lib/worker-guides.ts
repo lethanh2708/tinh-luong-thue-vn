@@ -21,7 +21,7 @@ export type WorkerGuide = {
   deadlines: string[];
   mistakes: string[];
   citations: string[];
-  /** Video hướng dẫn riêng, gắn sau khi kênh làm xong. Hiện chưa hiện trên trang. */
+  /** Video hướng dẫn riêng. Để trống thì trang hiện ô chờ; có mã thì phát video. */
   guideVideoId: string | null;
   relatedHref?: { href: string; label: string };
   officialLinks?: { href: string; label: string }[];

@@ -31,9 +31,14 @@ type VideosFile = {
 
 const data = raw as VideosFile;
 
-export const ALL_VIDEOS: ChannelVideo[] = [...data.videos].sort((a, b) =>
-  a.published < b.published ? 1 : -1
-);
+/** Ẩn khỏi danh sách trên trang vì tiêu đề chứa cụm từ không đưa lên site. Không sửa nguồn dữ liệu. */
+export const HIDDEN_VIDEO_IDS = ["0nNIuaaXKkk", "vf2mg_M9Q4M"] as const;
+
+const hiddenIds = new Set<string>(HIDDEN_VIDEO_IDS);
+
+export const ALL_VIDEOS: ChannelVideo[] = data.videos
+  .filter((video) => !hiddenIds.has(video.id))
+  .sort((a, b) => (a.published < b.published ? 1 : -1));
 
 export function thumbnailUrl(id: string): string {
   return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;

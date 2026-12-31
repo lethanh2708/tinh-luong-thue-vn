@@ -22,11 +22,13 @@ import {
 } from "@/lib/legal";
 
 import { formatVnd } from "@/lib/format";
+import { canonical } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Cách tính lương net từ gross",
   description:
     "Hướng dẫn tính lương net: bảo hiểm có trần, giảm trừ gia cảnh, thuế TNCN 5 bậc. Y tế và học phí chỉ trừ khi tự quyết toán năm.",
+  ...canonical("/huong-dan/cach-tinh-luong-net-2026"),
 };
 
 function pct(rate: number) {

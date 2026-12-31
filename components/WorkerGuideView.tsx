@@ -58,11 +58,7 @@ export function WorkerGuideView({ guide }: { guide: WorkerGuide }) {
               <p className="text-xl font-semibold text-ink">
                 Bước {index + 1}
               </p>
-              <StepPicture
-                stepNumber={index + 1}
-                step={step}
-                title={guide.title}
-              />
+              <StepPicture slug={guide.slug} stepNumber={index + 1} />
               <p className="text-lg leading-relaxed text-ink">{step}</p>
               <p className="rounded-xl bg-gold/25 px-3 py-3 text-lg leading-relaxed text-ink">
                 Việc cần làm: {GUIDE_ACTIONS[guide.slug]?.[index] ?? step}

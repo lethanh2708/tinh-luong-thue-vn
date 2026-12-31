@@ -206,14 +206,14 @@ export const WORKER_GUIDES: WorkerGuide[] = [
     ],
     steps: [
       "Khi nghỉ việc, xin quyết định hoặc văn bản chấm dứt hợp đồng và xác nhận thời gian đóng bảo hiểm.",
-      "Nộp đủ hồ sơ hưởng trợ cấp thất nghiệp tại nơi cơ quan bảo hiểm xã hội hướng dẫn.",
+      "Nộp hồ sơ tại tổ chức dịch vụ việc làm công nơi mình muốn nhận trợ cấp, hoặc nộp qua Cổng Dịch vụ công Quốc gia. Hồ sơ gồm đề nghị theo Mẫu số 10, giấy tờ chấm dứt hợp đồng và sổ bảo hiểm xã hội.",
       "Trong thời gian hưởng, thực hiện thông báo tìm việc theo hướng dẫn. Bỏ việc này có thể bị dừng chi trả.",
       "Đối chiếu mức hưởng trên quyết định với mức lương đã đóng.",
     ],
     documents: [
-      "Giấy tờ tùy thân.",
-      "Văn bản chấm dứt hợp đồng lao động hoặc xác nhận của người sử dụng lao động.",
-      "Sổ bảo hiểm xã hội hoặc giấy tờ xác nhận đã đóng bảo hiểm thất nghiệp.",
+      "Đề nghị hưởng trợ cấp thất nghiệp theo Mẫu số 10 của Nghị định 374/2025/NĐ-CP.",
+      "Giấy tờ xác nhận chấm dứt hợp đồng, ví dụ quyết định thôi việc.",
+      "Sổ bảo hiểm xã hội.",
     ],
     deadlines: [
       `Nộp đủ hồ sơ trong ${WORKER_FIGURES.unemploymentFileMonths} tháng kể từ ngày chấm dứt hợp đồng.`,
@@ -226,6 +226,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
     ],
     citations: [
       CITATIONS.unemploymentBenefit,
+      "Nghị định 374/2025/NĐ-CP khoản 1 và khoản 2 Điều 14: hồ sơ gồm Mẫu số 10, giấy tờ chấm dứt hợp đồng và sổ bảo hiểm xã hội; nộp cho tổ chức dịch vụ việc làm công",
       `Mức hưởng hằng tháng bằng ${WORKER_FIGURES.unemploymentRate * 100}% bình quân tiền lương đóng bảo hiểm thất nghiệp của 6 tháng gần nhất, tối đa ${WORKER_FIGURES.unemploymentCapMultiple} lần lương tối thiểu vùng.`,
       CITATIONS.minWage2027,
     ],

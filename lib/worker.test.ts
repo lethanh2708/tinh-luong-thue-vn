@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { GUIDE_ACTIONS } from "./guide-actions";
+import { STEP_SCENES } from "./step-scenes";
 import { GUIDE_FACTS } from "./guide-facts";
 import { foldVi, searchGuides } from "./guide-search";
 import { ALL_VIDEOS } from "./videos";
@@ -53,6 +54,10 @@ describe("góc người đi làm", () => {
     for (const guide of WORKER_GUIDES) {
       expect(GUIDE_FACTS[guide.slug]?.where.length).toBeGreaterThan(4);
       expect(GUIDE_ACTIONS[guide.slug]).toHaveLength(guide.steps.length);
+      expect(STEP_SCENES[guide.slug]).toHaveLength(guide.steps.length);
+      for (const scene of STEP_SCENES[guide.slug] ?? []) {
+        expect(scene.alt.length).toBeGreaterThan(12);
+      }
     }
   });
 });

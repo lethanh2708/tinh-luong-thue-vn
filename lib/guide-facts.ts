@@ -30,8 +30,8 @@ export const GUIDE_FACTS: Record<
   "tro-cap-that-nghiep": {
     who: "Người mất việc đúng điều kiện và đã đóng bảo hiểm thất nghiệp.",
     deadline: "Nộp hồ sơ trong 3 tháng kể từ ngày chấm dứt hợp đồng.",
-    papers: "Giấy tờ tùy thân, giấy chấm dứt hợp đồng, giấy tờ bảo hiểm.",
-    where: "Nơi cơ quan bảo hiểm xã hội hướng dẫn tiếp nhận hồ sơ thất nghiệp.",
+    papers: "Mẫu số 10, giấy tờ chấm dứt hợp đồng và sổ bảo hiểm xã hội.",
+    where: "Tổ chức dịch vụ việc làm công, hoặc Cổng Dịch vụ công Quốc gia.",
   },
   "quyen-loi-bhyt": {
     who: "Người có thẻ bảo hiểm y tế.",

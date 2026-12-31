@@ -1,0 +1,520 @@
+[
+  {
+    "id": "01-dang-ky-nguoi-phu-thuoc-1",
+    "file": "01-dang-ky-nguoi-phu-thuoc-1.webp",
+    "alt": "Hình minh họa: tờ giấy ví dụ ghi mẹ Nguyễn Thị B, quan hệ mẹ đẻ, thu nhập tháng thấp hơn mức trần",
+    "guide": "dang-ky-nguoi-phu-thuoc",
+    "step": 1
+  },
+  {
+    "id": "02-dang-ky-nguoi-phu-thuoc-2",
+    "file": "02-dang-ky-nguoi-phu-thuoc-2.webp",
+    "alt": "Hình minh họa: ba giấy tờ: căn cước, giấy khai sinh và giấy tờ chứng minh thu nhập của người phụ thuộc",
+    "guide": "dang-ky-nguoi-phu-thuoc",
+    "step": 2
+  },
+  {
+    "id": "03-dang-ky-nguoi-phu-thuoc-3",
+    "file": "03-dang-ky-nguoi-phu-thuoc-3.webp",
+    "alt": "Hình minh họa tờ khai đăng ký thuế mẫu số 20-ĐKT đã điền ví dụ: Nguyễn Văn A đăng ký mẹ đẻ Nguyễn Thị B là người phụ thuộc từ tháng 01/2026",
+    "guide": "dang-ky-nguoi-phu-thuoc",
+    "step": 3
+  },
+  {
+    "id": "04-dang-ky-nguoi-phu-thuoc-4",
+    "file": "04-dang-ky-nguoi-phu-thuoc-4.webp",
+    "alt": "Hình minh họa: tập hồ sơ đã nộp, phiếu lương và biên nhận được cất cùng một chỗ",
+    "guide": "dang-ky-nguoi-phu-thuoc",
+    "step": 4
+  },
+  {
+    "id": "05-dang-ky-nguoi-phu-thuoc-5",
+    "file": "05-dang-ky-nguoi-phu-thuoc-5.webp",
+    "alt": "Hình minh họa: giấy quyết toán thuế đặt cạnh lịch các tháng được giảm trừ người phụ thuộc",
+    "guide": "dang-ky-nguoi-phu-thuoc",
+    "step": 5
+  },
+  {
+    "id": "06-quyet-toan-thue-tncn-1",
+    "file": "06-quyet-toan-thue-tncn-1.webp",
+    "alt": "Hình minh họa: ba chứng từ: chứng từ khấu trừ thuế, hóa đơn viện phí và hóa đơn học phí",
+    "guide": "quyet-toan-thue-tncn",
+    "step": 1
+  },
+  {
+    "id": "07-quyet-toan-thue-tncn-2",
+    "file": "07-quyet-toan-thue-tncn-2.webp",
+    "alt": "Hình minh họa: hai trường hợp: một nơi trả lương thì hỏi công ty, nhiều nơi thì tự quyết toán",
+    "guide": "quyet-toan-thue-tncn",
+    "step": 2
+  },
+  {
+    "id": "08-quyet-toan-thue-tncn-3",
+    "file": "08-quyet-toan-thue-tncn-3.webp",
+    "alt": "Hình minh họa: màn hình ứng dụng thuế, mục Hỗ trợ quyết toán thuế TNCN được khoanh đỏ",
+    "guide": "quyet-toan-thue-tncn",
+    "step": 3
+  },
+  {
+    "id": "09-quyet-toan-thue-tncn-4",
+    "file": "09-quyet-toan-thue-tncn-4.webp",
+    "alt": "Hình minh họa: biên nhận nộp hồ sơ và giấy báo số thuế phải nộp thêm hoặc được hoàn",
+    "guide": "quyet-toan-thue-tncn",
+    "step": 4
+  },
+  {
+    "id": "10-quyet-toan-thue-tncn-5",
+    "file": "10-quyet-toan-thue-tncn-5.webp",
+    "alt": "Hình minh họa máy tính với ô lương gross tháng 12.000.000 đồng và nút Tính lương net",
+    "guide": "quyet-toan-thue-tncn",
+    "step": 5
+  },
+  {
+    "id": "11-xem-qua-trinh-dong-bhxh-1",
+    "file": "11-xem-qua-trinh-dong-bhxh-1.webp",
+    "alt": "Hình minh họa: màn hình cổng bảo hiểm xã hội, mục Tra cứu trực tuyến được khoanh đỏ",
+    "guide": "xem-qua-trinh-dong-bhxh",
+    "step": 1
+  },
+  {
+    "id": "12-xem-qua-trinh-dong-bhxh-2",
+    "file": "12-xem-qua-trinh-dong-bhxh-2.webp",
+    "alt": "Hình minh họa: bảng quá trình tham gia ví dụ: tháng 3 đã đóng, mức lương đóng 12.000.000 đồng",
+    "guide": "xem-qua-trinh-dong-bhxh",
+    "step": 2
+  },
+  {
+    "id": "13-xem-qua-trinh-dong-bhxh-3",
+    "file": "13-xem-qua-trinh-dong-bhxh-3.webp",
+    "alt": "Hình minh họa: phiếu lương ví dụ đặt cạnh mức đóng bảo hiểm tháng 3 để đánh dấu chỗ lệch",
+    "guide": "xem-qua-trinh-dong-bhxh",
+    "step": 3
+  },
+  {
+    "id": "14-xem-qua-trinh-dong-bhxh-4",
+    "file": "14-xem-qua-trinh-dong-bhxh-4.webp",
+    "alt": "Hình minh họa: tin nhắn gửi công ty hỏi tháng 3 đóng thiếu hoặc mức đóng lệch",
+    "guide": "xem-qua-trinh-dong-bhxh",
+    "step": 4
+  },
+  {
+    "id": "15-xem-qua-trinh-dong-bhxh-5",
+    "file": "15-xem-qua-trinh-dong-bhxh-5.webp",
+    "alt": "Hình minh họa: khi nghỉ việc, nhận sổ bảo hiểm xã hội và giấy xác nhận thời gian đã đóng",
+    "guide": "xem-qua-trinh-dong-bhxh",
+    "step": 5
+  },
+  {
+    "id": "16-rut-bhxh-mot-lan-1",
+    "file": "16-rut-bhxh-mot-lan-1.webp",
+    "alt": "Hình minh họa: tờ điều kiện hưởng bảo hiểm xã hội một lần theo Điều 70, ví dụ chưa đủ 15 năm khi đủ tuổi hưu",
+    "guide": "rut-bhxh-mot-lan",
+    "step": 1
+  },
+  {
+    "id": "17-rut-bhxh-mot-lan-2",
+    "file": "17-rut-bhxh-mot-lan-2.webp",
+    "alt": "Hình minh họa: quầy cơ quan bảo hiểm xã hội, người đến hỏi mang sổ bảo hiểm xã hội và căn cước",
+    "guide": "rut-bhxh-mot-lan",
+    "step": 2
+  },
+  {
+    "id": "18-rut-bhxh-mot-lan-3",
+    "file": "18-rut-bhxh-mot-lan-3.webp",
+    "alt": "Hình minh họa giấy tờ cần mang khi làm hồ sơ bảo hiểm xã hội một lần: thẻ Căn cước, sổ bảo hiểm xã hội và văn bản đề nghị hưởng bảo hiểm xã hội một lần",
+    "guide": "rut-bhxh-mot-lan",
+    "step": 3
+  },
+  {
+    "id": "19-rut-bhxh-mot-lan-4",
+    "file": "19-rut-bhxh-mot-lan-4.webp",
+    "alt": "Hình minh họa: quyết định hưởng ví dụ ghi 12 năm đóng và số tiền 48.000.000 đồng",
+    "guide": "rut-bhxh-mot-lan",
+    "step": 4
+  },
+  {
+    "id": "20-tro-cap-that-nghiep-1",
+    "file": "20-tro-cap-that-nghiep-1.webp",
+    "alt": "Hình minh họa: khi nghỉ việc, xin quyết định thôi việc, sổ bảo hiểm xã hội và căn cước",
+    "guide": "tro-cap-that-nghiep",
+    "step": 1
+  },
+  {
+    "id": "21-tro-cap-that-nghiep-2",
+    "file": "21-tro-cap-that-nghiep-2.webp",
+    "alt": "Hình minh họa: quầy tổ chức dịch vụ việc làm công, nộp Mẫu số 10, quyết định thôi việc và sổ bảo hiểm xã hội trong 3 tháng",
+    "guide": "tro-cap-that-nghiep",
+    "step": 2
+  },
+  {
+    "id": "22-tro-cap-that-nghiep-3",
+    "file": "22-tro-cap-that-nghiep-3.webp",
+    "alt": "Hình minh họa: tờ thông báo tìm việc làm ví dụ nộp mỗi tháng trong thời gian hưởng trợ cấp",
+    "guide": "tro-cap-that-nghiep",
+    "step": 3
+  },
+  {
+    "id": "23-tro-cap-that-nghiep-4",
+    "file": "23-tro-cap-that-nghiep-4.webp",
+    "alt": "Hình minh họa: quyết định trợ cấp ví dụ đặt cạnh lương đóng 6 tháng gần nhất",
+    "guide": "tro-cap-that-nghiep",
+    "step": 4
+  },
+  {
+    "id": "24-quyen-loi-bhyt-1",
+    "file": "24-quyen-loi-bhyt-1.webp",
+    "alt": "Hình minh họa: thẻ bảo hiểm y tế đặt cạnh căn cước, họ tên Nguyễn Văn A phải khớp",
+    "guide": "quyen-loi-bhyt",
+    "step": 1
+  },
+  {
+    "id": "25-quyen-loi-bhyt-2",
+    "file": "25-quyen-loi-bhyt-2.webp",
+    "alt": "Hình minh họa: quầy tiếp nhận nơi khám chữa bệnh, đưa thẻ bảo hiểm y tế và căn cước",
+    "guide": "quyen-loi-bhyt",
+    "step": 2
+  },
+  {
+    "id": "26-quyen-loi-bhyt-3",
+    "file": "26-quyen-loi-bhyt-3.webp",
+    "alt": "Hình minh họa: lịch ghi gián đoạn trong vòng 90 ngày vẫn được tính liên tục",
+    "guide": "quyen-loi-bhyt",
+    "step": 3
+  },
+  {
+    "id": "27-quyen-loi-bhyt-4",
+    "file": "27-quyen-loi-bhyt-4.webp",
+    "alt": "Hình minh họa: hóa đơn viện phí và giấy ra viện được giữ lại để đối chiếu",
+    "guide": "quyen-loi-bhyt",
+    "step": 4
+  },
+  {
+    "id": "28-thu-viec-1",
+    "file": "28-thu-viec-1.webp",
+    "alt": "Hình minh họa: hợp đồng thử việc ví dụ ghi 30 ngày, việc kế toán và lương 10.200.000 đồng",
+    "guide": "thu-viec",
+    "step": 1
+  },
+  {
+    "id": "29-thu-viec-2",
+    "file": "29-thu-viec-2.webp",
+    "alt": "Hình minh họa: ba mức thời hạn thử việc tối đa: 60 ngày, 30 ngày và 6 ngày làm việc",
+    "guide": "thu-viec",
+    "step": 2
+  },
+  {
+    "id": "30-thu-viec-3",
+    "file": "30-thu-viec-3.webp",
+    "alt": "Hình minh họa: lương công việc 12.000.000 đồng, thử việc tối thiểu 85 phần trăm là 10.200.000 đồng",
+    "guide": "thu-viec",
+    "step": 3
+  },
+  {
+    "id": "31-thu-viec-4",
+    "file": "31-thu-viec-4.webp",
+    "alt": "Hình minh họa: tin nhắn xin công ty báo kết quả thử việc",
+    "guide": "thu-viec",
+    "step": 4
+  },
+  {
+    "id": "32-phep-nam-1",
+    "file": "32-phep-nam-1.webp",
+    "alt": "Hình minh họa: hợp đồng lao động ví dụ ghi 12 ngày phép khi làm đủ 12 tháng",
+    "guide": "phep-nam",
+    "step": 1
+  },
+  {
+    "id": "33-phep-nam-2",
+    "file": "33-phep-nam-2.webp",
+    "alt": "Hình minh họa: sổ tính phép ví dụ: làm 6 tháng thì được 6 ngày",
+    "guide": "phep-nam",
+    "step": 2
+  },
+  {
+    "id": "34-phep-nam-3",
+    "file": "34-phep-nam-3.webp",
+    "alt": "Hình minh họa: lịch ghi đủ 5 năm làm việc thì được thêm 1 ngày phép",
+    "guide": "phep-nam",
+    "step": 3
+  },
+  {
+    "id": "35-phep-nam-4",
+    "file": "35-phep-nam-4.webp",
+    "alt": "Hình minh họa: đơn thôi việc ví dụ ghi còn 4 ngày phép chưa nghỉ, đề nghị thanh toán",
+    "guide": "phep-nam",
+    "step": 4
+  },
+  {
+    "id": "36-tang-ca-1",
+    "file": "36-tang-ca-1.webp",
+    "alt": "Hình minh họa: sổ ghi ngày thứ Ba, làm thêm 18 giờ đến 20 giờ, ngày thường",
+    "guide": "tang-ca",
+    "step": 1
+  },
+  {
+    "id": "37-tang-ca-2",
+    "file": "37-tang-ca-2.webp",
+    "alt": "Hình minh họa: phiếu lương ví dụ đối chiếu tiền làm thêm với mức 150 phần trăm ngày thường",
+    "guide": "tang-ca",
+    "step": 2
+  },
+  {
+    "id": "38-tang-ca-3",
+    "file": "38-tang-ca-3.webp",
+    "alt": "Hình minh họa: tờ ghi làm đêm được trả thêm ít nhất 30 phần trăm",
+    "guide": "tang-ca",
+    "step": 3
+  },
+  {
+    "id": "39-tang-ca-4",
+    "file": "39-tang-ca-4.webp",
+    "alt": "Hình minh họa: tin nhắn hỏi công ty khi tiền làm thêm bị cắt",
+    "guide": "tang-ca",
+    "step": 4
+  },
+  {
+    "id": "40-cong-ty-cham-tra-luong-1",
+    "file": "40-cong-ty-cham-tra-luong-1.webp",
+    "alt": "Hình minh họa: sổ ghi ngày 5 là ngày hẹn trả lương và còn thiếu 12.000.000 đồng",
+    "guide": "cong-ty-cham-tra-luong",
+    "step": 1
+  },
+  {
+    "id": "41-cong-ty-cham-tra-luong-2",
+    "file": "41-cong-ty-cham-tra-luong-2.webp",
+    "alt": "Hình minh họa: tin nhắn hỏi công ty về lương tháng còn thiếu",
+    "guide": "cong-ty-cham-tra-luong",
+    "step": 2
+  },
+  {
+    "id": "42-cong-ty-cham-tra-luong-3",
+    "file": "42-cong-ty-cham-tra-luong-3.webp",
+    "alt": "Hình minh họa: lịch ghi chậm từ 15 ngày trở lên thì được đề nghị đền bù tiền lãi",
+    "guide": "cong-ty-cham-tra-luong",
+    "step": 3
+  },
+  {
+    "id": "43-cong-ty-cham-tra-luong-4",
+    "file": "43-cong-ty-cham-tra-luong-4.webp",
+    "alt": "Hình minh họa: giấy báo nghỉ việc ví dụ vì công ty không trả đủ lương đúng hạn",
+    "guide": "cong-ty-cham-tra-luong",
+    "step": 4
+  },
+  {
+    "id": "44-cong-ty-cham-tra-luong-5",
+    "file": "44-cong-ty-cham-tra-luong-5.webp",
+    "alt": "Hình minh họa: mang hợp đồng lao động, phiếu lương và tin nhắn đến cơ quan quản lý lao động",
+    "guide": "cong-ty-cham-tra-luong",
+    "step": 5
+  },
+  {
+    "id": "45-thuong-tet-thang-13-1",
+    "file": "45-thuong-tet-thang-13-1.webp",
+    "alt": "Hình minh họa: hợp đồng lao động, quy chế thưởng và thỏa ước lao động tập thể để tìm chữ thưởng",
+    "guide": "thuong-tet-thang-13",
+    "step": 1
+  },
+  {
+    "id": "46-thuong-tet-thang-13-2",
+    "file": "46-thuong-tet-thang-13-2.webp",
+    "alt": "Hình minh họa: quy chế thưởng ví dụ: còn làm đến ngày 15 thì được nhận thưởng",
+    "guide": "thuong-tet-thang-13",
+    "step": 2
+  },
+  {
+    "id": "47-thuong-tet-thang-13-3",
+    "file": "47-thuong-tet-thang-13-3.webp",
+    "alt": "Hình minh họa: tin nhắn hỏi công ty năm nay có thưởng Tết hay không",
+    "guide": "thuong-tet-thang-13",
+    "step": 3
+  },
+  {
+    "id": "48-thuong-tet-thang-13-4",
+    "file": "48-thuong-tet-thang-13-4.webp",
+    "alt": "Hình minh họa: phiếu chi thưởng ví dụ và dòng thuế bị khấu trừ nếu có",
+    "guide": "thuong-tet-thang-13",
+    "step": 4
+  },
+  {
+    "id": "49-nghi-viec-dung-luat-1",
+    "file": "49-nghi-viec-dung-luat-1.webp",
+    "alt": "Hình minh họa: hợp đồng lao động ghi loại hợp đồng để biết phải báo trước bao lâu",
+    "guide": "nghi-viec-dung-luat",
+    "step": 1
+  },
+  {
+    "id": "50-nghi-viec-dung-luat-2",
+    "file": "50-nghi-viec-dung-luat-2.webp",
+    "alt": "Hình minh họa: lịch ghi ngày gửi thông báo và ngày làm việc cuối sau thời hạn báo trước",
+    "guide": "nghi-viec-dung-luat",
+    "step": 2
+  },
+  {
+    "id": "51-nghi-viec-dung-luat-3",
+    "file": "51-nghi-viec-dung-luat-3.webp",
+    "alt": "Hình minh họa: thông báo nghỉ việc ví dụ ghi ngày làm việc cuối và giữ bản chụp",
+    "guide": "nghi-viec-dung-luat",
+    "step": 3
+  },
+  {
+    "id": "52-nghi-viec-dung-luat-4",
+    "file": "52-nghi-viec-dung-luat-4.webp",
+    "alt": "Hình minh họa phiếu lương còn lại, bảng ngày phép và hợp đồng lao động",
+    "guide": "nghi-viec-dung-luat",
+    "step": 4
+  },
+  {
+    "id": "53-nghi-viec-dung-luat-5",
+    "file": "53-nghi-viec-dung-luat-5.webp",
+    "alt": "Hình minh họa: xin sổ bảo hiểm xã hội và giấy xác nhận thời gian đóng bảo hiểm thất nghiệp",
+    "guide": "nghi-viec-dung-luat",
+    "step": 5
+  },
+  {
+    "id": "54-sa-thai-ep-nghi-trai-luat-1",
+    "file": "54-sa-thai-ep-nghi-trai-luat-1.webp",
+    "alt": "Hình minh họa: giữ quyết định cho nghỉ việc, tin nhắn và hợp đồng lao động, chưa ký khi chưa đọc",
+    "guide": "sa-thai-ep-nghi-trai-luat",
+    "step": 1
+  },
+  {
+    "id": "55-sa-thai-ep-nghi-trai-luat-2",
+    "file": "55-sa-thai-ep-nghi-trai-luat-2.webp",
+    "alt": "Hình minh họa: tin nhắn hỏi công ty lý do và căn cứ cho nghỉ",
+    "guide": "sa-thai-ep-nghi-trai-luat",
+    "step": 2
+  },
+  {
+    "id": "56-sa-thai-ep-nghi-trai-luat-3",
+    "file": "56-sa-thai-ep-nghi-trai-luat-3.webp",
+    "alt": "Hình minh họa: mang hợp đồng lao động, quyết định cho nghỉ việc và phiếu lương đến cơ quan lao động",
+    "guide": "sa-thai-ep-nghi-trai-luat",
+    "step": 3
+  },
+  {
+    "id": "57-sa-thai-ep-nghi-trai-luat-4",
+    "file": "57-sa-thai-ep-nghi-trai-luat-4.webp",
+    "alt": "Hình minh họa: tờ ghi quyền theo Điều 41: nhận lại việc và trả thêm ít nhất 2 tháng lương",
+    "guide": "sa-thai-ep-nghi-trai-luat",
+    "step": 4
+  },
+  {
+    "id": "58-tai-nan-lao-dong-1",
+    "file": "58-tai-nan-lao-dong-1.webp",
+    "alt": "Hình minh họa: đưa người bị nạn đi cấp cứu, mang căn cước và giấy tờ khám chữa bệnh",
+    "guide": "tai-nan-lao-dong",
+    "step": 1
+  },
+  {
+    "id": "59-tai-nan-lao-dong-2",
+    "file": "59-tai-nan-lao-dong-2.webp",
+    "alt": "Hình minh họa: tin nhắn báo người quản lý về vụ tai nạn tại nơi làm việc",
+    "guide": "tai-nan-lao-dong",
+    "step": 2
+  },
+  {
+    "id": "60-tai-nan-lao-dong-3",
+    "file": "60-tai-nan-lao-dong-3.webp",
+    "alt": "Hình minh họa: giữ giấy ra viện, hóa đơn viện phí và tin nhắn liên quan",
+    "guide": "tai-nan-lao-dong",
+    "step": 3
+  },
+  {
+    "id": "61-tai-nan-lao-dong-4",
+    "file": "61-tai-nan-lao-dong-4.webp",
+    "alt": "Hình minh họa: lịch ghi từ ngày luật mới, người lao động được tự thông tin vụ tai nạn",
+    "guide": "tai-nan-lao-dong",
+    "step": 4
+  },
+  {
+    "id": "62-tai-nan-lao-dong-5",
+    "file": "62-tai-nan-lao-dong-5.webp",
+    "alt": "Hình minh họa: hỏi cơ quan bảo hiểm xã hội, mang giấy ra viện và hợp đồng lao động",
+    "guide": "tai-nan-lao-dong",
+    "step": 5
+  },
+  {
+    "id": "63-doi-can-cuoc-het-han-1",
+    "file": "63-doi-can-cuoc-het-han-1.webp",
+    "alt": "Hình minh họa: thẻ căn cước ví dụ của Nguyễn Văn A, sinh ngày 12/05/1980, đối chiếu mốc tuổi cấp đổi",
+    "guide": "doi-can-cuoc-het-han",
+    "step": 1
+  },
+  {
+    "id": "64-doi-can-cuoc-het-han-2",
+    "file": "64-doi-can-cuoc-het-han-2.webp",
+    "alt": "Hình minh họa: màn hình ứng dụng định danh, mục Thủ tục hành chính được khoanh đỏ để cấp đổi thẻ căn cước",
+    "guide": "doi-can-cuoc-het-han",
+    "step": 2
+  },
+  {
+    "id": "65-doi-can-cuoc-het-han-3",
+    "file": "65-doi-can-cuoc-het-han-3.webp",
+    "alt": "Hình minh họa: mang thẻ căn cước mới ra quầy ngân hàng để cập nhật giấy tờ",
+    "guide": "doi-can-cuoc-het-han",
+    "step": 3
+  },
+  {
+    "id": "66-doi-can-cuoc-het-han-4",
+    "file": "66-doi-can-cuoc-het-han-4.webp",
+    "alt": "Hình minh họa cảnh báo: không nên bấm đường dẫn lạ để cập nhật, nên chỉ dùng ứng dụng chính thức",
+    "guide": "doi-can-cuoc-het-han",
+    "step": 4
+  },
+  {
+    "id": "67-tra-no-xau-cic-1",
+    "file": "67-tra-no-xau-cic-1.webp",
+    "alt": "Hình minh họa: mở đúng kênh chính thức của trung tâm thông tin tín dụng, không gửi căn cước cho trang lạ",
+    "guide": "tra-no-xau-cic",
+    "step": 1
+  },
+  {
+    "id": "68-tra-no-xau-cic-2",
+    "file": "68-tra-no-xau-cic-2.webp",
+    "alt": "Hình minh họa: báo cáo tín dụng ví dụ ghi nhóm nợ và một khoản vay để đọc từng dòng",
+    "guide": "tra-no-xau-cic",
+    "step": 2
+  },
+  {
+    "id": "69-tra-no-xau-cic-3",
+    "file": "69-tra-no-xau-cic-3.webp",
+    "alt": "Hình minh họa: mang kết quả tra cứu và căn cước đến ngân hàng đã ghi khoản vay",
+    "guide": "tra-no-xau-cic",
+    "step": 3
+  },
+  {
+    "id": "70-tra-no-xau-cic-4",
+    "file": "70-tra-no-xau-cic-4.webp",
+    "alt": "Hình minh họa: không đưa tiền cho người hứa xóa nợ xấu",
+    "guide": "tra-no-xau-cic",
+    "step": 4
+  },
+  {
+    "id": "71-doi-lai-coc-thue-tro-1",
+    "file": "71-doi-lai-coc-thue-tro-1.webp",
+    "alt": "Hình minh họa: hợp đồng thuê ví dụ ghi tiền cọc 12.000.000 đồng, đặt cạnh giấy nhận cọc",
+    "guide": "doi-lai-coc-thue-tro",
+    "step": 1
+  },
+  {
+    "id": "72-doi-lai-coc-thue-tro-2",
+    "file": "72-doi-lai-coc-thue-tro-2.webp",
+    "alt": "Hình minh họa: ngày trả phòng, chụp hiện trạng phòng và xin biên bản bàn giao",
+    "guide": "doi-lai-coc-thue-tro",
+    "step": 2
+  },
+  {
+    "id": "73-doi-lai-coc-thue-tro-3",
+    "file": "73-doi-lai-coc-thue-tro-3.webp",
+    "alt": "Hình minh họa: tin nhắn đề nghị chủ nhà trả lại tiền cọc 12.000.000 đồng và ghi hạn trả",
+    "guide": "doi-lai-coc-thue-tro",
+    "step": 3
+  },
+  {
+    "id": "74-doi-lai-coc-thue-tro-4",
+    "file": "74-doi-lai-coc-thue-tro-4.webp",
+    "alt": "Hình minh họa: mang hợp đồng thuê, giấy nhận cọc và ảnh hiện trạng phòng đi hòa giải",
+    "guide": "doi-lai-coc-thue-tro",
+    "step": 4
+  }
+]

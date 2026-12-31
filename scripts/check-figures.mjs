@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from "node:fs";
 import { chromium } from "playwright";
 
 const base = process.env.FIGURE_BASE_URL ?? "http://127.0.0.1:3000";
@@ -21,10 +22,9 @@ const slugs = [
   "doi-lai-coc-thue-tro",
 ];
 
-function overlaps(a, b) {
-  return a.left < b.right - 0.5 && a.right > b.left + 0.5 && a.top < b.bottom - 0.5 && a.bottom > b.top + 0.5;
-}
-
+const images = JSON.parse(
+  readFileSync(new URL("../lib/step-images.json", import.meta.url), "utf8")
+);
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
 const problems = [];
@@ -34,66 +34,74 @@ for (const slug of slugs) {
   await page.goto(`${base}/goc-nguoi-di-lam/${slug}`, { waitUntil: "networkidle" });
   const consent = page.getByRole("button", { name: "Chỉ phần cần thiết" });
   if (await consent.count()) await consent.click();
-  const count = await page.locator("figure").count();
-  for (let i = 0; i < count; i++) {
-    figures += 1;
-    const label = `${String(figures).padStart(2, "0")} ${slug} bước ${i + 1}`;
-    const result = await page.locator("figure").nth(i).locator("svg").evaluate((svg) => {
-      const svgBox = svg.getBoundingClientRect();
-      const scale = svgBox.width / (svg.viewBox.baseVal.width || 400);
-      const issues = [];
-      for (const text of svg.querySelectorAll("text")) {
-        const rendered = parseFloat(getComputedStyle(text).fontSize) * scale;
-        if (rendered < 15.9) issues.push(`chữ nhỏ ${rendered.toFixed(1)}px: ${text.textContent}`);
-        const box = text.getBoundingClientRect();
-        if (box.left < svgBox.left - 1 || box.right > svgBox.right + 1 || box.top < svgBox.top - 1 || box.bottom > svgBox.bottom + 1) {
-          issues.push(`chữ tràn khung: ${text.textContent}`);
-        }
-      }
-      const sheets = [...svg.querySelectorAll("[data-sheet]")];
-      const names = [...svg.querySelectorAll("[data-sheet-name]")];
-      names.forEach((name, index) => {
-        const nameBox = name.getBoundingClientRect();
-        const own = sheets[index]?.getBoundingClientRect();
-        if (own && (nameBox.left < own.left - 1 || nameBox.right > own.right + 1 || nameBox.top < own.top - 1 || nameBox.bottom > own.bottom + 1)) {
-          issues.push(`tên giấy tờ tràn tờ: ${name.textContent}`);
-        }
-        for (let later = index + 1; later < sheets.length; later++) {
-          const sheetBox = sheets[later].getBoundingClientRect();
-          const hit =
-            nameBox.left < sheetBox.right - 0.5 &&
-            nameBox.right > sheetBox.left + 0.5 &&
-            nameBox.top < sheetBox.bottom - 0.5 &&
-            nameBox.bottom > sheetBox.top + 0.5;
-          if (hit) issues.push(`tên bị tờ sau che: ${name.textContent}`);
-        }
-      });
-      const boxes = [...svg.querySelectorAll("[data-box]")];
-      const texts = [...svg.querySelectorAll("[data-box-text]")];
-      for (const text of texts) {
-        const textBox = text.getBoundingClientRect();
-        const owner = boxes.find((box) => {
-          const b = box.getBoundingClientRect();
-          return textBox.left >= b.left - 1 && textBox.right <= b.right + 1 && textBox.top >= b.top - 1 && textBox.bottom <= b.bottom + 1;
+  const expected = images.filter((image) => image.guide === slug);
+  const stepItems = page.locator("article > section ol > li");
+  const stepCount = await stepItems.count();
+  if (stepCount !== expected.length) {
+    problems.push(`${slug}: có ${stepCount} bước, cần ${expected.length}`);
+  }
+  for (let i = 0; i < stepCount; i++) {
+    const label = `${slug} bước ${i + 1}`;
+    const step = stepItems.nth(i);
+    const imgs = step.locator("img");
+    const count = await imgs.count();
+    if ((await step.locator("svg").count()) > 0) {
+      problems.push(`${label}: còn hình SVG`);
+    }
+    if ((await step.locator("figcaption").count()) > 0) {
+      problems.push(`${label}: còn chú thích thừa dưới hình`);
+    }
+    if (count !== 1) {
+      problems.push(`${label}: có ${count} ảnh, cần đúng 1`);
+      continue;
+    }
+    const img = imgs.first();
+    await img.scrollIntoViewIfNeeded();
+    await img.evaluate(async (el) => {
+      if (!el.complete) {
+        await new Promise((resolve) => {
+          el.addEventListener("load", resolve, { once: true });
+          el.addEventListener("error", resolve, { once: true });
+          setTimeout(resolve, 5000);
         });
-        if (!owner) {
-          issues.push(`chữ không nằm trong hộp: ${text.textContent}`);
-          continue;
-        }
-        const b = owner.getBoundingClientRect();
-        const pad = 12;
-        if (
-          textBox.left < b.left + pad ||
-          textBox.right > b.right - pad ||
-          textBox.top < b.top + pad ||
-          textBox.bottom > b.bottom - pad
-        ) {
-          issues.push(`chữ sát mép hộp: ${text.textContent}`);
-        }
       }
-      return issues;
     });
-    for (const issue of result) problems.push(`${label}: ${issue}`);
+    const result = await img.evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      return {
+        naturalWidth: el.naturalWidth,
+        alt: el.getAttribute("alt") ?? "",
+        width: el.getAttribute("width"),
+        height: el.getAttribute("height"),
+        loading: el.getAttribute("loading"),
+        src: el.getAttribute("src"),
+        left: box.left,
+        right: box.right,
+        renderedWidth: box.width,
+        viewport: document.documentElement.clientWidth,
+      };
+    });
+    figures += 1;
+    if (!(result.naturalWidth > 0)) problems.push(`${label}: ảnh không tải được`);
+    if (!result.alt.trim()) problems.push(`${label}: thiếu alt`);
+    if (!result.width || !result.height) problems.push(`${label}: thiếu width hoặc height`);
+    if (result.loading !== "lazy") problems.push(`${label}: thiếu loading="lazy"`);
+    if (
+      result.renderedWidth <= 0 ||
+      result.left < -0.5 ||
+      result.right > result.viewport + 0.5
+    ) {
+      problems.push(`${label}: ảnh không vừa chiều rộng màn hình`);
+    }
+    const want = expected[i];
+    if (
+      !want ||
+      result.src !== `/hinh-buoc/${want.file}` ||
+      result.alt !== want.alt ||
+      !existsSync(new URL(`../public/hinh-buoc/${want.file}`, import.meta.url))
+    ) {
+      problems.push(`${label}: ảnh hoặc alt không khớp dữ liệu`);
+    }
   }
 }
 

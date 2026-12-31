@@ -7,8 +7,6 @@ export type StepScene = {
   /** Câu mô tả ảnh, dùng làm chữ thay ảnh */
   alt: string;
   draw: SceneDraw;
-  /** Chỉ 3 hình mẫu dùng style mới; các hình còn lại giữ style hiện tại đến khi được duyệt. */
-  look?: "sample";
 };
 
 export type SceneDraw =
@@ -91,7 +89,6 @@ export const STEP_SCENES: Record<string, StepScene[]> = {
     },
     {
       alt: "Màn hình ứng dụng thuế, mục Đăng ký thuế được khoanh đỏ, bước sau là kê khai hồ sơ đăng ký thuế",
-      look: "sample",
       draw: {
         kind: "phone",
         screen: "Ứng dụng thuế",
@@ -226,7 +223,7 @@ export const STEP_SCENES: Record<string, StepScene[]> = {
         kind: "message",
         title: "Nhắn công ty",
         lines: [
-          "Tháng 3 mức đóng lệch phiếu lương.",
+          "Tháng 3 đóng lệch phiếu lương.",
           "Xin công ty kiểm tra giúp.",
         ],
       },
@@ -262,7 +259,6 @@ export const STEP_SCENES: Record<string, StepScene[]> = {
     },
     {
       alt: "Hồ sơ gồm sổ bảo hiểm xã hội, văn bản đề nghị hưởng một lần và căn cước",
-      look: "sample",
       draw: {
         kind: "docs",
         items: [
@@ -465,7 +461,6 @@ export const STEP_SCENES: Record<string, StepScene[]> = {
   "tang-ca": [
     {
       alt: "Sổ ghi ngày thứ Ba, làm thêm 18 giờ đến 20 giờ, ngày thường",
-      look: "sample",
       draw: {
         kind: "form",
         title: "Sổ làm thêm",
@@ -596,7 +591,7 @@ export const STEP_SCENES: Record<string, StepScene[]> = {
         kind: "message",
         title: "Hỏi công ty",
         lines: [
-          "Năm nay công ty có thưởng Tết không?",
+          "Năm nay có thưởng Tết không?",
           "Xin trả lời giúp bằng tin nhắn.",
         ],
       },

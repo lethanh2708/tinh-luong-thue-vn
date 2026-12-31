@@ -20,7 +20,7 @@ export const CITATIONS = {
     "Luật Thuế TNCN 109/2025/QH15 Điều 10; Nghị quyết 110/2025/UBTVQH15",
   pitBrackets: "Luật Thuế TNCN 109/2025/QH15 khoản 2 Điều 9",
   dependentIncome:
-    "Thông tư 87/2026/TT-BTC khoản 1 Điều 3, hiệu lực 01/7/2026: thu nhập bình quân tháng không vượt quá 03 triệu đồng",
+    "Thông tư 87/2026/TT-BTC, khoản 1 Điều 3. Thông tư có hiệu lực thi hành từ ngày 01/7/2026. Các nội dung liên quan đến thu nhập từ tiền lương, tiền công của cá nhân cư trú áp dụng từ kỳ tính thuế năm 2026. Mức thu nhập bình quân tháng không vượt quá 03 triệu đồng.",
   dependentRegister: "Nghị định 253/2026/NĐ-CP điểm a khoản 2 Điều 48",
   otherDeductions: "Nghị định 253/2026/NĐ-CP Điều 46 và Điều 49",
   medicalTuitionSettlement: "Nghị định 253/2026/NĐ-CP khoản 3 Điều 51",

@@ -69,11 +69,9 @@ describe("góc người đi làm", () => {
     }
   });
 
-  it("chỉ 3 hình mẫu dùng style mới", () => {
-    const samples = Object.values(STEP_SCENES)
-      .flat()
-      .filter((scene) => scene.look === "sample");
-    expect(samples).toHaveLength(3);
+  it("mỗi bước có một hình minh họa", () => {
+    const scenes = Object.values(STEP_SCENES).flat();
+    expect(scenes).toHaveLength(74);
   });
 
   it("ẩn hai video có chữ chuyển khoản khỏi danh sách trên trang", () => {

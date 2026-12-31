@@ -1,26 +1,26 @@
 import {
-  ExampleStamp,
+  DocumentCard,
+  ExamplePill,
   PaperSheet,
   PhoneButton,
   PhoneDevice,
   SAMPLE_FS,
   SampleDefs,
+  StepBadge,
   TapMark,
+  needsMotto,
 } from "@/components/illustration-sample";
 import { STEP_SCENES, type SceneDraw } from "@/lib/step-scenes";
 
-const INK = "#181818";
-const GOLD = "#F5C518";
 const CREAM = "#FFF8E8";
+const INK = "#181818";
+const MUTED = "#6B645A";
+const GOLD = "#F5C518";
 const RED = "#C0392B";
-const PAPER = "#FFFFFF";
-const MUTED = "#3F3A33";
 
-/** viewBox 400 rộng; trên máy 390px hình còn ~358px nên 18px SVG ≈ 16px thật. */
+/** viewBox 400 rộng; trên máy 390px hình còn ~358px nên 19px SVG ≈ 17px thật. */
 const VB_W = 400;
-const VB_H = 360;
-const FS = 19;
-const FS_SM = 19;
+const VB_H = 372;
 
 export function StepPicture({
   slug,
@@ -41,11 +41,7 @@ export function StepPicture({
         className="h-auto w-full"
       >
         <rect width={VB_W} height={VB_H} fill={CREAM} />
-        {scene.look === "sample" ? (
-          <SampleScene draw={scene.draw} n={stepNumber} />
-        ) : (
-          <Scene draw={scene.draw} n={stepNumber} />
-        )}
+        <Scene draw={scene.draw} n={stepNumber} />
       </svg>
       <figcaption className="border-t border-ink/10 px-3 py-2">
         <p className="text-base font-semibold text-ink">Hình minh họa</p>
@@ -54,33 +50,42 @@ export function StepPicture({
   );
 }
 
-function SampleScene({ draw, n }: { draw: SceneDraw; n: number }) {
-  if (draw.kind === "phone") return <SamplePhone draw={draw} n={n} />;
-  if (draw.kind === "docs") return <SampleDocs draw={draw} n={n} />;
-  if (draw.kind === "form") return <SampleForm draw={draw} n={n} />;
-  return <Scene draw={draw} n={n} />;
+function Scene({ draw, n }: { draw: SceneDraw; n: number }) {
+  if (draw.kind === "phone") return <PhoneScene draw={draw} n={n} />;
+  if (draw.kind === "form") return <FormScene draw={draw} n={n} />;
+  if (draw.kind === "docs") return <DocsScene draw={draw} n={n} />;
+  if (draw.kind === "office") return <OfficeScene draw={draw} n={n} />;
+  if (draw.kind === "calendar") return <CalendarScene draw={draw} n={n} />;
+  if (draw.kind === "compare") return <CompareScene draw={draw} n={n} />;
+  if (draw.kind === "message") return <MessageScene draw={draw} n={n} />;
+  if (draw.kind === "warn") return <WarnScene draw={draw} n={n} />;
+  if (draw.kind === "calc") return <CalcScene draw={draw} n={n} />;
+  if (draw.kind === "notebook") return <NotebookScene draw={draw} n={n} />;
+  if (draw.kind === "idcard") return <IdScene draw={draw} n={n} />;
+  if (draw.kind === "photo") return <PhotoScene draw={draw} n={n} />;
+  return <PayslipScene draw={draw} n={n} />;
 }
 
-function SamplePhone({
+function PhoneScene({
   draw,
   n,
 }: {
   draw: Extract<SceneDraw, { kind: "phone" }>;
   n: number;
 }) {
-  const phoneX = 14;
-  const phoneY = 8;
-  const phoneW = 250;
-  const btnX = 34;
-  const btnW = 210;
-  const btnH = 52;
-  const firstY = 82;
-  const gap = 60;
-  const tapCy = firstY + btnH / 2;
+  const phoneX = 28;
+  const phoneY = 46;
+  const phoneW = 364;
+  const btnX = 54;
+  const btnW = 312;
+  const btnH = 40;
+  const firstY = 132;
+  const gap = 58;
+  const tapCy = firstY + draw.tap * gap + btnH / 2;
   return (
     <g fontFamily="Be Vietnam Pro, sans-serif">
       <SampleDefs />
-      <PhoneDevice x={phoneX} y={phoneY} w={phoneW} h={300} title={draw.screen}>
+      <PhoneDevice x={phoneX} y={phoneY} w={phoneW} h={278} title={draw.screen}>
         {draw.rows.map((row, i) => (
           <PhoneButton
             key={row}
@@ -96,353 +101,77 @@ function SamplePhone({
       <TapMark
         cx={btnX + btnW / 2}
         cy={tapCy}
-        rx={btnW / 2 + 16}
-        ry={btnH / 2 + 12}
-        labelX={276}
-        labelY={176}
+        rx={btnW / 2 + 14}
+        ry={btnH / 2 + 10}
+        labelX={210}
+        labelY={356}
       />
-      <Badge n={n} />
+      <StepBadge n={n} />
     </g>
   );
 }
 
-function SampleDocs({
-  draw,
-  n,
-}: {
-  draw: Extract<SceneDraw, { kind: "docs" }>;
-  n: number;
-}) {
-  const rotations = [-2, 1.5, 3];
-  return (
-    <g fontFamily="Be Vietnam Pro, sans-serif">
-      <SampleDefs />
-      {draw.items.slice(0, 3).map((item, i) => (
-        <PaperSheet
-          key={item}
-          x={36 + i * 10}
-          y={28 + i * 92}
-          w={300}
-          h={108}
-          rotate={rotations[i] ?? 0}
-          title={item}
-        />
-      ))}
-      <Badge n={n} />
-    </g>
-  );
-}
-
-function SampleForm({
+function FormScene({
   draw,
   n,
 }: {
   draw: Extract<SceneDraw, { kind: "form" }>;
   n: number;
 }) {
+  const motto = needsMotto(draw.title);
+  const top = motto ? 176 : 112;
   return (
     <g fontFamily="Be Vietnam Pro, sans-serif">
       <SampleDefs />
-      <PaperSheet x={36} y={10} w={328} h={338} rotate={-2} title={draw.title} motto>
-        <ExampleStamp x={322} y={128} />
+      <PaperSheet x={48} y={48} w={320} h={308} rotate={-2} title={draw.title} motto={motto}>
+        <ExamplePill x={276} y={318} />
         {draw.fields.map((field, i) => (
           <g key={field.label}>
-            <text x={62} y={196 + i * 46} fill="#6B645A" fontSize={SAMPLE_FS} fontWeight="700">
+            <text x={68} y={top + i * 48} fill={MUTED} fontSize={SAMPLE_FS} fontWeight="700">
               {field.label}
             </text>
-            <text
-              x={62}
-              y={220 + i * 46}
-              fill="#181818"
-              fontSize="20"
-              fontStyle="italic"
-            >
+            <text x={68} y={top + 22 + i * 48} fill={INK} fontSize="20" fontStyle="italic">
               {field.value}
             </text>
           </g>
         ))}
       </PaperSheet>
-      <Badge n={n} />
+      <StepBadge n={n} />
     </g>
   );
 }
 
-function Scene({ draw, n }: { draw: SceneDraw; n: number }) {
-  if (draw.kind === "phone") return <Phone draw={draw} n={n} />;
-  if (draw.kind === "form") return <Form draw={draw} n={n} />;
-  if (draw.kind === "docs") return <Docs draw={draw} n={n} />;
-  if (draw.kind === "office") return <Office draw={draw} n={n} />;
-  if (draw.kind === "calendar") return <Calendar draw={draw} n={n} />;
-  if (draw.kind === "compare") return <Compare draw={draw} n={n} />;
-  if (draw.kind === "message") return <Message draw={draw} n={n} />;
-  if (draw.kind === "warn") return <Warn draw={draw} n={n} />;
-  if (draw.kind === "calc") return <Calc draw={draw} n={n} />;
-  if (draw.kind === "notebook") return <Notebook draw={draw} n={n} />;
-  if (draw.kind === "idcard") return <IdCard draw={draw} n={n} />;
-  if (draw.kind === "photo") return <Photo draw={draw} n={n} />;
-  return <Payslip draw={draw} n={n} />;
-}
-
-function Badge({ n }: { n: number }) {
-  return (
-    <g>
-      <circle cx="368" cy="28" r="20" fill={RED} />
-      <text
-        x="368"
-        y="35"
-        textAnchor="middle"
-        fill="#fff"
-        fontSize="20"
-        fontWeight="700"
-      >
-        {n}
-      </text>
-    </g>
-  );
-}
-
-function Phone({
-  draw,
-  n,
-}: {
-  draw: Extract<SceneDraw, { kind: "phone" }>;
-  n: number;
-}) {
-  const tapY = 108 + draw.tap * 58;
-  return (
-    <g fontFamily="Be Vietnam Pro, sans-serif">
-      <rect x="36" y="8" width="248" height="292" rx="22" fill={INK} />
-      <rect x="50" y="24" width="220" height="260" rx="10" fill={PAPER} />
-      <text
-        x="160"
-        y="52"
-        textAnchor="middle"
-        fill={INK}
-        fontSize={FS}
-        fontWeight="700"
-      >
-        {clip(draw.screen, 20)}
-      </text>
-      {draw.rows.map((row, i) => {
-        const y = 64 + i * 58;
-        const tapped = i === draw.tap;
-        const lines = wrap(row, 18);
-        return (
-          <g key={row}>
-            <rect
-              x="62"
-              y={y}
-              width="196"
-              height="50"
-              rx="8"
-              fill={tapped ? GOLD : "#F3EFE6"}
-            />
-            {lines.map((line, li) => (
-              <text
-                key={`${row}-${li}`}
-                x="160"
-                y={y + (lines.length === 1 ? 32 : 22 + li * 20)}
-                textAnchor="middle"
-                fill={INK}
-                fontSize={FS_SM}
-                fontWeight="600"
-              >
-                {line}
-              </text>
-            ))}
-          </g>
-        );
-      })}
-      <ellipse
-        cx="160"
-        cy={tapY}
-        rx="108"
-        ry="30"
-        fill="none"
-        stroke={RED}
-        strokeWidth="4"
-      />
-      <path
-        d={`M 268 ${tapY} L 300 ${tapY}`}
-        stroke={RED}
-        strokeWidth="3"
-        fill="none"
-      />
-      <polygon
-        points={`300,${tapY} 288,${tapY - 7} 288,${tapY + 7}`}
-        fill={RED}
-      />
-      <text
-        x="200"
-        y="328"
-        textAnchor="middle"
-        fill={RED}
-        fontSize={FS}
-        fontWeight="700"
-      >
-        Bấm vào đây
-      </text>
-      {draw.next
-        ? wrap(draw.next, 28).map((line, i) => (
-            <text
-              key={line}
-              x="200"
-              y={348 + i * 0}
-              textAnchor="middle"
-              fill={INK}
-              fontSize={FS}
-              fontWeight="600"
-            >
-              {line}
-            </text>
-          ))
-        : null}
-      <Badge n={n} />
-    </g>
-  );
-}
-
-function Form({
-  draw,
-  n,
-}: {
-  draw: Extract<SceneDraw, { kind: "form" }>;
-  n: number;
-}) {
-  return (
-    <g fontFamily="Be Vietnam Pro, sans-serif">
-      <rect
-        x="24"
-        y="18"
-        width="352"
-        height="324"
-        rx="10"
-        fill={PAPER}
-        stroke={INK}
-        strokeWidth="2"
-      />
-      <rect x="24" y="18" width="352" height="48" rx="10" fill={GOLD} />
-      <text
-        x="200"
-        y="50"
-        textAnchor="middle"
-        fill={INK}
-        fontSize="20"
-        fontWeight="700"
-      >
-        {clip(draw.title, 22)}
-      </text>
-      <g transform="rotate(-8 338 108)">
-        <rect
-          x="304"
-          y="92"
-          width="68"
-          height="28"
-          rx="4"
-          fill="none"
-          stroke={RED}
-          strokeWidth="2"
-        />
-        <text
-          x="338"
-          y="112"
-          textAnchor="middle"
-          fill={RED}
-          fontSize={FS}
-          fontWeight="700"
-        >
-          Ví dụ
-        </text>
-      </g>
-      {draw.fields.map((field, i) => {
-        const y = 118 + i * 68;
-        return (
-          <g key={field.label}>
-            <text x="44" y={y} fill={MUTED} fontSize={FS} fontWeight="700">
-              {field.label}
-            </text>
-            <text
-              x="44"
-              y={y + 28}
-              fill={INK}
-              fontSize="20"
-              fontStyle="italic"
-              fontFamily="Be Vietnam Pro, cursive"
-            >
-              {field.value}
-            </text>
-          </g>
-        );
-      })}
-      <Badge n={n} />
-    </g>
-  );
-}
-
-function Docs({
+function DocsScene({
   draw,
   n,
 }: {
   draw: Extract<SceneDraw, { kind: "docs" }>;
   n: number;
 }) {
-  const items = draw.items.slice(0, 4);
-  const stacked = items.length !== 2;
+  const rotations = [-2, 1.5, 2.5];
+  const count = Math.min(draw.items.length, 3);
+  const h = count === 2 ? 112 : 92;
+  const gap = count === 2 ? 124 : 100;
   return (
     <g fontFamily="Be Vietnam Pro, sans-serif">
-      {items.map((item, i) => {
-        if (!stacked) {
-          const w = 168;
-          const x = 24 + i * 184;
-          return (
-            <g key={item}>
-              <rect x={x} y="48" width={w} height="250" rx="8" fill={PAPER} stroke={INK} strokeWidth="2" />
-              <rect x={x} y="48" width={w} height="40" fill={GOLD} />
-              <text x={x + w / 2} y="76" textAnchor="middle" fill={INK} fontSize={FS} fontWeight="700">
-                Giấy tờ
-              </text>
-              {wrap(item, 14).map((line, li) => (
-                <text
-                  key={`${item}-${li}`}
-                  x={x + w / 2}
-                  y={140 + li * 26}
-                  textAnchor="middle"
-                  fill={INK}
-                  fontSize={FS}
-                  fontWeight="700"
-                >
-                  {line}
-                </text>
-              ))}
-            </g>
-          );
-        }
-        const y = 28 + i * 80;
-        return (
-          <g key={item}>
-            <rect x="28" y={y} width="344" height="70" rx="8" fill={PAPER} stroke={INK} strokeWidth="2" />
-            <rect x="28" y={y} width="18" height="70" fill={GOLD} />
-            {wrap(item, 24).map((line, li, arr) => (
-              <text
-                key={`${item}-${li}`}
-                x="64"
-                y={y + (arr.length === 1 ? 44 : 30 + li * 24)}
-                fill={INK}
-                fontSize={FS}
-                fontWeight="700"
-              >
-                {line}
-              </text>
-            ))}
-          </g>
-        );
-      })}
-      <Badge n={n} />
+      <SampleDefs />
+      {draw.items.slice(0, 3).map((item, i) => (
+        <DocumentCard
+          key={item}
+          name={item}
+          x={52 + i * 8}
+          y={52 + i * gap}
+          w={300}
+          h={h}
+          rotate={rotations[i] ?? 0}
+        />
+      ))}
+      <StepBadge n={n} />
     </g>
   );
 }
 
-function Office({
+function OfficeScene({
   draw,
   n,
 }: {
@@ -451,109 +180,17 @@ function Office({
 }) {
   return (
     <g fontFamily="Be Vietnam Pro, sans-serif">
-      <rect x="28" y="20" width="344" height="56" rx="8" fill={INK} />
-      {wrap(draw.place, 24).map((line, i) => (
-        <text
-          key={line}
-          x="200"
-          y={44 + i * 20}
-          textAnchor="middle"
-          fill={GOLD}
-          fontSize={FS}
-          fontWeight="700"
-        >
-          {line}
-        </text>
+      <SampleDefs />
+      <PaperSheet x={48} y={48} w={320} h={70} rotate={0} title={draw.place} />
+      {draw.handOver.slice(0, 3).map((item, i) => (
+        <DocumentCard key={item} name={item} x={56} y={132 + i * 74} w={292} h={68} rotate={i === 1 ? 1.5 : -1} />
       ))}
-      <rect x="20" y="214" width="360" height="18" fill={INK} />
-      {draw.handOver.map((item, i) => {
-        const count = draw.handOver.length;
-        if (count >= 3) {
-          const y = 88 + i * 42;
-          return (
-            <g key={item}>
-              <rect
-                x="48"
-                y={y}
-                width="304"
-                height="38"
-                rx="6"
-                fill={PAPER}
-                stroke={INK}
-                strokeWidth="2"
-              />
-              <text
-                x="200"
-                y={y + 26}
-                textAnchor="middle"
-                fill={INK}
-                fontSize={FS}
-                fontWeight="700"
-              >
-                {item}
-              </text>
-            </g>
-          );
-        }
-        const w = count === 1 ? 220 : 160;
-        const gap = 12;
-        const total = count * w + (count - 1) * gap;
-        const x = (VB_W - total) / 2 + i * (w + gap);
-        return (
-          <g key={item}>
-            <rect
-              x={x}
-              y="100"
-              width={w}
-              height="100"
-              rx="6"
-              fill={PAPER}
-              stroke={INK}
-              strokeWidth="2"
-            />
-            {wrap(item, 13).map((line, li) => (
-              <text
-                key={`${item}-${li}`}
-                x={x + w / 2}
-                y={140 + li * 22}
-                textAnchor="middle"
-                fill={INK}
-                fontSize={FS}
-                fontWeight="700"
-              >
-                {line}
-              </text>
-            ))}
-          </g>
-        );
-      })}
-      <text
-        x="200"
-        y="268"
-        textAnchor="middle"
-        fill={INK}
-        fontSize={FS}
-        fontWeight="600"
-      >
-        Đưa giấy tờ tại quầy
-      </text>
-      <circle cx="200" cy="310" r="22" fill={GOLD} stroke={INK} strokeWidth="2" />
-      <text
-        x="200"
-        y="317"
-        textAnchor="middle"
-        fill={INK}
-        fontSize={FS}
-        fontWeight="700"
-      >
-        Bạn
-      </text>
-      <Badge n={n} />
+      <StepBadge n={n} />
     </g>
   );
 }
 
-function Calendar({
+function CalendarScene({
   draw,
   n,
 }: {
@@ -562,67 +199,27 @@ function Calendar({
 }) {
   return (
     <g fontFamily="Be Vietnam Pro, sans-serif">
-      <rect
-        x="40"
-        y="24"
-        width="320"
-        height="312"
-        rx="12"
-        fill={PAPER}
-        stroke={INK}
-        strokeWidth="2"
-      />
-      <rect x="40" y="24" width="320" height="56" fill={RED} />
-      <text
-        x="200"
-        y="60"
-        textAnchor="middle"
-        fill="#fff"
-        fontSize="20"
-        fontWeight="700"
-      >
-        {clip(draw.mark ?? "Hạn cần nhớ", 20)}
-      </text>
-      {wrap(draw.headline, 18).map((line, i) => (
-        <text
-          key={line}
-          x="200"
-          y={140 + i * 28}
-          textAnchor="middle"
-          fill={INK}
-          fontSize="24"
-          fontWeight="700"
-        >
-          {line}
+      <SampleDefs />
+      <g filter="url(#paper-shadow)">
+        <rect x="70" y="56" width="260" height="250" rx="12" fill="#FBF6EA" stroke={INK} strokeWidth="1.6" />
+        <rect x="70" y="56" width="260" height="48" rx="12" fill={GOLD} />
+        <rect x="70" y="88" width="260" height="16" fill={GOLD} />
+        <text x="200" y="88" textAnchor="middle" fill={INK} fontSize={SAMPLE_FS} fontWeight="700">
+          {draw.mark ?? "Lịch"}
         </text>
-      ))}
-      {wrap(draw.detail, 24).map((line, i) => (
-        <text
-          key={line}
-          x="200"
-          y={220 + i * 24}
-          textAnchor="middle"
-          fill={INK}
-          fontSize={FS}
-        >
-          {line}
+        <text x="200" y="180" textAnchor="middle" fill={INK} fontSize="28" fontWeight="700">
+          {draw.headline}
         </text>
-      ))}
-      <ellipse
-        cx="200"
-        cy="168"
-        rx="130"
-        ry="48"
-        fill="none"
-        stroke={RED}
-        strokeWidth="3"
-      />
-      <Badge n={n} />
+        <text x="200" y="220" textAnchor="middle" fill={MUTED} fontSize={SAMPLE_FS}>
+          {draw.detail}
+        </text>
+      </g>
+      <StepBadge n={n} />
     </g>
   );
 }
 
-function Compare({
+function CompareScene({
   draw,
   n,
 }: {
@@ -631,77 +228,44 @@ function Compare({
 }) {
   return (
     <g fontFamily="Be Vietnam Pro, sans-serif">
-      <Paper x={16} title={draw.leftTitle} lines={draw.left} />
-      <Paper x={208} title={draw.rightTitle} lines={draw.right} />
-      <text
-        x="200"
-        y="338"
-        textAnchor="middle"
-        fill={RED}
-        fontSize={FS}
-        fontWeight="700"
-      >
-        Đặt cạnh nhau để đối chiếu
-      </text>
-      <Badge n={n} />
+      <SampleDefs />
+      <CompareCard x={52} y={52} title={draw.leftTitle} lines={draw.left} rotate={-1.5} />
+      <CompareCard x={52} y={196} title={draw.rightTitle} lines={draw.right} rotate={1.5} />
+      <StepBadge n={n} />
     </g>
   );
 }
 
-function Paper({
+function CompareCard({
   x,
+  y,
   title,
   lines,
+  rotate,
 }: {
   x: number;
+  y: number;
   title: string;
   lines: string[];
+  rotate: number;
 }) {
   return (
-    <g>
-      <rect
-        x={x}
-        y="28"
-        width="176"
-        height="286"
-        rx="8"
-        fill={PAPER}
-        stroke={INK}
-        strokeWidth="2"
-      />
-      <rect x={x} y="28" width="176" height="48" fill={GOLD} />
-      {wrap(title, 12).map((line, i) => (
-        <text
-          key={line}
-          x={x + 88}
-          y={48 + i * 18}
-          textAnchor="middle"
-          fill={INK}
-          fontSize={FS}
-          fontWeight="700"
-        >
+    <g transform={`rotate(${rotate} ${x + 150} ${y + 66})`} filter="url(#paper-shadow)">
+      <rect x={x} y={y} width="300" height="132" rx="8" fill="#FBF6EA" stroke={INK} strokeWidth="1.6" />
+      <rect x={x} y={y} width="300" height="8" fill={GOLD} />
+      <text x={x + 150} y={y + 36} textAnchor="middle" fill={INK} fontSize={SAMPLE_FS} fontWeight="700">
+        {title}
+      </text>
+      {lines.map((line, i) => (
+        <text key={line} x={x + 150} y={y + 64 + i * 24} textAnchor="middle" fill={INK} fontSize={SAMPLE_FS}>
           {line}
         </text>
       ))}
-      {lines.flatMap((line, i) =>
-        wrap(line, 13).map((part, li) => (
-          <text
-            key={`${line}-${li}`}
-            x={x + 88}
-            y={108 + i * 52 + li * 22}
-            textAnchor="middle"
-            fill={INK}
-            fontSize={FS}
-          >
-            {part}
-          </text>
-        ))
-      )}
     </g>
   );
 }
 
-function Message({
+function MessageScene({
   draw,
   n,
 }: {
@@ -710,57 +274,27 @@ function Message({
 }) {
   return (
     <g fontFamily="Be Vietnam Pro, sans-serif">
-      <rect
-        x="28"
-        y="20"
-        width="344"
-        height="320"
-        rx="16"
-        fill={PAPER}
-        stroke={INK}
-        strokeWidth="2"
-      />
-      <text
-        x="200"
-        y="56"
-        textAnchor="middle"
-        fill={INK}
-        fontSize="20"
-        fontWeight="700"
-      >
-        {draw.title}
-      </text>
-      {draw.lines.map((line, i) => (
-        <g key={line}>
-          <rect
-            x="48"
-            y={80 + i * 80}
-            width="304"
-            height="68"
-            rx="12"
-            fill={GOLD}
-          />
-          {wrap(line, 24).map((part, li) => (
-            <text
-              key={`${line}-${li}`}
-              x="200"
-              y={108 + i * 80 + li * 22}
-              textAnchor="middle"
-              fill={INK}
-              fontSize={FS}
-              fontWeight="600"
-            >
-              {part}
+      <SampleDefs />
+      <g filter="url(#paper-shadow)">
+        <rect x="48" y="56" width="304" height="250" rx="16" fill="#FBF6EA" stroke={INK} strokeWidth="1.6" />
+        <text x="68" y="96" fill={INK} fontSize={SAMPLE_FS} fontWeight="700">
+          {draw.title}
+        </text>
+        {draw.lines.map((line, i) => (
+          <g key={line}>
+            <rect x="68" y={120 + i * 70} width="264" height="56" rx="12" fill="#FFF4C2" stroke={INK} strokeWidth="1.2" />
+            <text x="84" y={154 + i * 70} fill={INK} fontSize={SAMPLE_FS}>
+              {line}
             </text>
-          ))}
-        </g>
-      ))}
-      <Badge n={n} />
+          </g>
+        ))}
+      </g>
+      <StepBadge n={n} />
     </g>
   );
 }
 
-function Warn({
+function WarnScene({
   draw,
   n,
 }: {
@@ -769,76 +303,23 @@ function Warn({
 }) {
   return (
     <g fontFamily="Be Vietnam Pro, sans-serif">
-      <rect
-        x="24"
-        y="36"
-        width="352"
-        height="120"
-        rx="12"
-        fill="#F8D7D3"
-        stroke={RED}
-        strokeWidth="2"
-      />
-      <text
-        x="200"
-        y="72"
-        textAnchor="middle"
-        fill={RED}
-        fontSize="20"
-        fontWeight="700"
-      >
-        Không làm
-      </text>
-      {wrap(draw.bad, 26).map((line, i) => (
-        <text
-          key={line}
-          x="200"
-          y={104 + i * 22}
-          textAnchor="middle"
-          fill={INK}
-          fontSize={FS}
-        >
-          {line}
+      <SampleDefs />
+      <g filter="url(#paper-shadow)">
+        <rect x="48" y="64" width="304" height="100" rx="10" fill="#FBF6EA" stroke={RED} strokeWidth="2" />
+        <text x="68" y="122" fill={RED} fontSize={SAMPLE_FS} fontWeight="700">
+          {draw.bad}
         </text>
-      ))}
-      <rect
-        x="24"
-        y="180"
-        width="352"
-        height="120"
-        rx="12"
-        fill="#E7F6E7"
-        stroke={INK}
-        strokeWidth="2"
-      />
-      <text
-        x="200"
-        y="216"
-        textAnchor="middle"
-        fill={INK}
-        fontSize="20"
-        fontWeight="700"
-      >
-        Nên làm
-      </text>
-      {wrap(draw.good, 26).map((line, i) => (
-        <text
-          key={line}
-          x="200"
-          y={248 + i * 22}
-          textAnchor="middle"
-          fill={INK}
-          fontSize={FS}
-        >
-          {line}
+        <rect x="48" y="188" width="304" height="100" rx="10" fill="#FBF6EA" stroke={INK} strokeWidth="1.6" />
+        <text x="68" y="246" fill={INK} fontSize={SAMPLE_FS} fontWeight="700">
+          {draw.good}
         </text>
-      ))}
-      <Badge n={n} />
+      </g>
+      <StepBadge n={n} />
     </g>
   );
 }
 
-function Calc({
+function CalcScene({
   draw,
   n,
 }: {
@@ -847,78 +328,30 @@ function Calc({
 }) {
   return (
     <g fontFamily="Be Vietnam Pro, sans-serif">
-      <rect
-        x="36"
-        y="20"
-        width="328"
-        height="320"
-        rx="16"
-        fill={PAPER}
-        stroke={INK}
-        strokeWidth="2"
-      />
-      <text
-        x="200"
-        y="56"
-        textAnchor="middle"
-        fill={INK}
-        fontSize="20"
-        fontWeight="700"
-      >
-        Máy tính trên trang
-      </text>
-      {draw.fields.map((field, i) => (
-        <g key={field.label}>
-          <text x="56" y={92 + i * 64} fill={MUTED} fontSize={FS} fontWeight="700">
-            {field.label}
-          </text>
-          <rect
-            x="56"
-            y={100 + i * 64}
-            width="288"
-            height="36"
-            rx="8"
-            fill="#F3EFE6"
-            stroke={INK}
-            strokeWidth="1.5"
-          />
-          <text
-            x="68"
-            y={125 + i * 64}
-            fill={INK}
-            fontSize={FS}
-            fontStyle="italic"
-          >
-            {field.value}
-          </text>
-        </g>
-      ))}
-      <rect x="56" y="268" width="288" height="48" rx="10" fill={GOLD} />
-      <text
-        x="200"
-        y="300"
-        textAnchor="middle"
-        fill={INK}
-        fontSize="20"
-        fontWeight="700"
-      >
-        {draw.button}
-      </text>
-      <ellipse
-        cx="200"
-        cy="292"
-        rx="150"
-        ry="30"
-        fill="none"
-        stroke={RED}
-        strokeWidth="3"
-      />
-      <Badge n={n} />
+      <SampleDefs />
+      <PaperSheet x={48} y={52} w={304} h={260} rotate={-1} title="Máy tính trên trang">
+        <ExamplePill x={260} y={268} />
+        {draw.fields.map((field, i) => (
+          <g key={field.label}>
+            <text x={68} y={140 + i * 48} fill={MUTED} fontSize={SAMPLE_FS} fontWeight="700">
+              {field.label}
+            </text>
+            <text x={68} y={164 + i * 48} fill={INK} fontSize="20" fontStyle="italic">
+              {field.value}
+            </text>
+          </g>
+        ))}
+        <rect x="78" y="230" width="244" height="48" rx="10" fill={GOLD} stroke={INK} strokeWidth="1.4" />
+        <text x="200" y="261" textAnchor="middle" fill={INK} fontSize={SAMPLE_FS} fontWeight="700">
+          {draw.button}
+        </text>
+      </PaperSheet>
+      <StepBadge n={n} />
     </g>
   );
 }
 
-function Notebook({
+function NotebookScene({
   draw,
   n,
 }: {
@@ -927,50 +360,21 @@ function Notebook({
 }) {
   return (
     <g fontFamily="Be Vietnam Pro, sans-serif">
-      <rect
-        x="48"
-        y="20"
-        width="304"
-        height="320"
-        rx="6"
-        fill="#FFFDF6"
-        stroke={INK}
-        strokeWidth="2"
-      />
-      <rect x="48" y="20" width="28" height="320" fill={GOLD} />
-      {[0, 1, 2, 3, 4, 5].map((i) => (
-        <circle key={i} cx="62" cy={56 + i * 48} r="6" fill={CREAM} stroke={INK} />
-      ))}
-      <text x="96" y="56" fill={INK} fontSize="20" fontWeight="700">
-        {draw.title}
-      </text>
-      {draw.lines.map((line, i) => (
-        <g key={line}>
-          <line
-            x1="96"
-            y1={92 + i * 48}
-            x2="332"
-            y2={92 + i * 48}
-            stroke="#D9CBB0"
-            strokeWidth="2"
-          />
-          <text
-            x="96"
-            y={84 + i * 48}
-            fill={INK}
-            fontSize={FS}
-            fontStyle="italic"
-          >
-            {clip(line, 22)}
+      <SampleDefs />
+      <PaperSheet x={56} y={52} w={300} h={270} rotate={-2} title={draw.title}>
+        <ExamplePill x={268} y={278} />
+        {draw.lines.map((line, i) => (
+          <text key={line} x={80} y={150 + i * 42} fill={INK} fontSize={SAMPLE_FS}>
+            {line}
           </text>
-        </g>
-      ))}
-      <Badge n={n} />
+        ))}
+      </PaperSheet>
+      <StepBadge n={n} />
     </g>
   );
 }
 
-function IdCard({
+function IdScene({
   draw,
   n,
 }: {
@@ -979,66 +383,30 @@ function IdCard({
 }) {
   return (
     <g fontFamily="Be Vietnam Pro, sans-serif">
-      <rect
-        x="36"
-        y="48"
-        width="328"
-        height="200"
-        rx="16"
-        fill={PAPER}
-        stroke={INK}
-        strokeWidth="3"
-      />
-      <rect x="36" y="48" width="328" height="44" rx="16" fill={INK} />
-      <text
-        x="200"
-        y="78"
-        textAnchor="middle"
-        fill={GOLD}
-        fontSize="20"
-        fontWeight="700"
-      >
-        Thẻ căn cước
-      </text>
-      <rect x="56" y="112" width="72" height="96" rx="6" fill="#EFE4CC" />
-      <text x="148" y="132" fill={MUTED} fontSize={FS}>
-        Họ tên
-      </text>
-      <text x="148" y="158" fill={INK} fontSize="20" fontStyle="italic">
-        {draw.name}
-      </text>
-      <text x="148" y="190" fill={MUTED} fontSize={FS}>
-        Ngày sinh
-      </text>
-      <text x="148" y="216" fill={INK} fontSize="20" fontStyle="italic">
-        {draw.birth}
-      </text>
-      <text
-        x="200"
-        y="286"
-        textAnchor="middle"
-        fill={INK}
-        fontSize={FS}
-        fontWeight="700"
-      >
-        {draw.ages}
-      </text>
-      <text
-        x="200"
-        y="322"
-        textAnchor="middle"
-        fill={RED}
-        fontSize={FS}
-        fontWeight="700"
-      >
-        Ví dụ
-      </text>
-      <Badge n={n} />
+      <SampleDefs />
+      <g filter="url(#paper-shadow)">
+        <rect x="48" y="70" width="304" height="190" rx="14" fill="#F4F7FB" stroke={INK} strokeWidth="1.6" />
+        <rect x="68" y="96" width="70" height="86" rx="6" fill="#D9E2EC" stroke={INK} strokeWidth="1.4" />
+        <circle cx="103" cy="126" r="14" fill="#FBF6EA" stroke={INK} strokeWidth="1.4" />
+        <path d="M80 170c6-16 40-16 46 0" fill="#FBF6EA" stroke={INK} strokeWidth="1.4" />
+        <rect x="292" y="96" width="36" height="26" rx="4" fill={GOLD} stroke={INK} strokeWidth="1.4" />
+        <text x="156" y="124" fill={INK} fontSize={SAMPLE_FS} fontWeight="700">
+          {draw.name}
+        </text>
+        <text x="156" y="154" fill={INK} fontSize={SAMPLE_FS}>
+          {draw.birth}
+        </text>
+        <text x="68" y="220" fill={INK} fontSize={SAMPLE_FS}>
+          {draw.ages}
+        </text>
+      </g>
+      <ExamplePill x={280} y={276} />
+      <StepBadge n={n} />
     </g>
   );
 }
 
-function Photo({
+function PhotoScene({
   draw,
   n,
 }: {
@@ -1047,45 +415,25 @@ function Photo({
 }) {
   return (
     <g fontFamily="Be Vietnam Pro, sans-serif">
-      <rect
-        x="70"
-        y="36"
-        width="260"
-        height="180"
-        rx="12"
-        fill={INK}
-      />
-      <circle cx="200" cy="126" r="48" fill="#2A2A2A" stroke={GOLD} strokeWidth="6" />
-      <circle cx="200" cy="126" r="22" fill={CREAM} />
-      <rect x="292" y="52" width="22" height="14" rx="3" fill={GOLD} />
-      <text
-        x="200"
-        y="248"
-        textAnchor="middle"
-        fill={INK}
-        fontSize="20"
-        fontWeight="700"
-      >
-        {draw.subject}
-      </text>
+      <SampleDefs />
+      <g filter="url(#paper-shadow)">
+        <rect x="70" y="56" width="260" height="180" rx="8" fill="#fff" stroke={INK} strokeWidth="1.6" />
+        <rect x="86" y="72" width="228" height="120" rx="4" fill="#E7EEF5" stroke={INK} strokeWidth="1.3" />
+        <text x="200" y="216" textAnchor="middle" fill={INK} fontSize={SAMPLE_FS} fontWeight="700">
+          {draw.subject}
+        </text>
+      </g>
       {draw.items.map((item, i) => (
-        <text
-          key={item}
-          x="200"
-          y={280 + i * 24}
-          textAnchor="middle"
-          fill={INK}
-          fontSize={FS}
-        >
+        <text key={item} x="200" y={268 + i * 32} textAnchor="middle" fill={INK} fontSize={SAMPLE_FS}>
           {item}
         </text>
       ))}
-      <Badge n={n} />
+      <StepBadge n={n} />
     </g>
   );
 }
 
-function Payslip({
+function PayslipScene({
   draw,
   n,
 }: {
@@ -1094,84 +442,21 @@ function Payslip({
 }) {
   return (
     <g fontFamily="Be Vietnam Pro, sans-serif">
-      <rect
-        x="40"
-        y="20"
-        width="320"
-        height="320"
-        rx="8"
-        fill={PAPER}
-        stroke={INK}
-        strokeWidth="2"
-      />
-      <text
-        x="200"
-        y="56"
-        textAnchor="middle"
-        fill={INK}
-        fontSize="20"
-        fontWeight="700"
-      >
-        {draw.title}
-      </text>
-      <text
-        x="200"
-        y="82"
-        textAnchor="middle"
-        fill={RED}
-        fontSize={FS}
-        fontWeight="700"
-      >
-        Ví dụ
-      </text>
-      {draw.lines.map((line, i) => (
-        <g key={line.label}>
-          <text x="60" y={120 + i * 48} fill={MUTED} fontSize={FS}>
-            {line.label}
-          </text>
-          <text
-            x="340"
-            y={120 + i * 48}
-            textAnchor="end"
-            fill={INK}
-            fontSize={FS}
-            fontStyle="italic"
-            fontWeight="700"
-          >
-            {line.value}
-          </text>
-          <line
-            x1="60"
-            y1={132 + i * 48}
-            x2="340"
-            y2={132 + i * 48}
-            stroke="#E6DCC8"
-          />
-        </g>
-      ))}
-      <Badge n={n} />
+      <SampleDefs />
+      <PaperSheet x={48} y={52} w={304} h={270} rotate={-1.5} title={draw.title}>
+        <ExamplePill x={260} y={268} />
+        {draw.lines.map((line, i) => (
+          <g key={line.label}>
+            <text x={68} y={150 + i * 48} fill={MUTED} fontSize={SAMPLE_FS} fontWeight="700">
+              {line.label}
+            </text>
+            <text x={68} y={174 + i * 48} fill={INK} fontSize="20" fontStyle="italic">
+              {line.value}
+            </text>
+          </g>
+        ))}
+      </PaperSheet>
+      <StepBadge n={n} />
     </g>
   );
-}
-
-function wrap(text: string, size: number): string[] {
-  if (text.length <= size) return [text];
-  const words = text.split(" ");
-  const lines: string[] = [];
-  let current = "";
-  for (const word of words) {
-    const next = current ? `${current} ${word}` : word;
-    if (next.length > size && current) {
-      lines.push(current);
-      current = word;
-    } else {
-      current = next;
-    }
-  }
-  if (current) lines.push(current);
-  return lines.slice(0, 3);
-}
-
-function clip(text: string, size: number): string {
-  return text.length <= size ? text : `${text.slice(0, size - 1)}…`;
 }

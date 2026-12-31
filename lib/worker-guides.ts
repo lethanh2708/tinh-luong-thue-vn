@@ -68,6 +68,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
     ],
     citations: [
       CITATIONS.dependentRegister,
+      CITATIONS.dependentForm,
       CITATIONS.familyDeduction,
       CITATIONS.dependentIncome,
       "Nghị định 253/2026/NĐ-CP Điều 47 về đối tượng người phụ thuộc",
@@ -110,6 +111,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
     ],
     citations: [
       CITATIONS.pitSettlementDeadline,
+      CITATIONS.pitSettlementForm,
       CITATIONS.medicalTuitionSettlement,
       CITATIONS.otherDeductions,
       CITATIONS.familyDeduction,
@@ -191,7 +193,11 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       "Rút một lần rồi sau này thiếu năm đóng để hưởng lương hưu.",
       "Nhờ người lạ làm hồ sơ và đưa giấy tờ gốc, mật khẩu.",
     ],
-    citations: [CITATIONS.bhxhLumpSum],
+    citations: [
+      CITATIONS.bhxhLumpSum,
+      CITATIONS.bhxhLumpSumFile,
+      CITATIONS.bhxhBookElectronic,
+    ],
     guideVideoId: null,
     officialLinks: [
       {
@@ -217,7 +223,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       "Đối chiếu mức hưởng trên quyết định với mức lương đã đóng.",
     ],
     documents: [
-      "Đề nghị hưởng trợ cấp thất nghiệp theo Mẫu số 10 của Nghị định 374/2025/NĐ-CP.",
+      "Đề nghị hưởng trợ cấp thất nghiệp theo Mẫu số 10 ban hành kèm theo Nghị định 374/2025/NĐ-CP.",
       "Giấy tờ xác nhận chấm dứt hợp đồng, ví dụ quyết định thôi việc.",
       "Sổ bảo hiểm xã hội.",
     ],
@@ -235,6 +241,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       "Nghị định 374/2025/NĐ-CP khoản 1 và khoản 2 Điều 14: hồ sơ gồm Mẫu số 10, giấy tờ chấm dứt hợp đồng và sổ bảo hiểm xã hội; nộp cho tổ chức dịch vụ việc làm công",
       `Mức hưởng hằng tháng bằng ${WORKER_FIGURES.unemploymentRate * 100}% bình quân tiền lương đóng bảo hiểm thất nghiệp của ${WORKER_FIGURES.unemploymentAvgMonths} tháng gần nhất, tối đa ${WORKER_FIGURES.unemploymentCapMultiple} lần lương tối thiểu vùng.`,
       CITATIONS.minWage2027,
+      CITATIONS.bhxhBookElectronic,
     ],
     guideVideoId: null,
     officialLinks: [
@@ -559,7 +566,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
     ],
     steps: [
       `Xem tuổi của mình có trùng mốc ${WORKER_FIGURES.idRenewAges.join(", ")} hay không. Thẻ cấp, cấp đổi hoặc cấp lại trong ${WORKER_FIGURES.idRenewGraceYears} năm trước tuổi cấp đổi thì có giá trị đến tuổi cấp đổi tiếp theo.`,
-      "Làm thủ tục cấp đổi tại cơ quan quản lý căn cước theo hướng dẫn chính thức.",
+      "Làm thủ tục cấp đổi tại Công an cấp xã, hoặc đặt lịch qua Cổng Dịch vụ công Quốc gia hay ứng dụng định danh quốc gia (VNeID).",
       "Sau khi có thẻ mới, cập nhật với ngân hàng trên ứng dụng chính thức hoặc tại quầy. Chỉ làm trên kênh chính thức.",
       "Không bấm đường dẫn lạ yêu cầu “cập nhật căn cước”, và không đưa mã xác thực cho người gọi đến.",
     ],
@@ -576,7 +583,11 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       "Làm theo tin nhắn giả mạo ngân hàng.",
       "Nghĩ tiền trong tài khoản mất khi giao dịch bị tạm dừng. Thông tư nói tạm dừng giao dịch, không nói tiền bị xóa.",
     ],
-    citations: [CITATIONS.idCardRenew, CITATIONS.bankIdExpiry],
+    citations: [
+      CITATIONS.idCardRenew,
+      CITATIONS.bankIdExpiry,
+      CITATIONS.idCardRenewPlace,
+    ],
     guideVideoId: null,
     officialLinks: [
       {

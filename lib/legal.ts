@@ -72,6 +72,16 @@ export const CITATIONS = {
   holiday2027:
     "Luật 52/2026/QH16 khoản 8 Điều 1, sửa Điều 112 Bộ luật Lao động, hiệu lực 01/03/2027",
   idCardRenew: "Luật Căn cước 26/2023/QH15 Điều 21",
+  idCardRenewPlace:
+    "Cấp đổi thẻ căn cước tại Công an cấp xã; hồ sơ có Phiếu đề nghị giải quyết thủ tục về căn cước (Mẫu DC02). Nguồn: thủ tục công bố theo Quyết định 5710/QĐ-BCA-C06 ngày 01/7/2025, đăng trên cổng Công an tỉnh Ninh Bình",
+  dependentForm:
+    "Tờ khai đăng ký người phụ thuộc: Mẫu số 20-ĐKT (tự đăng ký) hoặc 20-ĐKT-TH (qua nơi trả thu nhập), Thông tư 90/2026/TT-BTC, từ 01/7/2026",
+  pitSettlementForm:
+    "Tờ khai quyết toán thuế TNCN của cá nhân tự quyết toán: Mẫu số 02/QTT-TNCN, Phụ lục I Thông tư 89/2026/TT-BTC, từ 01/7/2026",
+  bhxhLumpSumFile:
+    "Hồ sơ hưởng bảo hiểm xã hội một lần gồm sổ bảo hiểm xã hội và văn bản đề nghị của người lao động. Thủ tục theo Quyết định 863/QĐ-BNV ngày 07/8/2025, đăng trên xaydungchinhsach.chinhphu.vn",
+  bhxhBookElectronic:
+    "Sổ bảo hiểm xã hội bản điện tử và bản giấy có giá trị pháp lý như nhau: Luật Bảo hiểm xã hội 41/2024/QH15 khoản 2 Điều 25",
   bankIdExpiry:
     "Thông tư 17/2024/TT-NHNN khoản 3 Điều 19, áp dụng từ 01/01/2025",
   cicLookup:

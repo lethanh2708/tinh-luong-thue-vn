@@ -73,7 +73,7 @@ export const CITATIONS = {
     "Luật 52/2026/QH16 khoản 8 Điều 1, sửa Điều 112 Bộ luật Lao động, hiệu lực 01/03/2027",
   idCardRenew: "Luật Căn cước 26/2023/QH15 Điều 21",
   idCardRenewPlace:
-    "Cấp đổi thẻ căn cước tại Công an cấp xã; hồ sơ có Phiếu đề nghị giải quyết thủ tục về căn cước (Mẫu DC02). Nguồn: thủ tục công bố theo Quyết định 5710/QĐ-BCA-C06 ngày 01/7/2025, đăng trên cổng Công an tỉnh Ninh Bình",
+    "Luật Căn cước Điều 27: làm thủ tục tại cơ quan quản lý căn cước của Công an tỉnh, thành phố và Công an xã, phường, đặc khu. Thủ tục hiện hành theo hướng dẫn trên Cổng Thông tin Chính phủ ngày 03/9/2026, Quyết định 5230/QĐ-BCA-C06 ngày 18/8/2026. Nộp trực tuyến thì dùng Phiếu đề nghị giải quyết thủ tục về căn cước, Mẫu DC02, Thông tư 118/2026/TT-BCA",
   dependentForm:
     "Tờ khai đăng ký người phụ thuộc: Mẫu số 20-ĐKT (tự đăng ký) hoặc 20-ĐKT-TH (qua nơi trả thu nhập), Thông tư 90/2026/TT-BTC, từ 01/7/2026",
   pitSettlementForm:

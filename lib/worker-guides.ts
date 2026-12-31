@@ -566,7 +566,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
     ],
     steps: [
       `Xem tuổi của mình có trùng mốc ${WORKER_FIGURES.idRenewAges.join(", ")} hay không. Thẻ cấp, cấp đổi hoặc cấp lại trong ${WORKER_FIGURES.idRenewGraceYears} năm trước tuổi cấp đổi thì có giá trị đến tuổi cấp đổi tiếp theo.`,
-      "Làm thủ tục cấp đổi tại Công an cấp xã, hoặc đặt lịch qua Cổng Dịch vụ công Quốc gia hay ứng dụng định danh quốc gia (VNeID).",
+      "Làm thủ tục cấp đổi tại Công an cấp xã, Bộ phận một cửa cấp xã, hoặc cơ quan quản lý căn cước cấp tỉnh. Có thể đặt lịch qua Cổng Dịch vụ công Quốc gia hoặc ứng dụng định danh quốc gia.",
       "Sau khi có thẻ mới, cập nhật với ngân hàng trên ứng dụng chính thức hoặc tại quầy. Chỉ làm trên kênh chính thức.",
       "Không bấm đường dẫn lạ yêu cầu “cập nhật căn cước”, và không đưa mã xác thực cho người gọi đến.",
     ],

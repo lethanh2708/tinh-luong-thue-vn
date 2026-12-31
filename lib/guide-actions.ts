@@ -94,7 +94,7 @@ export const GUIDE_ACTIONS: Record<string, string[]> = {
   ],
   "doi-can-cuoc-het-han": [
     `Tính tuổi. Nếu sắp đủ ${WORKER_FIGURES.idRenewAges.join(", ")}, xem thẻ có thuộc trường hợp được dùng tiếp đến mốc sau hay không.`,
-    "Đến Công an cấp xã làm thủ tục cấp đổi, mang theo thẻ căn cước hiện có.",
+    "Đến Công an cấp xã, Bộ phận một cửa cấp xã, hoặc cơ quan quản lý căn cước cấp tỉnh. Mang theo thẻ căn cước hiện có.",
     "Có thẻ mới thì cập nhật trên ứng dụng chính thức của ngân hàng hoặc mang thẻ ra quầy.",
     "Không bấm đường dẫn trong tin nhắn lạ. Không đọc mã xác thực cho người gọi đến.",
   ],

@@ -93,7 +93,7 @@ export const GUIDE_FACTS: Record<
     who: "Người đến tuổi cấp đổi thẻ căn cước, hoặc giấy tờ sắp hết hiệu lực.",
     deadline: `Cấp đổi khi đủ ${WORKER_FIGURES.idRenewAges.join(", ")} tuổi. Ngân hàng báo trước ít nhất ${WORKER_FIGURES.bankIdNoticeDays} ngày.`,
     papers: "Thẻ căn cước hiện có.",
-    where: "Công an cấp xã, rồi cập nhật với ngân hàng trên kênh chính thức.",
+    where: "Công an cấp xã, Bộ phận một cửa cấp xã, hoặc cơ quan quản lý căn cước cấp tỉnh. Sau đó cập nhật với ngân hàng trên kênh chính thức.",
   },
   "tra-no-xau-cic": {
     who: "Người muốn xem thông tin tín dụng của chính mình.",

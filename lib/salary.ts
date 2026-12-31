@@ -1,20 +1,26 @@
 import {
-  APPLY_BH_CEILING,
-  BASE_SALARY_VND,
+  BHXH_BHYT_CAP,
   BHXH_EMPLOYEE_RATE,
-  BHYT_EMPLOYEE_RATE,
   BHTN_EMPLOYEE_RATE,
+  BHYT_EMPLOYEE_RATE,
   DEPENDENT_DEDUCTION,
-  MIN_WAGE_BY_REGION,
+  DEPENDENT_DEDUCTION_YEAR,
+  MEDICAL_DEDUCTION_CAP_YEAR,
+  PENSION_INSURANCE_CAP_MONTH,
   PERSONAL_DEDUCTION,
-  TNCN_BRACKETS,
+  PERSONAL_DEDUCTION_YEAR,
+  TNCN_BRACKETS_MONTH,
+  TNCN_BRACKETS_YEAR,
+  TUITION_DEDUCTION_CAP_YEAR,
+  bhtnCap,
   type RegionCode,
+  type TaxYear,
 } from "./tax-2026";
-
-const BH_CEILING_MULTIPLIER = 20;
-
-const NOTE_BHXH_BHYT_PENDING =
-  "Trần BHXH/BHYT (20× lương cơ sở): cần cập nhật";
+import {
+  BASE_SALARY_VND,
+  CITATIONS,
+  VERIFICATION_NOTES,
+} from "./legal";
 
 export type BracketRow = {
   from: number;
@@ -24,14 +30,38 @@ export type BracketRow = {
   taxInBracket: number;
 };
 
-export type GrossToNetResult = {
+export type GrossToNetInput = {
   gross: number;
+  dependents: number;
+  region: RegionCode;
+  year: TaxYear;
+  /** Lương làm căn cứ đóng BH. Bỏ trống thì lấy bằng gross. */
+  insuranceSalary?: number | null;
+  /** BHXH tự nguyện + BHYT tự nguyện đã đóng trong tháng */
+  voluntaryInsurance?: number;
+  /** Hưu trí bổ sung + hưu trí tự nguyện + nhân thọ trong tháng (cả NLĐ và NSDLĐ) */
+  pensionInsurance?: number;
+};
+
+export type YearlySettlementInput = GrossToNetInput & {
+  medicalExpenses?: number;
+  tuitionExpenses?: number;
+  charity?: number;
+};
+
+export type GrossToNetResult = {
+  year: TaxYear;
+  gross: number;
+  insuranceSalary: number;
   dependents: number;
   region: RegionCode;
   bhxh: number;
   bhyt: number;
   bhtn: number;
   bhTotal: number;
+  voluntaryInsurance: number;
+  pensionInsuranceRaw: number;
+  pensionInsuranceDeductible: number;
   incomeAfterBh: number;
   personalDeduction: number;
   dependentDeduction: number;
@@ -40,30 +70,55 @@ export type GrossToNetResult = {
   personalIncomeTax: number;
   net: number;
   brackets: BracketRow[];
-  applyCeiling: boolean;
-  /** Trần BHTN = 20 × lương tối thiểu vùng */
   bhtnCap: number;
-  /** Trần BHXH/BHYT = 20 × lương cơ sở; null khi chưa có mức lương cơ sở */
-  bhxhBhytCap: number | null;
-  bhxhBhytCeilingPending: boolean;
+  bhxhBhytCap: number;
   notes: string[];
 };
 
-export function calcProgressiveTax(taxableIncome: number): {
+export type YearlySettlementResult = {
+  monthly: GrossToNetResult;
+  months: 12;
+  annualGross: number;
+  annualBh: number;
+  annualVoluntaryInsurance: number;
+  annualPensionDeductible: number;
+  annualPersonalDeduction: number;
+  annualDependentDeduction: number;
+  medicalRaw: number;
+  medicalDeductible: number;
+  tuitionRaw: number;
+  tuitionDeductible: number;
+  charity: number;
+  annualTaxableIncome: number;
+  annualTax: number;
+  annualNet: number;
+  brackets: BracketRow[];
+  notes: string[];
+};
+
+function clampMoney(value: number | null | undefined): number {
+  if (typeof value !== "number" || !Number.isFinite(value)) return 0;
+  return Math.max(0, value);
+}
+
+export function calcProgressiveTax(
+  taxableIncome: number,
+  brackets: ReadonlyArray<{ upTo: number | null; rate: number }> = TNCN_BRACKETS_MONTH
+): {
   tax: number;
   brackets: BracketRow[];
 } {
   let remaining = Math.max(0, taxableIncome);
   let lower = 0;
   let tax = 0;
-  const brackets: BracketRow[] = [];
+  const rows: BracketRow[] = [];
 
-  for (const b of TNCN_BRACKETS) {
+  for (const b of brackets) {
     const upper = b.upTo;
     const width = upper === null ? remaining : Math.max(0, upper - lower);
     const inBracket = Math.min(remaining, width);
     const taxInBracket = inBracket * b.rate;
-    brackets.push({
+    rows.push({
       from: lower,
       to: upper,
       rate: b.rate,
@@ -73,47 +128,33 @@ export function calcProgressiveTax(taxableIncome: number): {
     tax += taxInBracket;
     remaining -= inBracket;
     lower = upper ?? lower;
-    if (remaining <= 0) {
-      // vẫn giữ các bậc còn lại với 0 để bảng đủ
-      continue;
-    }
   }
 
-  return { tax, brackets };
-}
-
-function resolveBhxhBhytCeiling(gross: number): {
-  cap: number | null;
-  base: number;
-  pending: boolean;
-} {
-  if (typeof BASE_SALARY_VND === "number" && Number.isFinite(BASE_SALARY_VND)) {
-    const cap = BH_CEILING_MULTIPLIER * BASE_SALARY_VND;
-    return { cap, base: Math.min(gross, cap), pending: false };
-  }
-  return { cap: null, base: gross, pending: true };
+  return { tax, brackets: rows };
 }
 
 /**
- * Gross → Net.
- * BHTN: min(gross, 20 × LTT vùng).
- * BHXH/BHYT: min(gross, 20 × lương cơ sở) nếu BASE_SALARY_VND là số; không thì trên gross.
+ * Gross → Net theo tháng.
+ * Y tế và học phí không trừ vào thuế tháng: hai khoản này chỉ được trừ khi tự quyết toán năm.
  */
-export function calcGrossToNet(
-  gross: number,
-  dependents: number,
-  region: RegionCode
-): GrossToNetResult {
-  const g = Math.max(0, gross);
-  const deps = Math.max(0, Math.floor(dependents));
+export function calcGrossToNet(input: GrossToNetInput): GrossToNetResult {
+  const year = input.year;
+  const g = clampMoney(input.gross);
+  const deps = Math.max(0, Math.floor(input.dependents || 0));
+  const insuranceSalary =
+    input.insuranceSalary === null || input.insuranceSalary === undefined
+      ? g
+      : clampMoney(input.insuranceSalary);
+  const voluntaryInsurance = clampMoney(input.voluntaryInsurance);
+  const pensionInsuranceRaw = clampMoney(input.pensionInsurance);
+  const pensionInsuranceDeductible = Math.min(
+    pensionInsuranceRaw,
+    PENSION_INSURANCE_CAP_MONTH
+  );
 
-  const bhtnCap = BH_CEILING_MULTIPLIER * MIN_WAGE_BY_REGION[region];
-  const bhtnBase = Math.min(g, bhtnCap);
-  const {
-    cap: bhxhBhytCap,
-    base: bhxhBhytBase,
-    pending: bhxhBhytCeilingPending,
-  } = resolveBhxhBhytCeiling(g);
+  const capBhtn = bhtnCap(year, input.region);
+  const bhxhBhytBase = Math.min(insuranceSalary, BHXH_BHYT_CAP);
+  const bhtnBase = Math.min(insuranceSalary, capBhtn);
 
   const bhxh = bhxhBhytBase * BHXH_EMPLOYEE_RATE;
   const bhyt = bhxhBhytBase * BHYT_EMPLOYEE_RATE;
@@ -123,31 +164,43 @@ export function calcGrossToNet(
   const incomeAfterBh = g - bhTotal;
   const personalDeduction = PERSONAL_DEDUCTION;
   const dependentDeduction = deps * DEPENDENT_DEDUCTION;
-  const totalDeduction = personalDeduction + dependentDeduction;
+  const totalDeduction =
+    personalDeduction +
+    dependentDeduction +
+    voluntaryInsurance +
+    pensionInsuranceDeductible;
   const taxableIncome = Math.max(0, incomeAfterBh - totalDeduction);
 
-  const { tax, brackets } = calcProgressiveTax(taxableIncome);
+  const { tax, brackets } = calcProgressiveTax(taxableIncome, TNCN_BRACKETS_MONTH);
   const net = g - bhTotal - tax;
 
   const notes: string[] = [
-    `Trần BHTN (20× LTT vùng ${region}): ${bhtnCap.toLocaleString("vi-VN")} đ`,
+    `Năm áp dụng: ${year}. Trần BHXH/BHYT (20 × lương cơ sở ${BASE_SALARY_VND.toLocaleString("vi-VN")}): ${BHXH_BHYT_CAP.toLocaleString("vi-VN")} đ. Căn cứ: ${CITATIONS.baseSalary}.`,
+    `Trần BHTN (20 × lương tối thiểu vùng ${input.region}, năm ${year}): ${capBhtn.toLocaleString("vi-VN")} đ. Căn cứ: ${CITATIONS.bhtnCeiling}.`,
+    `Y tế và học phí không trừ vào thuế tháng. Hai khoản này chỉ được trừ khi tự quyết toán năm. Căn cứ: ${CITATIONS.medicalTuitionSettlement}.`,
   ];
-  if (bhxhBhytCeilingPending) {
-    notes.push(NOTE_BHXH_BHYT_PENDING);
-  } else if (bhxhBhytCap !== null) {
+  if (pensionInsuranceRaw > PENSION_INSURANCE_CAP_MONTH) {
     notes.push(
-      `Trần BHXH/BHYT (20× lương cơ sở): ${bhxhBhytCap.toLocaleString("vi-VN")} đ`
+      `Bảo hiểm hưu trí bổ sung / nhân thọ chỉ được trừ tối đa ${PENSION_INSURANCE_CAP_MONTH.toLocaleString("vi-VN")} đ/tháng.`
     );
+  }
+  if (year === 2027) {
+    notes.push(VERIFICATION_NOTES.baseSalary2027);
   }
 
   return {
+    year,
     gross: g,
+    insuranceSalary,
     dependents: deps,
-    region,
+    region: input.region,
     bhxh,
     bhyt,
     bhtn,
     bhTotal,
+    voluntaryInsurance,
+    pensionInsuranceRaw,
+    pensionInsuranceDeductible,
     incomeAfterBh,
     personalDeduction,
     dependentDeduction,
@@ -156,10 +209,95 @@ export function calcGrossToNet(
     personalIncomeTax: tax,
     net,
     brackets,
-    applyCeiling: APPLY_BH_CEILING,
-    bhtnCap,
-    bhxhBhytCap,
-    bhxhBhytCeilingPending,
+    bhtnCap: capBhtn,
+    bhxhBhytCap: BHXH_BHYT_CAP,
     notes,
   };
+}
+
+/**
+ * Ước tính khi tự quyết toán năm: giả định 12 tháng giống tháng đã nhập.
+ * Trần y tế và học phí lấy từ lib/legal.ts.
+ */
+export function calcYearlySettlement(
+  input: YearlySettlementInput
+): YearlySettlementResult {
+  const monthly = calcGrossToNet(input);
+  const months = 12 as const;
+  const medicalRaw = clampMoney(input.medicalExpenses);
+  const tuitionRaw = clampMoney(input.tuitionExpenses);
+  const charity = clampMoney(input.charity);
+  const medicalDeductible = Math.min(medicalRaw, MEDICAL_DEDUCTION_CAP_YEAR);
+  const tuitionDeductible = Math.min(tuitionRaw, TUITION_DEDUCTION_CAP_YEAR);
+
+  const annualGross = monthly.gross * months;
+  const annualBh = monthly.bhTotal * months;
+  const annualVoluntaryInsurance = monthly.voluntaryInsurance * months;
+  const annualPensionDeductible = monthly.pensionInsuranceDeductible * months;
+  const annualPersonalDeduction = PERSONAL_DEDUCTION_YEAR;
+  const annualDependentDeduction = monthly.dependents * DEPENDENT_DEDUCTION_YEAR;
+
+  const annualTaxableIncome = Math.max(
+    0,
+    annualGross -
+      annualBh -
+      annualVoluntaryInsurance -
+      annualPensionDeductible -
+      annualPersonalDeduction -
+      annualDependentDeduction -
+      medicalDeductible -
+      tuitionDeductible -
+      charity
+  );
+
+  const { tax, brackets } = calcProgressiveTax(
+    annualTaxableIncome,
+    TNCN_BRACKETS_YEAR
+  );
+
+  const notes = [
+    "Ước tính năm giả định 12 tháng giống tháng bạn vừa nhập.",
+    `Y tế và học phí chỉ được trừ khi tự quyết toán, có hóa đơn và bảng kê. Căn cứ: ${CITATIONS.otherDeductions}; ${CITATIONS.medicalTuitionSettlement}.`,
+    `Y tế tối đa ${MEDICAL_DEDUCTION_CAP_YEAR.toLocaleString("vi-VN")} đ/năm; học phí tối đa ${TUITION_DEDUCTION_CAP_YEAR.toLocaleString("vi-VN")} đ/năm.`,
+  ];
+  if (medicalRaw > MEDICAL_DEDUCTION_CAP_YEAR) {
+    notes.push(
+      `Phần viện phí vượt trần ${MEDICAL_DEDUCTION_CAP_YEAR.toLocaleString("vi-VN")} đ/năm không được trừ.`
+    );
+  }
+  if (tuitionRaw > TUITION_DEDUCTION_CAP_YEAR) {
+    notes.push(
+      `Phần học phí vượt trần ${TUITION_DEDUCTION_CAP_YEAR.toLocaleString("vi-VN")} đ/năm không được trừ.`
+    );
+  }
+
+  return {
+    monthly,
+    months,
+    annualGross,
+    annualBh,
+    annualVoluntaryInsurance,
+    annualPensionDeductible,
+    annualPersonalDeduction,
+    annualDependentDeduction,
+    medicalRaw,
+    medicalDeductible,
+    tuitionRaw,
+    tuitionDeductible,
+    charity,
+    annualTaxableIncome,
+    annualTax: tax,
+    annualNet: annualGross - annualBh - tax,
+    brackets,
+    notes,
+  };
+}
+
+/** Tương thích lời gọi cũ: calcGrossToNet(gross, dependents, region) dùng năm 2026. */
+export function calcGrossToNetLegacy(
+  gross: number,
+  dependents: number,
+  region: RegionCode
+): GrossToNetResult {
+  return calcGrossToNet({ gross, dependents, region, year: 2026 });
 }

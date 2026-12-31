@@ -1,194 +1,145 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DISCLAIMER_VI, HKD_INDUSTRY_PRESETS } from "@/lib/tax-2026";
 import {
-  DISCLAIMER_VI,
-  HKD_INDUSTRY_PRESETS,
-  HKD_REVENUE_THRESHOLDS,
-} from "@/lib/tax-2026";
-import { formatPercent, formatVnd } from "@/lib/format";
+  CITATIONS,
+  HKD_VAT_CUT_EXCLUSIONS,
+  LEGAL_CHECKED_ON,
+  VERIFICATION_NOTES,
+} from "@/lib/legal";
+import { formatPercent } from "@/lib/format";
+import { canonical } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Thuế hộ kinh doanh 2026: nhóm doanh thu & ngành",
+  title: "Thuế hộ kinh doanh: nhóm doanh thu và ngành",
   description:
-    "Giải thích nhóm doanh thu hộ kinh doanh 2026 (miễn ≤1 tỷ, trên 1–3 tỷ, 3–50 tỷ…) và preset ngành GTGT/TNCN theo khung NĐ 141/2026. Có máy tính ước tính.",
+    "Giải thích thuế hộ kinh doanh: ngưỡng 1 tỷ, cách tỷ lệ hoặc thu nhập năm 2026–2027, giảm 30% TNCN theo NĐ 398/2026.",
+  ...canonical("/huong-dan/thue-ho-kinh-doanh-2026"),
 };
 
 export default function ThueHkdGuidePage() {
   return (
     <article className="space-y-8">
       <header className="space-y-3">
-        <p className="text-sm font-medium uppercase tracking-wide text-accent">
+        <p className="text-sm font-medium uppercase tracking-wide text-label-red">
           Hướng dẫn
         </p>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-          Thuế hộ kinh doanh 2026: nhóm doanh thu và ngành
+        <h1 className="text-3xl font-semibold tracking-tight text-ink">
+          Thuế hộ kinh doanh: nhóm doanh thu và ngành
         </h1>
-        <p className="text-sm leading-relaxed text-ink-muted">
-          Hộ kinh doanh (HKD) thường quan tâm mức doanh thu năm và ngành để ước
-          tính GTGT và TNCN. Bài này tóm tắt khung tham chiếu trên site (gắn{" "}
-          <strong className="text-ink">NĐ 141/2026</strong>), rồi dẫn tới{" "}
+        <p className="text-lg leading-relaxed text-ink-muted">
+          Văn bản gốc: {CITATIONS.hkdBase}. Ngưỡng 1 tỷ áp dụng từ 01/01/2026.
+          Máy tính nằm ở{" "}
           <Link
             href="/thue-ho-kinh-doanh"
             className="text-accent underline-offset-4 hover:underline"
           >
-            máy tính thuế hộ kinh doanh
+            trang thuế hộ kinh doanh
           </Link>
           .
         </p>
       </header>
 
-      <section className="space-y-3 text-sm leading-relaxed text-ink-muted">
-        <h2 className="text-lg font-semibold text-ink">
-          Vì sao cần phân nhóm theo doanh thu?
-        </h2>
-        <p>
-          Không phải mọi mức doanh thu đều chịu thuế theo cùng một cách. Trên
-          công cụ MVP, doanh thu năm được chia thành các nhóm ước tính để biết
-          khi nào có thể miễn GTGT + TNCN theo khung tham chiếu, và khi nào áp
-          tỷ lệ trên doanh thu theo ngành. Mục tiêu là giúp chủ hộ hình dung
-          nhanh — không thay thế kê khai hay tư vấn thuế chính thức.
-        </p>
-      </section>
-
-      <section className="space-y-3 text-sm leading-relaxed text-ink-muted">
-        <h2 className="text-lg font-semibold text-ink">
-          Các nhóm doanh thu năm trên site
-        </h2>
+      <section className="space-y-3 text-lg leading-relaxed text-ink-muted">
+        <h2 className="text-2xl font-semibold text-ink">Kỳ tính thuế 2026</h2>
         <ul className="list-disc space-y-2 pl-5">
           <li>
-            <strong className="text-ink">
-              ≤ {formatVnd(HKD_REVENUE_THRESHOLDS.exemptUpTo)}
-            </strong>
-            : nhóm miễn GTGT + TNCN theo ước tính khung NĐ 141/2026 trên MVP.
+            Từ 1 tỷ trở xuống: không chịu GTGT, không phải nộp TNCN. Vẫn phải
+            thông báo doanh thu thực tế chậm nhất 31/01 năm sau.
           </li>
           <li>
-            <strong className="text-ink">
-              Trên {formatVnd(HKD_REVENUE_THRESHOLDS.exemptUpTo)} đến{" "}
-              {formatVnd(HKD_REVENUE_THRESHOLDS.group2UpTo)}
-            </strong>
-            : nhóm chịu thuế ước tính theo tỷ lệ ngành (GTGT + TNCN trên doanh
-            thu).
+            Trên 1 tỷ đến 3 tỷ: GTGT = tỷ lệ ngành × toàn bộ doanh thu. TNCN
+            được chọn: tỷ lệ ngành × (doanh thu − 1 tỷ), hoặc (doanh thu − chi
+            phí) × 15%.
           </li>
           <li>
-            <strong className="text-ink">
-              Trên {formatVnd(HKD_REVENUE_THRESHOLDS.group2UpTo)} đến{" "}
-              {formatVnd(HKD_REVENUE_THRESHOLDS.group3UpTo)}
-            </strong>
-            : nhóm tiếp theo trong cùng khung ước tính theo ngành.
+            Trên 3 tỷ đến 50 tỷ: GTGT theo tỷ lệ trên toàn bộ doanh thu; TNCN =
+            (doanh thu − chi phí) × 17%.
           </li>
           <li>
-            <strong className="text-ink">
-              Trên {formatVnd(HKD_REVENUE_THRESHOLDS.group3UpTo)}
-            </strong>
-            : nhóm còn lại — vẫn dùng preset ngành trên máy tính; thực tế có thể
-            có nghĩa vụ và phương pháp khác, cần đối chiếu văn bản gốc.
+            Trên 50 tỷ: TNCN = (doanh thu − chi phí) × 20%.
           </li>
         </ul>
+      </section>
+
+      <section className="space-y-3 text-lg leading-relaxed text-ink-muted">
+        <h2 className="text-2xl font-semibold text-ink">
+          Giảm 20% tỷ lệ GTGT đến hết năm 2026
+        </h2>
         <p>
-          Ngưỡng trên lấy từ hằng số trong mã nguồn site; khi quy định thay đổi,
-          hãy ưu tiên văn bản pháp luật và hướng dẫn cơ quan thuế.
+          Hộ, cá nhân kinh doanh tính thuế GTGT theo tỷ lệ % trên doanh thu được
+          giảm 20% mức tỷ lệ đó khi bán hàng hóa, dịch vụ thuộc diện giảm. Áp
+          dụng từ 01/7/2025 đến hết 31/12/2026. Căn cứ: {CITATIONS.vatCut2026}.
+        </p>
+        <p>
+          Ví dụ: phân phối hàng hóa, doanh thu 2 tỷ, thuộc diện giảm thì tỷ lệ
+          1% còn 0,8%, GTGT = 16 triệu. Nếu không thuộc diện giảm thì vẫn 20
+          triệu. Doanh thu hỗn hợp thì tách phần được giảm và phần không được
+          giảm. Doanh thu từ 1 tỷ trở xuống vẫn không chịu GTGT.
+        </p>
+        <p>Không được giảm đối với:</p>
+        <ul className="list-disc space-y-1 pl-5">
+          {HKD_VAT_CUT_EXCLUSIONS.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        <p>
+          Hàng hóa, dịch vụ đang chịu thuế suất 5% hoặc không chịu thuế GTGT
+          cũng không được giảm theo chính sách này. Từ 01/01/2027 dùng lại tỷ lệ
+          thông thường. {CITATIONS.vatCutEnds}.
         </p>
       </section>
 
-      <section className="space-y-3 text-sm leading-relaxed text-ink-muted">
-        <h2 className="text-lg font-semibold text-ink">
-          Preset ngành: GTGT và TNCN trên doanh thu
-        </h2>
+      <section className="space-y-3 text-lg leading-relaxed text-ink-muted">
+        <h2 className="text-2xl font-semibold text-ink">Từ kỳ tính thuế 2027</h2>
         <p>
-          Với các nhóm chịu thuế, máy tính nhân doanh thu với tỷ lệ ước tính
-          theo ngành (không bịa thêm ngành ngoài danh sách MVP):
+          {CITATIONS.hkd2027Choice}: hộ, cá nhân kinh doanh doanh thu trên 1 tỷ
+          đến 10 tỷ được chọn nộp theo tỷ lệ trên phần doanh thu vượt 1 tỷ, hoặc
+          theo thu nhập. Ngưỡng 1 tỷ không chịu thuế không đổi. Nhóm trên 3 tỷ
+          đến 10 tỷ nếu chọn cách thu nhập thì thuế suất TNCN là 17%.
         </p>
+        <p>
+          Từ 01/01/2027, cá nhân cư trú được miễn thuế TNCN đối với thu nhập từ
+          kinh doanh cung cấp suất ăn cho cơ sở giáo dục, cơ sở khám bệnh, chữa
+          bệnh theo pháp luật về giáo dục, giáo dục nghề nghiệp, giáo dục đại học
+          và khám bệnh, chữa bệnh. Căn cứ: {CITATIONS.mealPitExempt2027}. Máy
+          tính trên trang này chưa tách riêng phần doanh thu suất ăn được miễn.
+        </p>
+      </section>
+
+      <section className="space-y-3 text-lg leading-relaxed text-ink-muted">
+        <h2 className="text-2xl font-semibold text-ink">Giảm 30% thuế TNCN</h2>
+        <p>
+          Hộ, cá nhân kinh doanh doanh thu năm không quá 10 tỷ được giảm 30% số
+          thuế TNCN phải nộp của năm 2026 và 2027, không phân biệt cách tính
+          ({CITATIONS.hkdReduction}). Nếu doanh thu thực tế vượt 10 tỷ thì phải
+          nộp lại phần đã giảm. Số liệu đối chiếu ngày {LEGAL_CHECKED_ON}.
+        </p>
+      </section>
+
+      <section className="space-y-3 text-lg leading-relaxed text-ink-muted">
+        <h2 className="text-2xl font-semibold text-ink">Tỷ lệ theo nhóm ngành</h2>
         <ul className="list-disc space-y-2 pl-5">
           {HKD_INDUSTRY_PRESETS.map((p) => (
             <li key={p.id}>
               <strong className="text-ink">{p.label}</strong>: GTGT{" "}
-              {formatPercent(p.gtgtRate, 1)}, TNCN {formatPercent(p.tncnRate, 1)}{" "}
-              trên doanh thu (ước tính).
+              {p.gtgtExempt ? "không chịu thuế" : formatPercent(p.gtgtRate, 1)},
+              TNCN {formatPercent(p.tncnRate, 1)}.
             </li>
           ))}
         </ul>
         <p>
-          Ví dụ minh họa: doanh thu trên ngưỡng miễn, ngành phân phối hàng hóa
-          → thuế ước ≈ doanh thu × (1% + 0,5%). Đổi ngành sẽ đổi tổng tỷ lệ;
-          luôn đọc nhãn &quot;ước tính&quot; trên kết quả.
+          GTGT tính trên toàn bộ doanh thu khi doanh thu trên 1 tỷ. TNCN theo tỷ
+          lệ chỉ tính trên phần doanh thu vượt 1 tỷ.
         </p>
+        <p>{VERIFICATION_NOTES.hkdIndustryRates}</p>
+        <p>{VERIFICATION_NOTES.agencyVat}</p>
+        <p>{VERIFICATION_NOTES.digitalContentVat}</p>
       </section>
 
-      <section className="space-y-3 text-sm leading-relaxed text-ink-muted">
-        <h2 className="text-lg font-semibold text-ink">
-          Cách dùng máy tính trên site
-        </h2>
-        <ol className="list-decimal space-y-2 pl-5">
-          <li>Nhập doanh thu năm (VND).</li>
-          <li>Chọn preset ngành phù hợp hoạt động chính.</li>
-          <li>
-            Xem nhóm doanh thu và ước tính GTGT, TNCN, tổng — kèm nguồn NĐ
-            141/2026 trên trang công cụ.
-          </li>
-        </ol>
-        <p>
-          Mở ngay:{" "}
-          <Link
-            href="/thue-ho-kinh-doanh"
-            className="font-medium text-accent underline-offset-4 hover:underline"
-          >
-            Thuế hộ kinh doanh 2026 (máy tính)
-          </Link>
-          . Nếu bạn vừa nhận lương từ công ty, xem thêm{" "}
-          <Link
-            href="/huong-dan/cach-tinh-luong-net-2026"
-            className="text-accent underline-offset-4 hover:underline"
-          >
-            cách tính lương net 2026
-          </Link>{" "}
-          hoặc{" "}
-          <Link
-            href="/tinh-luong"
-            className="text-accent underline-offset-4 hover:underline"
-          >
-            công cụ Gross → Net
-          </Link>
-          .
-        </p>
-      </section>
-
-      <section className="space-y-3 text-sm leading-relaxed text-ink-muted">
-        <h2 className="text-lg font-semibold text-ink">Điều cần nhớ</h2>
-        <ul className="list-disc space-y-1 pl-5">
-          <li>
-            Doanh thu &quot;năm&quot; trên máy tính là đầu vào bạn nhập; cách xác
-            định doanh thu chịu thuế trong hồ sơ thực tế có thể khác.
-          </li>
-          <li>
-            Ngành hỗn hợp hoặc hoạt động đặc thù có thể không khớp một preset —
-            chọn gần nhất chỉ để tham khảo.
-          </li>
-          <li>
-            Nghĩa vụ hóa đơn, sổ sách, lệ phí môn bài và thời hạn nộp không nằm
-            trong phạm vi máy tính đơn giản này.
-          </li>
-        </ul>
-      </section>
-
-      <aside className="rounded-xl border border-ink/10 bg-white/50 p-5 text-sm leading-relaxed text-ink-muted">
+      <aside className="rounded-2xl border border-ink/10 bg-paper p-5 text-base leading-relaxed text-ink-muted">
         <p className="font-medium text-ink">Miễn trừ trách nhiệm</p>
         <p className="mt-2">{DISCLAIMER_VI}</p>
-        <p className="mt-3">
-          Tiếp theo:{" "}
-          <Link
-            href="/thue-ho-kinh-doanh"
-            className="text-accent underline-offset-4 hover:underline"
-          >
-            Mở máy tính thuế hộ kinh doanh
-          </Link>
-          {" · "}
-          <Link
-            href="/luong-toi-thieu"
-            className="text-accent underline-offset-4 hover:underline"
-          >
-            Lương tối thiểu vùng 2026
-          </Link>
-        </p>
       </aside>
     </article>
   );

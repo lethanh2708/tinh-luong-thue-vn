@@ -1,83 +1,105 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { FollowButtons } from "@/components/FollowButtons";
+import { CHANNEL } from "@/lib/channel";
+import { canonical } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Giới thiệu",
   description:
-    "Giới thiệu site công cụ tính lương và thuế Việt Nam 2026 — tham khảo, không phải tư vấn thuế chính thức. Chủ sở hữu: Lê Tân Thành.",
+    `Giới thiệu ${CHANNEL.name} và các công cụ miễn phí trên trang này.`,
+  ...canonical("/gioi-thieu"),
 };
 
 const tools = [
   {
     href: "/tinh-luong",
-    title: "Tính lương Gross → Net",
-    desc: "Ước tính lương net, bảo hiểm và thuế TNCN theo khung 2026.",
+    title: "Tính lương Gross sang Net",
+    desc: "Ước tính lương net, bảo hiểm và thuế TNCN năm 2026 và 2027.",
   },
   {
     href: "/thue-ho-kinh-doanh",
     title: "Thuế hộ kinh doanh",
-    desc: "Ước tính GTGT + TNCN theo doanh thu và ngành (NĐ 141/2026).",
+    desc: "Ước tính GTGT và TNCN theo doanh thu, ngành và năm.",
   },
   {
     href: "/luong-toi-thieu",
     title: "Lương tối thiểu vùng",
-    desc: "Tra cứu mức tháng / giờ vùng I–IV (NĐ 293/2025).",
+    desc: "Tra mức tháng và giờ vùng I–IV năm 2026 và 2027.",
+  },
+  {
+    href: "/video",
+    title: "Thư viện video",
+    desc: "Video công khai của kênh, nhóm theo chủ đề.",
+  },
+  {
+    href: "/goc-nguoi-di-lam",
+    title: "Góc người đi làm",
+    desc: "Hướng dẫn từng bước, có căn cứ và ngày cập nhật.",
   },
 ];
 
 export default function GioiThieuPage() {
   return (
     <div className="space-y-8">
-      <header className="space-y-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-          Giới thiệu
-        </h1>
-        <p className="text-sm leading-relaxed text-ink-muted">
-          Site công cụ tính lương và thuế Việt Nam — tham khảo năm 2026.
-        </p>
+      <header className="flex items-start gap-4">
+        <Image
+          src="/logo.png"
+          alt={`Logo ${CHANNEL.name}`}
+          width={72}
+          height={72}
+          className="h-[72px] w-[72px] rounded-full bg-ink"
+        />
+        <div className="space-y-2">
+          <h1 className="text-3xl font-semibold tracking-tight text-ink">
+            Giới thiệu {CHANNEL.name}
+          </h1>
+          <p className="text-lg leading-relaxed text-ink-muted">{CHANNEL.tagline}</p>
+        </div>
       </header>
 
-      <section className="space-y-3 text-sm leading-relaxed text-ink-muted">
+      <section className="space-y-3 text-lg leading-relaxed text-ink-muted">
         <p>
-          <strong className="text-ink">Tính Lương &amp; Thuế VN</strong> cung cấp
-          các công cụ tiếng Việt giúp ước tính lương Gross → Net, thuế hộ kinh
-          doanh và tra cứu lương tối thiểu vùng. Số liệu gắn với khung pháp lý
-          tham khảo năm 2026; kết quả chỉ mang tính minh họa.
+          Tài Chính Thực Tế kể những chuyện tiền bạc thật trong đời sống người
+          Việt, những điều nhiều người gặp hằng ngày nhưng ít ai giải thích cho
+          rõ. Tiền của mình đi đâu, ai đang thu, mình được gì và mất gì.
         </p>
         <p>
-          Chủ sở hữu site: <strong className="text-ink">Lê Tân Thành</strong>.
+          Mỗi video bóc một chuyện tiền bạc quen thuộc bằng con số thật và quy
+          định hiện hành, nói bằng lời dễ hiểu. Trang này là nơi đi kèm: công cụ
+          tính lương, thuế và thư viện video.
         </p>
         <p>
-          Site <strong className="text-ink">không phải</strong> tư vấn thuế hay
-          pháp lý chính thức. Vui lòng đối chiếu văn bản pháp luật hiện hành hoặc
-          hỏi chuyên gia trước khi quyết định tài chính.
+          Nội dung là thông tin chung để tham khảo, không phải tư vấn thuế, pháp
+          lý hay tài chính cho từng người, không nhận làm hồ sơ, và không hứa
+          một kết quả cụ thể. Mọi quyết định về tiền bạc là của mỗi người.
+        </p>
+        <p>
+          Giọng đọc và hình minh họa trên kênh được tạo bằng công cụ AI. Nội dung
+          do kênh nghiên cứu, có dẫn nguồn văn bản pháp luật; chỉ mang tính thông
+          tin.
         </p>
       </section>
 
+      <FollowButtons />
+
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-ink">Công cụ trên site</h2>
+        <h2 className="text-2xl font-semibold text-ink">Công cụ trên trang</h2>
         <ul className="grid gap-3">
           {tools.map((t) => (
             <li key={t.href}>
               <Link
                 href={t.href}
-                className="block rounded-xl border border-ink/10 bg-white/50 p-4 shadow-sm transition hover:border-accent/40 hover:bg-white/80"
+                className="block rounded-2xl border border-ink/10 bg-paper p-5 shadow-card hover:border-gold"
               >
-                <span className="font-medium text-ink">{t.title}</span>
-                <p className="mt-1 text-sm text-ink-muted">{t.desc}</p>
+                <span className="text-lg font-medium text-ink">{t.title}</span>
+                <p className="mt-1 text-base text-ink-muted">{t.desc}</p>
               </Link>
             </li>
           ))}
         </ul>
       </section>
-
-      <p className="text-sm text-ink-muted">
-        Cần hỗ trợ? Xem trang{" "}
-        <Link href="/lien-he" className="text-accent underline-offset-4 hover:underline">
-          Liên hệ
-        </Link>
-        .
-      </p>
     </div>
   );
 }

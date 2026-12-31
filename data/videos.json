@@ -1,0 +1,644 @@
+{
+  "_meta": {
+    "channel": "Tài Chính Thực Tế",
+    "handle": "@taichinhthuctevn",
+    "channel_id": "UCpiW1rUQanylt6VwROdfwfw",
+    "channel_url": "https://www.youtube.com/@taichinhthuctevn",
+    "generated": "2026-12-28 (giờ VN)",
+    "sources": [
+      "RSS https://www.youtube.com/feeds/videos.xml?channel_id=UCpiW1rUQanylt6VwROdfwfw (15 video mới nhất, có ngày đăng)",
+      "yt-dlp --flat-playlist tab /videos (48) và /shorts (129), tiêu đề tiếng Việt",
+      "yt-dlp metadata từng video: ngày đăng (timestamp), thời lượng, availability=public"
+    ],
+    "selection": "60 video công khai mới nhất đã đăng, từ 15/11/2026 đến 28/12/2026 06:00 (giờ VN). Kênh có tổng 177 video công khai.",
+    "excluded": "Video đã lên lịch nhưng chưa công khai (ví dụ K1r2DCdHyGY, k3QLl1QjlrQ: YouTube báo Private video, không có trong tab công khai hay RSS) không đưa vào.",
+    "type_rule": "long = nằm ở tab /videos; short = nằm ở tab /shorts",
+    "categories": [
+      "Thuế",
+      "Lương & lao động",
+      "Ngân hàng & tín dụng",
+      "Nhà đất & thuê trọ",
+      "Giao thông & giấy tờ",
+      "Bảo hiểm & y tế",
+      "Gia đình & thừa kế",
+      "Khác"
+    ],
+    "category_note": "Phân loại theo tiêu đề. Video về tiết kiệm/lãi gửi xếp Ngân hàng & tín dụng; quán cà phê, làm thêm, phí sàn, giá vàng, lạm phát xếp Khác.",
+    "counts": {
+      "total": 60,
+      "long": 11,
+      "short": 49,
+      "by_category": {
+        "Giao thông & giấy tờ": 2,
+        "Nhà đất & thuê trọ": 6,
+        "Bảo hiểm & y tế": 6,
+        "Ngân hàng & tín dụng": 4,
+        "Thuế": 5,
+        "Lương & lao động": 26,
+        "Khác": 11
+      }
+    }
+  },
+  "videos": [
+    {
+      "id": "0nNIuaaXKkk",
+      "title": "Căn cước hết hạn: ngân hàng tạm dừng rút tiền, chuyển khoản",
+      "url": "https://www.youtube.com/shorts/0nNIuaaXKkk",
+      "published": "2026-12-28T06:00:24+07:00",
+      "published_date": "2026-12-28",
+      "type": "short",
+      "duration_seconds": 37,
+      "category": "Giao thông & giấy tờ"
+    },
+    {
+      "id": "PdPm8wmG0uU",
+      "title": "Đăng ảnh căn cước công dân lên mạng: bị đòi nợ chưa từng vay",
+      "url": "https://www.youtube.com/shorts/PdPm8wmG0uU",
+      "published": "2026-12-27T19:00:11+07:00",
+      "published_date": "2026-12-27",
+      "type": "short",
+      "duration_seconds": 38,
+      "category": "Giao thông & giấy tờ"
+    },
+    {
+      "id": "jHJulYcwK2k",
+      "title": "Bị Quỵt Tiền Cọc? 3 Bẫy Khiến Bạn Mất Trắng Và Cách Đòi Lại Đúng Luật",
+      "url": "https://www.youtube.com/watch?v=jHJulYcwK2k",
+      "published": "2026-12-27T09:00:13+07:00",
+      "published_date": "2026-12-27",
+      "type": "long",
+      "duration_seconds": 339,
+      "category": "Nhà đất & thuê trọ"
+    },
+    {
+      "id": "y4qzDNq0bYE",
+      "title": "Bảo hiểm y tế gián đoạn quá 3 tháng: mất mốc 5 năm",
+      "url": "https://www.youtube.com/shorts/y4qzDNq0bYE",
+      "published": "2026-12-27T07:00:25+07:00",
+      "published_date": "2026-12-27",
+      "type": "short",
+      "duration_seconds": 38,
+      "category": "Bảo hiểm & y tế"
+    },
+    {
+      "id": "vf2mg_M9Q4M",
+      "title": "Chuyển khoản nhầm tài khoản lạ: đòi sai cách mất trắng",
+      "url": "https://www.youtube.com/shorts/vf2mg_M9Q4M",
+      "published": "2026-12-26T19:00:06+07:00",
+      "published_date": "2026-12-26",
+      "type": "short",
+      "duration_seconds": 38,
+      "category": "Ngân hàng & tín dụng"
+    },
+    {
+      "id": "3dOfUxD6Bec",
+      "title": "Vứt hóa đơn viện phí, học phí: mất quyền trừ 47 triệu",
+      "url": "https://www.youtube.com/shorts/3dOfUxD6Bec",
+      "published": "2026-12-26T12:00:07+07:00",
+      "published_date": "2026-12-26",
+      "type": "short",
+      "duration_seconds": 44,
+      "category": "Thuế"
+    },
+    {
+      "id": "p3jR-BwT7Hk",
+      "title": "Chậm nộp tờ khai thuế: nợ ít hoặc không nợ vẫn bị phạt nặng",
+      "url": "https://www.youtube.com/shorts/p3jR-BwT7Hk",
+      "published": "2026-12-25T19:00:30+07:00",
+      "published_date": "2026-12-25",
+      "type": "short",
+      "duration_seconds": 34,
+      "category": "Thuế"
+    },
+    {
+      "id": "KkXb2W5cbH0",
+      "title": "Trả phòng rồi mà tiền cọc không được trả lại, chủ nhà có được giữ không? #Shorts",
+      "url": "https://www.youtube.com/shorts/KkXb2W5cbH0",
+      "published": "2026-12-25T07:00:13+07:00",
+      "published_date": "2026-12-25",
+      "type": "short",
+      "duration_seconds": 43,
+      "category": "Nhà đất & thuê trọ"
+    },
+    {
+      "id": "wtHeHOnrUZM",
+      "title": "Hết đơn hàng cho nghỉ trước Tết, lương được bao nhiêu? #Shorts",
+      "url": "https://www.youtube.com/shorts/wtHeHOnrUZM",
+      "published": "2026-12-24T19:00:08+07:00",
+      "published_date": "2026-12-24",
+      "type": "short",
+      "duration_seconds": 57,
+      "category": "Lương & lao động"
+    },
+    {
+      "id": "q_TGkgXh-EU",
+      "title": "Đi làm trễ bị công ty phạt tiền, trừ lương có đúng luật không?",
+      "url": "https://www.youtube.com/shorts/q_TGkgXh-EU",
+      "published": "2026-12-23T19:00:16+07:00",
+      "published_date": "2026-12-23",
+      "type": "short",
+      "duration_seconds": 47,
+      "category": "Lương & lao động"
+    },
+    {
+      "id": "2eiwY-TOYpY",
+      "title": "Bị đuổi việc trái luật, công ty phải bồi thường bao nhiêu?",
+      "url": "https://www.youtube.com/shorts/2eiwY-TOYpY",
+      "published": "2026-12-23T12:00:06+07:00",
+      "published_date": "2026-12-23",
+      "type": "short",
+      "duration_seconds": 67,
+      "category": "Lương & lao động"
+    },
+    {
+      "id": "baZ6Xs6KTnc",
+      "title": "Thử việc tối đa bao lâu, nghỉ ngang có phải bồi thường?",
+      "url": "https://www.youtube.com/shorts/baZ6Xs6KTnc",
+      "published": "2026-12-22T19:00:30+07:00",
+      "published_date": "2026-12-22",
+      "type": "short",
+      "duration_seconds": 49,
+      "category": "Lương & lao động"
+    },
+    {
+      "id": "fWiS9J2r2ZY",
+      "title": "Nghỉ việc bị công ty giam lương tháng cuối có đúng luật không?",
+      "url": "https://www.youtube.com/shorts/fWiS9J2r2ZY",
+      "published": "2026-12-22T12:00:28+07:00",
+      "published_date": "2026-12-22",
+      "type": "short",
+      "duration_seconds": 46,
+      "category": "Lương & lao động"
+    },
+    {
+      "id": "E8N5SWPYXHA",
+      "title": "6 bước đăng ký người phụ thuộc trên eTax Mobile trước hạn 31/12",
+      "url": "https://www.youtube.com/shorts/E8N5SWPYXHA",
+      "published": "2026-12-21T19:00:25+07:00",
+      "published_date": "2026-12-21",
+      "type": "short",
+      "duration_seconds": 89,
+      "category": "Thuế"
+    },
+    {
+      "id": "3mxsVY3KFYA",
+      "title": "Nghỉ việc trước Tết có mất trắng thưởng tháng 13 không?",
+      "url": "https://www.youtube.com/shorts/3mxsVY3KFYA",
+      "published": "2026-12-21T12:00:31+07:00",
+      "published_date": "2026-12-21",
+      "type": "short",
+      "duration_seconds": 60,
+      "category": "Lương & lao động"
+    },
+    {
+      "id": "6fbuzgsiPl0",
+      "title": "Lương 12 triệu, bảo hiểm xã hội chỉ đóng 5 triệu",
+      "url": "https://www.youtube.com/shorts/6fbuzgsiPl0",
+      "published": "2026-12-20T07:37:01+07:00",
+      "published_date": "2026-12-20",
+      "type": "short",
+      "duration_seconds": 48,
+      "category": "Bảo hiểm & y tế"
+    },
+    {
+      "id": "_HFO2lh1qvI",
+      "title": "Lương tối thiểu 4 vùng tăng từ 310.000 đến 390.000 đồng #shorts",
+      "url": "https://www.youtube.com/shorts/_HFO2lh1qvI",
+      "published": "2026-12-17T19:00:13+07:00",
+      "published_date": "2026-12-17",
+      "type": "short",
+      "duration_seconds": 47,
+      "category": "Lương & lao động"
+    },
+    {
+      "id": "6H2Vgp_X7Cg",
+      "title": "Lịch nghỉ Tết: Tết dương lịch 3 ngày, Tết âm 7 ngày #shorts",
+      "url": "https://www.youtube.com/shorts/6H2Vgp_X7Cg",
+      "published": "2026-12-16T10:15:49+07:00",
+      "published_date": "2026-12-16",
+      "type": "short",
+      "duration_seconds": 50,
+      "category": "Lương & lao động"
+    },
+    {
+      "id": "U2SSW6TP3F4",
+      "title": "Công ty không thưởng Tết, luật có bắt buộc không?",
+      "url": "https://www.youtube.com/shorts/U2SSW6TP3F4",
+      "published": "2026-12-11T20:05:43+07:00",
+      "published_date": "2026-12-11",
+      "type": "short",
+      "duration_seconds": 46,
+      "category": "Lương & lao động"
+    },
+    {
+      "id": "Ucx77oLBySw",
+      "title": "Bố mẹ mất, được nghỉ mấy ngày có lương? Luật quy định 3 ngày",
+      "url": "https://www.youtube.com/shorts/Ucx77oLBySw",
+      "published": "2026-12-10T19:00:12+07:00",
+      "published_date": "2026-12-10",
+      "type": "short",
+      "duration_seconds": 36,
+      "category": "Lương & lao động"
+    },
+    {
+      "id": "OK47gmV93F0",
+      "title": "Muốn nghỉ việc, phải báo trước mấy ngày? 45, 30 hay 3 ngày?",
+      "url": "https://www.youtube.com/shorts/OK47gmV93F0",
+      "published": "2026-12-10T12:00:29+07:00",
+      "published_date": "2026-12-10",
+      "type": "short",
+      "duration_seconds": 41,
+      "category": "Lương & lao động"
+    },
+    {
+      "id": "XsvZFEEkSjg",
+      "title": "Lương 12 triệu, bảo hiểm xã hội chỉ đóng 5 triệu",
+      "url": "https://www.youtube.com/watch?v=XsvZFEEkSjg",
+      "published": "2026-12-10T11:56:04+07:00",
+      "published_date": "2026-12-10",
+      "type": "long",
+      "duration_seconds": 367,
+      "category": "Bảo hiểm & y tế"
+    },
+    {
+      "id": "FaOOnA29UYU",
+      "title": "Nghỉ việc rồi, công ty giữ bằng gốc có đúng luật?",
+      "url": "https://www.youtube.com/shorts/FaOOnA29UYU",
+      "published": "2026-12-09T19:00:05+07:00",
+      "published_date": "2026-12-09",
+      "type": "short",
+      "duration_seconds": 34,
+      "category": "Lương & lao động"
+    },
+    {
+      "id": "YiD355hgBeo",
+      "title": "Công ty bắt chờ 2 tháng mới trả lương nghỉ việc?",
+      "url": "https://www.youtube.com/shorts/YiD355hgBeo",
+      "published": "2026-12-09T12:00:36+07:00",
+      "published_date": "2026-12-09",
+      "type": "short",
+      "duration_seconds": 37,
+      "category": "Lương & lao động"
+    },
+    {
+      "id": "2sjle_id55M",
+      "title": "Nghỉ việc rồi, bao lâu phải trả hết lương?",
+      "url": "https://www.youtube.com/shorts/2sjle_id55M",
+      "published": "2026-12-08T19:00:26+07:00",
+      "published_date": "2026-12-08",
+      "type": "short",
+      "duration_seconds": 34,
+      "category": "Lương & lao động"
+    },
+    {
+      "id": "ZrcIUqMeYqY",
+      "title": "Công ty nợ lương thì gửi đơn đòi ở đâu? #shorts",
+      "url": "https://www.youtube.com/shorts/ZrcIUqMeYqY",
+      "published": "2026-12-08T16:00:38+07:00",
+      "published_date": "2026-12-08",
+      "type": "short",
+      "duration_seconds": 41,
+      "category": "Lương & lao động"
+    },
+    {
+      "id": "03UEi56wxHw",
+      "title": "Công ty cho nghỉ ngay trước Tết: phải báo 30 ngày",
+      "url": "https://www.youtube.com/shorts/03UEi56wxHw",
+      "published": "2026-12-08T12:00:21+07:00",
+      "published_date": "2026-12-08",
+      "type": "short",
+      "duration_seconds": 35,
+      "category": "Lương & lao động"
+    },
+    {
+      "id": "9g5_0lho9Vs",
+      "title": "Trợ cấp mất việc: làm 10 năm sao chỉ vài tháng?",
+      "url": "https://www.youtube.com/shorts/9g5_0lho9Vs",
+      "published": "2026-12-07T19:00:37+07:00",
+      "published_date": "2026-12-07",
+      "type": "short",
+      "duration_seconds": 36,
+      "category": "Lương & lao động"
+    },
+    {
+      "id": "PKc1lqtkCBg",
+      "title": "Bị nợ lương có được nghỉ việc ngay không? #shorts",
+      "url": "https://www.youtube.com/shorts/PKc1lqtkCBg",
+      "published": "2026-12-07T16:00:34+07:00",
+      "published_date": "2026-12-07",
+      "type": "short",
+      "duration_seconds": 39,
+      "category": "Lương & lao động"
+    },
+    {
+      "id": "MHRtNzgwOXo",
+      "title": "Bị cắt người trước Tết: ít nhất 2 tháng lương?",
+      "url": "https://www.youtube.com/shorts/MHRtNzgwOXo",
+      "published": "2026-12-07T12:00:36+07:00",
+      "published_date": "2026-12-07",
+      "type": "short",
+      "duration_seconds": 33,
+      "category": "Lương & lao động"
+    },
+    {
+      "id": "VuBU-7UZNmU",
+      "title": "Lương tăng 738 nghìn: giá tăng làm mất bao nhiêu?",
+      "url": "https://www.youtube.com/watch?v=VuBU-7UZNmU",
+      "published": "2026-12-06T12:38:51+07:00",
+      "published_date": "2026-12-06",
+      "type": "long",
+      "duration_seconds": 388,
+      "category": "Lương & lao động"
+    },
+    {
+      "id": "pZmd-05smZg",
+      "title": "Công ty chậm lương 15 ngày phải trả lãi không? #shorts",
+      "url": "https://www.youtube.com/shorts/pZmd-05smZg",
+      "published": "2026-12-03T16:00:28+07:00",
+      "published_date": "2026-12-03",
+      "type": "short",
+      "duration_seconds": 37,
+      "category": "Lương & lao động"
+    },
+    {
+      "id": "880cdDRiEqQ",
+      "title": "Làm thêm: việc chính dễ sai 2,3 lần, trễ hạn 2,8 lần",
+      "url": "https://www.youtube.com/shorts/880cdDRiEqQ",
+      "published": "2026-12-02T19:00:29+07:00",
+      "published_date": "2026-12-02",
+      "type": "short",
+      "duration_seconds": 37,
+      "category": "Khác"
+    },
+    {
+      "id": "Um9KU1FiJHM",
+      "title": "Làm quán 25-30 nghìn một giờ, dạy kèm được bao nhiêu?",
+      "url": "https://www.youtube.com/shorts/Um9KU1FiJHM",
+      "published": "2026-12-01T19:00:37+07:00",
+      "published_date": "2026-12-01",
+      "type": "short",
+      "duration_seconds": 41,
+      "category": "Khác"
+    },
+    {
+      "id": "f1Uj3isLvaM",
+      "title": "Chạy xe buổi tối, một giờ còn 29.900 đồng?",
+      "url": "https://www.youtube.com/shorts/f1Uj3isLvaM",
+      "published": "2026-11-30T19:00:17+07:00",
+      "published_date": "2026-11-30",
+      "type": "short",
+      "duration_seconds": 40,
+      "category": "Khác"
+    },
+    {
+      "id": "81PC90lx3mA",
+      "title": "Thưởng Tết năm nay: để dành bao nhiêu là đủ? #shorts",
+      "url": "https://www.youtube.com/shorts/81PC90lx3mA",
+      "published": "2026-11-30T08:00:10+07:00",
+      "published_date": "2026-11-30",
+      "type": "short",
+      "duration_seconds": 42,
+      "category": "Lương & lao động"
+    },
+    {
+      "id": "paEpUYTF9KE",
+      "title": "Thưởng Tết 12 triệu bị trừ thuế bao nhiêu? #shorts",
+      "url": "https://www.youtube.com/shorts/paEpUYTF9KE",
+      "published": "2026-11-29T19:00:11+07:00",
+      "published_date": "2026-11-29",
+      "type": "short",
+      "duration_seconds": 44,
+      "category": "Thuế"
+    },
+    {
+      "id": "nrV6tA-p_0w",
+      "title": "Công ty không thưởng Tết có sai luật không? #shorts",
+      "url": "https://www.youtube.com/shorts/nrV6tA-p_0w",
+      "published": "2026-11-29T14:11:48+07:00",
+      "published_date": "2026-11-29",
+      "type": "short",
+      "duration_seconds": 42,
+      "category": "Lương & lao động"
+    },
+    {
+      "id": "iD02pbG02wM",
+      "title": "Lương 8 triệu, bao lâu mới để dành được 100 triệu?",
+      "url": "https://www.youtube.com/watch?v=iD02pbG02wM",
+      "published": "2026-11-29T08:00:10+07:00",
+      "published_date": "2026-11-29",
+      "type": "long",
+      "duration_seconds": 398,
+      "category": "Khác"
+    },
+    {
+      "id": "rzz_VoCNXio",
+      "title": "Làm quán cà phê 20 buổi, cuối tháng cầm về bao nhiêu?",
+      "url": "https://www.youtube.com/watch?v=rzz_VoCNXio",
+      "published": "2026-11-28T18:00:26+07:00",
+      "published_date": "2026-11-28",
+      "type": "long",
+      "duration_seconds": 370,
+      "category": "Khác"
+    },
+    {
+      "id": "Y6tWz36N6xI",
+      "title": "Đóng bảo hiểm xã hội mức cao, Nhà nước có đỡ thêm không?",
+      "url": "https://www.youtube.com/shorts/Y6tWz36N6xI",
+      "published": "2026-11-28T08:00:12+07:00",
+      "published_date": "2026-11-28",
+      "type": "short",
+      "duration_seconds": 39,
+      "category": "Bảo hiểm & y tế"
+    },
+    {
+      "id": "Ny-0GjwiT_U",
+      "title": "Cùng đóng 20 năm, sao chị nhận lương hưu nhiều hơn anh?",
+      "url": "https://www.youtube.com/shorts/Ny-0GjwiT_U",
+      "published": "2026-11-27T20:01:20+07:00",
+      "published_date": "2026-11-27",
+      "type": "short",
+      "duration_seconds": 40,
+      "category": "Bảo hiểm & y tế"
+    },
+    {
+      "id": "mg-ut8DLNiA",
+      "title": "Đóng BHXH tự nguyện 20 năm: Bao lâu mới hòa vốn tiền đóng?",
+      "url": "https://www.youtube.com/watch?v=mg-ut8DLNiA",
+      "published": "2026-11-27T19:00:24+07:00",
+      "published_date": "2026-11-27",
+      "type": "long",
+      "duration_seconds": 390,
+      "category": "Bảo hiểm & y tế"
+    },
+    {
+      "id": "0j5jO2J1OHg",
+      "title": "Công ty cắt tiền làm thêm để bù lương: được không?",
+      "url": "https://www.youtube.com/shorts/0j5jO2J1OHg",
+      "published": "2026-11-27T19:00:09+07:00",
+      "published_date": "2026-11-27",
+      "type": "short",
+      "duration_seconds": 32,
+      "category": "Lương & lao động"
+    },
+    {
+      "id": "-SYiDBmoCr8",
+      "title": "Lương tối thiểu tăng 390.000: ai không được cộng?",
+      "url": "https://www.youtube.com/shorts/-SYiDBmoCr8",
+      "published": "2026-11-27T10:00:32+07:00",
+      "published_date": "2026-11-27",
+      "type": "short",
+      "duration_seconds": 34,
+      "category": "Lương & lao động"
+    },
+    {
+      "id": "ZfZlMn-6BgU",
+      "title": "Lương tối thiểu tăng 390.000đ: Cầm về ví thực tế bao nhiêu?",
+      "url": "https://www.youtube.com/watch?v=ZfZlMn-6BgU",
+      "published": "2026-11-26T18:00:03+07:00",
+      "published_date": "2026-11-26",
+      "type": "long",
+      "duration_seconds": 226,
+      "category": "Lương & lao động"
+    },
+    {
+      "id": "nKQIZgBiSs0",
+      "title": "Sàn trừ 10 triệu 800 nghìn tiền thuế, dưới một tỷ xin lại được không?",
+      "url": "https://www.youtube.com/shorts/nKQIZgBiSs0",
+      "published": "2026-11-24T19:00:11+07:00",
+      "published_date": "2026-11-24",
+      "type": "short",
+      "duration_seconds": 37,
+      "category": "Thuế"
+    },
+    {
+      "id": "NG1Z_4AZkSw",
+      "title": "Chiếc áo 200.000 đồng trên TikTok Shop, về tài khoản bao nhiêu?",
+      "url": "https://www.youtube.com/shorts/NG1Z_4AZkSw",
+      "published": "2026-11-23T19:00:28+07:00",
+      "published_date": "2026-11-23",
+      "type": "short",
+      "duration_seconds": 35,
+      "category": "Khác"
+    },
+    {
+      "id": "_qqHrjVCQ0w",
+      "title": "Hủy hợp đồng đặt cọc mà không bị phạt cọc: 3 trường hợp #shorts",
+      "url": "https://www.youtube.com/shorts/_qqHrjVCQ0w",
+      "published": "2026-11-22T19:00:24+07:00",
+      "published_date": "2026-11-22",
+      "type": "short",
+      "duration_seconds": 38,
+      "category": "Nhà đất & thuê trọ"
+    },
+    {
+      "id": "O1ufCjH1E9Q",
+      "title": "Đặt cọc mua nhà rồi không mua nữa: có mất trắng tiền cọc? #shorts",
+      "url": "https://www.youtube.com/shorts/O1ufCjH1E9Q",
+      "published": "2026-11-22T12:00:12+07:00",
+      "published_date": "2026-11-22",
+      "type": "short",
+      "duration_seconds": 36,
+      "category": "Nhà đất & thuê trọ"
+    },
+    {
+      "id": "SlEr0rm7Ez0",
+      "title": "Bán áo 200.000đ nhưng thực nhận 152.000đ: Các khoản phí bị trừ gồm những gì?",
+      "url": "https://www.youtube.com/watch?v=SlEr0rm7Ez0",
+      "published": "2026-11-22T09:00:07+07:00",
+      "published_date": "2026-11-22",
+      "type": "long",
+      "duration_seconds": 250,
+      "category": "Khác"
+    },
+    {
+      "id": "HGWtgMqvtfg",
+      "title": "Đặt cọc 50 triệu, chủ đất không bán nữa: lấy lại bao nhiêu? #shorts",
+      "url": "https://www.youtube.com/shorts/HGWtgMqvtfg",
+      "published": "2026-11-21T12:00:25+07:00",
+      "published_date": "2026-11-21",
+      "type": "short",
+      "duration_seconds": 36,
+      "category": "Nhà đất & thuê trọ"
+    },
+    {
+      "id": "udW7EaHMi44",
+      "title": "Giá vàng SJC đắt hơn thế giới gần 23 triệu: vì sao lại lệch nhiều vậy?",
+      "url": "https://www.youtube.com/watch?v=udW7EaHMi44",
+      "published": "2026-11-21T10:41:45+07:00",
+      "published_date": "2026-11-21",
+      "type": "long",
+      "duration_seconds": 797,
+      "category": "Khác"
+    },
+    {
+      "id": "WJGIsC-DIts",
+      "title": "Đặt cọc mua đất bị hủy hợp đồng: Lấy lại 100 triệu hay mất trắng?",
+      "url": "https://www.youtube.com/watch?v=WJGIsC-DIts",
+      "published": "2026-11-20T19:00:16+07:00",
+      "published_date": "2026-11-20",
+      "type": "long",
+      "duration_seconds": 671,
+      "category": "Nhà đất & thuê trọ"
+    },
+    {
+      "id": "wwNOgN0uNqk",
+      "title": "Để tiền ở nhà hay gửi ngân hàng 600 triệu: khác bao nhiêu?",
+      "url": "https://www.youtube.com/shorts/wwNOgN0uNqk",
+      "published": "2026-11-18T19:00:20+07:00",
+      "published_date": "2026-11-18",
+      "type": "short",
+      "duration_seconds": 40,
+      "category": "Ngân hàng & tín dụng"
+    },
+    {
+      "id": "AzXvIxp5Orw",
+      "title": "Tờ 500 nghìn, 10 năm sau mua được mấy tô phở?",
+      "url": "https://www.youtube.com/shorts/AzXvIxp5Orw",
+      "published": "2026-11-18T12:00:12+07:00",
+      "published_date": "2026-11-18",
+      "type": "short",
+      "duration_seconds": 40,
+      "category": "Khác"
+    },
+    {
+      "id": "ox4S8Qo21dc",
+      "title": "Mỗi tháng gửi 5 triệu, 10 năm sau mua được bao nhiêu?",
+      "url": "https://www.youtube.com/shorts/ox4S8Qo21dc",
+      "published": "2026-11-17T12:00:16+07:00",
+      "published_date": "2026-11-17",
+      "type": "short",
+      "duration_seconds": 39,
+      "category": "Ngân hàng & tín dụng"
+    },
+    {
+      "id": "eJCe_gakXhc",
+      "title": "Gửi tiết kiệm 10 năm: 769 triệu bốc hơi còn bao nhiêu?",
+      "url": "https://www.youtube.com/watch?v=eJCe_gakXhc",
+      "published": "2026-11-16T19:00:38+07:00",
+      "published_date": "2026-11-16",
+      "type": "long",
+      "duration_seconds": 659,
+      "category": "Ngân hàng & tín dụng"
+    },
+    {
+      "id": "NKneYaKRV54",
+      "title": "Mở quán cà phê vốn 155 triệu: 10 tháng hay 52 tháng mới hoàn vốn? #shorts",
+      "url": "https://www.youtube.com/shorts/NKneYaKRV54",
+      "published": "2026-11-15T20:00:36+07:00",
+      "published_date": "2026-11-15",
+      "type": "short",
+      "duration_seconds": 37,
+      "category": "Khác"
+    },
+    {
+      "id": "T3GL0I9YDC4",
+      "title": "Bán cà phê qua ứng dụng: mỗi ly còn lại bao nhiêu tiền? #shorts",
+      "url": "https://www.youtube.com/shorts/T3GL0I9YDC4",
+      "published": "2026-11-15T08:00:32+07:00",
+      "published_date": "2026-11-15",
+      "type": "short",
+      "duration_seconds": 35,
+      "category": "Khác"
+    }
+  ]
+}

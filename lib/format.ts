@@ -13,3 +13,10 @@ export function parseVndInput(raw: string): number {
   if (!digits) return 0;
   return Number(digits);
 }
+
+/** Hiện số đang nhập với dấu chấm hàng nghìn, vẫn cho xóa hết. */
+export function formatVndInput(raw: string): string {
+  const digits = raw.replace(/[^0-9]/g, "");
+  if (!digits) return "";
+  return new Intl.NumberFormat("vi-VN").format(Number(digits));
+}

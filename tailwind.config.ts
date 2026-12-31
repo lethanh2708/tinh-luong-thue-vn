@@ -9,22 +9,26 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        cream: "#ECE3D0",
-        ink: "#1C1A17",
-        "ink-muted": "#4A463F",
-        "cream-dark": "#E0D5BE",
-        accent: "#3D5A4C",
+        cream: "#F7F1E4",
+        paper: "#FFFCF6",
+        ink: "#181818",
+        "ink-muted": "#3F3A33",
+        "cream-dark": "#EFE4CC",
+        gold: "#F5C518",
+        "gold-deep": "#C9A00E",
+        accent: "#C0392B",
+        "label-red": "#C62828",
       },
       fontFamily: {
         sans: [
+          "var(--font-be-vietnam)",
+          "Be Vietnam Pro",
           "system-ui",
-          "-apple-system",
-          "Segoe UI",
-          "Roboto",
-          "Helvetica Neue",
-          "Arial",
           "sans-serif",
         ],
+      },
+      boxShadow: {
+        card: "0 10px 30px rgba(24, 24, 24, 0.08)",
       },
     },
   },

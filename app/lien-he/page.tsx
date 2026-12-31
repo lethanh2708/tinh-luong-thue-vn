@@ -1,41 +1,47 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FollowButtons } from "@/components/FollowButtons";
+import { CHANNEL } from "@/lib/channel";
+import { canonical } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Liên hệ",
   description:
-    "Liên hệ Tính Lương & Thuế VN qua email ltthanh2708@gmail.com. Có thể phản hồi chậm.",
+    `Liên hệ ${CHANNEL.name} qua trang Facebook.`,
+  ...canonical("/lien-he"),
 };
 
 export default function LienHePage() {
   return (
     <div className="space-y-8">
       <header className="space-y-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-          Liên hệ
-        </h1>
-        <p className="text-sm leading-relaxed text-ink-muted">
-          Gửi góp ý, báo lỗi công cụ hoặc câu hỏi về site.
+        <h1 className="text-3xl font-semibold tracking-tight text-ink">Liên hệ</h1>
+        <p className="text-lg leading-relaxed text-ink-muted">
+          Góp ý, báo lỗi công cụ hoặc câu hỏi về nội dung kênh.
         </p>
       </header>
 
-      <section className="space-y-3 rounded-xl border border-ink/10 bg-white/50 p-5 text-sm leading-relaxed text-ink-muted shadow-sm">
+      <section className="card space-y-4 text-lg leading-relaxed text-ink-muted">
         <p>
-          Email:{" "}
+          Trang không nhận hồ sơ thuế, bảo hiểm hay giấy tờ tùy thân. Cách liên
+          hệ chính: nhắn tin qua trang Facebook của{" "}
+          <strong className="text-ink">{CHANNEL.name}</strong>.
+        </p>
+        <p>
           <a
-            href="mailto:ltthanh2708@gmail.com"
-            className="font-medium text-accent underline-offset-4 hover:underline"
+            href={CHANNEL.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-accent underline-offset-4 hover:underline"
           >
-            ltthanh2708@gmail.com
+            facebook.com/taichinhthucte
           </a>
         </p>
-        <p>
-          Đây là dự án cá nhân; phản hồi có thể chậm tùy thời gian. Cảm ơn bạn đã
-          kiên nhẫn.
-        </p>
+        <p>Bạn cũng có thể theo dõi kênh trên YouTube và TikTok.</p>
+        <FollowButtons />
       </section>
 
-      <p className="text-sm text-ink-muted">
+      <p className="text-base text-ink-muted">
         Xem thêm{" "}
         <Link href="/gioi-thieu" className="text-accent underline-offset-4 hover:underline">
           Giới thiệu

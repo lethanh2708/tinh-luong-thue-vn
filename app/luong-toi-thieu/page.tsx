@@ -1,37 +1,35 @@
 import type { Metadata } from "next";
 import { AdSlot } from "@/components/AdSlot";
 import { MinWageTable } from "@/components/MinWageTable";
+import { CITATIONS, LEGAL_CHECKED_ON } from "@/lib/legal";
+import { canonical } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Lương tối thiểu vùng 2026 (NĐ 293/2025)",
+  title: "Lương tối thiểu vùng",
   description:
-    "Bảng lương tối thiểu vùng 2026: mức tháng và giờ vùng I–IV theo Nghị định 293/2025. Tra cứu nhanh tiếng Việt.",
+    "Bảng lương tối thiểu vùng I–IV năm 2026 (NĐ 293/2025) và năm 2027 (NĐ 399/2026), mức tháng và giờ.",
+  ...canonical("/luong-toi-thieu"),
 };
 
 export default function LuongToiThieuPage() {
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <header className="space-y-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-          Lương tối thiểu vùng 2026
+        <h1 className="text-3xl font-semibold tracking-tight text-ink">
+          Lương tối thiểu vùng
         </h1>
-        <p className="text-sm leading-relaxed text-ink-muted">
-          Mức tháng và giờ theo{" "}
-          <strong className="font-medium text-ink">NĐ 293/2025</strong> (vùng I–IV).
-          Dùng để đối chiếu hợp đồng / tính các khoản liên quan lương tối thiểu.
+        <p className="text-lg leading-relaxed text-ink-muted">
+          Mức 2026: {CITATIONS.minWage2026}, áp dụng đến hết 31/12/2026. Từ
+          01/01/2027: {CITATIONS.minWage2027}. Trần đóng BHTN bằng 20 lần lương
+          tối thiểu tháng theo vùng ({CITATIONS.bhtnCeiling}). Số liệu đối chiếu
+          ngày {LEGAL_CHECKED_ON}.
         </p>
       </header>
 
       <AdSlot label="Vị trí AdSense — lương tối thiểu" />
 
-      <MinWageTable />
-
-      <ul className="list-disc space-y-1 pl-5 text-sm text-ink-muted">
-        <li>Vùng I: 5.310.000 đ/tháng — 25.500 đ/giờ</li>
-        <li>Vùng II: 4.730.000 đ/tháng — 22.700 đ/giờ</li>
-        <li>Vùng III: 4.140.000 đ/tháng — 20.000 đ/giờ</li>
-        <li>Vùng IV: 3.700.000 đ/tháng — 17.800 đ/giờ</li>
-      </ul>
+      <MinWageTable year={2026} />
+      <MinWageTable year={2027} />
     </div>
   );
 }

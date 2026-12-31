@@ -178,6 +178,7 @@ export function PhoneButton({
   return (
     <g filter="url(#btn-shadow)">
       <rect
+        data-box="phone"
         x={x}
         y={y}
         width={w}
@@ -188,6 +189,7 @@ export function PhoneButton({
         strokeWidth="1.4"
       />
       <text
+        data-box-text="phone"
         x={x + w / 2}
         y={y + h / 2 + 6}
         textAnchor="middle"
@@ -287,7 +289,7 @@ export function DocumentCard({
   const cx = x + w / 2;
   const cy = y + h / 2;
   return (
-    <g transform={`rotate(${rotate} ${cx} ${cy})`} filter="url(#paper-shadow)">
+    <g data-sheet={name} transform={`rotate(${rotate} ${cx} ${cy})`} filter="url(#paper-shadow)">
       {kind === "booklet" ? <Booklet x={x} y={y} w={w} h={h} title={name} /> : null}
       {kind === "id" ? <IdFace x={x} y={y} w={w} h={h} title={name} /> : null}
       {kind === "health" ? <HealthCard x={x} y={y} w={w} h={h} title={name} /> : null}
@@ -327,7 +329,7 @@ function Booklet({
         stroke={INK}
         strokeWidth="1.6"
       />
-      <text x={x + (w - 10) / 2} y={y + h - 16} textAnchor="middle" fill="#fff" fontSize={SAMPLE_FS} fontWeight="700">
+      <text data-sheet-name={title} x={x + (w - 10) / 2} y={y + h - 16} textAnchor="middle" fill="#fff" fontSize={SAMPLE_FS} fontWeight="700">
         {title}
       </text>
     </g>
@@ -354,7 +356,7 @@ function IdFace({
       <circle cx={x + 35} cy={y + 36} r="10" fill="#FBF6EA" stroke={INK} strokeWidth="1.4" />
       <path d={`M ${x + 20} ${y + 64} c4-10 26-10 30 0`} fill="#FBF6EA" stroke={INK} strokeWidth="1.4" />
       <rect x={x + w - 42} y={y + 18} width="26" height="20" rx="3" fill={GOLD} stroke={INK} strokeWidth="1.4" />
-      <text x={x + 68} y={y + 36} fill={INK} fontSize={SAMPLE_FS} fontWeight="700">
+      <text data-sheet-name={title} x={x + 68} y={y + 36} fill={INK} fontSize={SAMPLE_FS} fontWeight="700">
         {title}
       </text>
       <line x1={x + 68} y1={y + 52} x2={x + w - 16} y2={y + 52} stroke={LINE} strokeWidth="2" />
@@ -381,7 +383,7 @@ function HealthCard({
       <rect x={x} y={y} width={w} height={h} rx="10" fill="#F3FAF4" stroke={INK} strokeWidth="1.6" />
       <rect x={x + 12} y={y + 18} width="28" height="28" rx="4" fill={GOLD} stroke={INK} strokeWidth="1.4" />
       <path d={`M ${x + 26} ${y + 24} v16 M ${x + 18} ${y + 32} h16`} stroke={INK} strokeWidth="2.2" strokeLinecap="round" />
-      <text x={x + 50} y={y + 38} fill={INK} fontSize={SAMPLE_FS} fontWeight="700">
+      <text data-sheet-name={title} x={x + 50} y={y + 38} fill={INK} fontSize={SAMPLE_FS} fontWeight="700">
         {title}
       </text>
       <line x1={x + 16} y1={y + 62} x2={x + w - 16} y2={y + 62} stroke={LINE} strokeWidth="2" />
@@ -409,7 +411,7 @@ function ContractStack({
       <rect x={x} y={y} width={w - 10} height={h - 8} rx="3" fill={IVORY} stroke={INK} strokeWidth="1.6" />
       <circle cx={x + 16} cy={y + 16} r="4" fill="#C8C2B6" stroke={INK} strokeWidth="1.2" />
       <circle cx={x + 16} cy={y + 30} r="4" fill="#C8C2B6" stroke={INK} strokeWidth="1.2" />
-      <text x={x + 28} y={y + 28} fill={INK} fontSize={SAMPLE_FS} fontWeight="700">
+      <text data-sheet-name={title} x={x + 28} y={y + 28} fill={INK} fontSize={SAMPLE_FS} fontWeight="700">
         {title}
       </text>
       <line x1={x + 28} y1={y + 46} x2={x + w - 28} y2={y + 46} stroke={LINE} strokeWidth="2" />
@@ -432,15 +434,17 @@ function Receipt({
   title: string;
 }) {
   const bottom = y + h;
+  const teeth = Math.max(6, Math.round(w / 16));
+  const step = w / teeth;
+  let edge = `M ${x} ${y} H ${x + w} V ${bottom - 8}`;
+  for (let i = 0; i < teeth; i += 1) {
+    edge += ` l ${-step / 2} 8 l ${-step / 2} -8`;
+  }
+  edge += " Z";
   return (
     <g>
-      <path
-        d={`M ${x} ${y} H ${x + w} V ${bottom - 8} l -8 8 l -8 -8 l -8 8 l -8 -8 l -8 8 l -8 -8 l -8 8 l -8 -8 l -8 8 l -8 -8 Z`}
-        fill={IVORY}
-        stroke={INK}
-        strokeWidth="1.6"
-      />
-      <text x={x + 14} y={y + 28} fill={INK} fontSize={SAMPLE_FS} fontWeight="700">
+      <path d={edge} fill={IVORY} stroke={INK} strokeWidth="1.6" />
+      <text data-sheet-name={title} x={x + 14} y={y + 28} fill={INK} fontSize={SAMPLE_FS} fontWeight="700">
         {title}
       </text>
       <line x1={x + 14} y1={y + 44} x2={x + w - 14} y2={y + 44} stroke={LINE} strokeWidth="2" />
@@ -466,7 +470,7 @@ function BirthPaper({
     <g>
       <rect x={x} y={y} width={w} height={h} rx="4" fill={IVORY} stroke={INK} strokeWidth="1.6" />
       <circle cx={x + 28} cy={y + 28} r="12" fill={GOLD} stroke={INK} strokeWidth="1.4" />
-      <text x={x + 48} y={y + 34} fill={INK} fontSize={SAMPLE_FS} fontWeight="700">
+      <text data-sheet-name={title} x={x + 48} y={y + 34} fill={INK} fontSize={SAMPLE_FS} fontWeight="700">
         {title}
       </text>
       <line x1={x + 16} y1={y + 56} x2={x + w - 16} y2={y + 56} stroke={LINE} strokeWidth="2" />
@@ -491,7 +495,7 @@ function NoteCard({
   return (
     <g>
       <rect x={x} y={y} width={w} height={h} rx="12" fill="#FFF8E8" stroke={INK} strokeWidth="1.6" />
-      <text x={x + 16} y={y + 32} fill={INK} fontSize={SAMPLE_FS} fontWeight="700">
+      <text data-sheet-name={title} x={x + 16} y={y + 32} fill={INK} fontSize={SAMPLE_FS} fontWeight="700">
         {title}
       </text>
       <line x1={x + 16} y1={y + 50} x2={x + w - 16} y2={y + 50} stroke={LINE} strokeWidth="2" />
@@ -515,8 +519,8 @@ function PhotoCard({
   return (
     <g>
       <rect x={x} y={y} width={w} height={h} rx="4" fill="#fff" stroke={INK} strokeWidth="1.6" />
-      <rect x={x + 10} y={y + 10} width={w - 20} height={h - 36} rx="3" fill="#E7EEF5" stroke={INK} strokeWidth="1.3" />
-      <text x={x + w / 2} y={y + h - 10} textAnchor="middle" fill={INK} fontSize={SAMPLE_FS} fontWeight="700">
+      <rect x={x + 10} y={y + 8} width={w - 20} height={h - 42} rx="3" fill="#E7EEF5" stroke={INK} strokeWidth="1.3" />
+      <text data-sheet-name={title} x={x + w / 2} y={y + h - 12} textAnchor="middle" fill={INK} fontSize={SAMPLE_FS} fontWeight="700">
         {title}
       </text>
     </g>
@@ -548,6 +552,7 @@ function PlainPaper({
         </text>
       ) : null}
       <text
+        data-sheet-name={title}
         x={x + w / 2}
         y={motto ? y + 50 : y + 34}
         textAnchor="middle"

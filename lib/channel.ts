@@ -6,7 +6,7 @@ export const CHANNEL = {
   youtube: "https://www.youtube.com/@taichinhthuctevn",
   facebook: "https://www.facebook.com/taichinhthucte/",
   tiktok: "https://www.tiktok.com/@taichinhthuctee",
-  siteUrl: "https://tinh-luong-thue-vn.vercel.app",
+  siteUrl: "https://taichinhthucte.com",
 } as const;
 
 export const FOLLOW_LINKS = [

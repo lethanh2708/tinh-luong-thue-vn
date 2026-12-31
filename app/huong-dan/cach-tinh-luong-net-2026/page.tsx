@@ -20,6 +20,7 @@ import {
   LEGAL_CHECKED_ON,
   VERIFICATION_NOTES,
 } from "@/lib/legal";
+
 import { formatVnd } from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -88,7 +89,7 @@ export default function CachTinhLuongNetGuidePage() {
           /tháng; mỗi người phụ thuộc thêm{" "}
           <strong className="text-ink">{formatVnd(DEPENDENT_DEDUCTION)}</strong>
           /tháng. {VERIFICATION_NOTES.familyDeduction2027} Căn cứ:{" "}
-          {CITATIONS.familyDeduction}.
+          {CITATIONS.familyDeduction}. {VERIFICATION_NOTES.pitBrackets2027}
         </p>
         <p>
           Thu nhập tính thuế tháng = lương gross − bảo hiểm bắt buộc − các khoản

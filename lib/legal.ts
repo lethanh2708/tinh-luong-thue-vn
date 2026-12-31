@@ -4,7 +4,7 @@
  * Khi cần sửa mức thuế, bảo hiểm, lương tối thiểu hoặc tên văn bản:
  * chỉ sửa file này. Máy tính, trang hướng dẫn và bảng lương tối thiểu đều đọc từ đây.
  *
- * Kiểm lần đầu: 28/12/2026 (giờ Việt Nam).
+ * Kiểm lần đầu: 28/12/2026. Rà soát lại: 31/12/2026 (giờ Việt Nam).
  * Không thêm mức chưa có trong văn bản hoặc nguồn đối chiếu.
  */
 
@@ -13,7 +13,7 @@ import type { TaxYear } from "./year";
 export type { TaxYear };
 
 /** Ngày đối chiếu số liệu trên site */
-export const LEGAL_CHECKED_ON = "28/12/2026";
+export const LEGAL_CHECKED_ON = "31/12/2026";
 
 export const CITATIONS = {
   familyDeduction:
@@ -36,17 +36,31 @@ export const CITATIONS = {
   hkdPit: "Luật Thuế TNCN 109/2025/QH15 Điều 7",
   hkd2027Choice: "Luật 33/2026/QH16 điểm a khoản 2 Điều 3, áp dụng từ kỳ tính thuế 2027",
   hkdReduction: "Nghị định 398/2026/NĐ-CP, giảm 30% thuế TNCN năm 2026 và 2027",
+  vatDirectRates:
+    "Luật Thuế GTGT 48/2024/QH15 điểm b khoản 2 Điều 12; nhóm hàng hóa, dịch vụ tại Thông tư 69/2025/TT-BTC Phụ lục I",
+  hkdTncnRates:
+    "Luật Thuế TNCN 109/2025/QH15 khoản 3 Điều 7; danh mục tại Phụ lục Nghị định 253/2026/NĐ-CP",
+  vatCut2026:
+    "Nghị quyết 204/2025/QH15 Điều 1 và Điều 2; Nghị định 174/2025/NĐ-CP điểm b khoản 2 Điều 1 và Điều 2",
+  vatCutEnds:
+    "Nghị quyết 204/2025/QH15 hết hiệu lực hết ngày 31/12/2026; từ 01/01/2027 áp dụng lại tỷ lệ thông thường",
+  mealPitExempt2027:
+    "Luật 33/2026/QH16 khoản 1 Điều 3, bổ sung khoản 5a Điều 5 Luật Thuế TNCN 109/2025/QH15, hiệu lực 01/01/2027",
 } as const;
 
 export const VERIFICATION_NOTES = {
   familyDeduction2027:
-    "Giảm trừ gia cảnh 15,5 triệu / 6,2 triệu dùng cho cả kỳ 2026 và 2027 theo quy định hiện hành. Chưa thấy văn bản đổi hai mức này cho năm 2027.",
+    "Giảm trừ gia cảnh 15,5 triệu / 6,2 triệu theo Nghị quyết 110/2025/UBTVQH15 và Luật Thuế TNCN 109/2025 Điều 10. Luật 33/2026/QH16 không sửa Điều 10, nên hai mức này tiếp tục dùng cho kỳ 2027.",
   pitBrackets2027:
-    "Biểu thuế 5 bậc áp dụng từ kỳ 2026. Chưa thấy văn bản đổi biểu này cho năm 2027.",
+    "Biểu thuế 5 bậc tại Luật Thuế TNCN 109/2025 Điều 9. Luật 33/2026/QH16 không sửa Điều 9, nên biểu này tiếp tục dùng cho kỳ 2027.",
   baseSalary2027:
-    "Tính đến 28/12/2026 chưa có văn bản đổi lương cơ sở cho năm 2027. Site vẫn dùng 2.530.000 đ/tháng theo NĐ 161/2026. Nếu lương cơ sở đổi thì trần BHXH/BHYT đổi theo.",
+    "Tính đến 31/12/2026 chưa có văn bản đổi lương cơ sở cho năm 2027. Site vẫn dùng 2.530.000 đ/tháng theo NĐ 161/2026. Nếu lương cơ sở đổi thì trần BHXH/BHYT đổi theo.",
   hkdIndustryRates:
-    "Tỷ lệ ngành lấy theo bảng đối chiếu NĐ 68/2026. Bốn nhóm đầu khớp site cũ; hai nhóm cho thuê tài sản / nội dung số và đại lý đã đối chiếu thêm nguồn thứ cấp dẫn nghị định.",
+    "Nghị định 68/2026/NĐ-CP không có phụ lục tỷ lệ ngành. Tỷ lệ GTGT lấy từ Luật Thuế GTGT 48/2024 Điều 12 và Thông tư 69/2025 Phụ lục I. Thuế suất TNCN lấy từ Luật 109/2025 Điều 7 và Phụ lục Nghị định 253/2026.",
+  agencyVat:
+    "Đại lý bảo hiểm, đại lý xổ số, đại lý bán hàng đa cấp: thuế suất TNCN 5% đã đối chiếu. Việc không tính GTGT trên hoa hồng đại lý bán đúng giá chưa mở được câu chữ chính thức trong lượt rà soát 31/12/2026, nên máy tính vẫn để GTGT bằng 0 và ghi rõ đây là điểm cần đối chiếu.",
+  digitalContentVat:
+    "Nội dung thông tin số: thuế suất TNCN 5% đã đối chiếu. Tỷ lệ GTGT 5% đang xếp cùng nhóm dịch vụ; Thông tư 69/2025 nêu rõ quảng cáo trên sản phẩm, dịch vụ nội dung số ở mức 5%.",
 } as const;
 
 /** Giảm trừ bản thân (VND/tháng) */
@@ -171,6 +185,23 @@ export const HKD_INCOME_TAX_RATES = {
 
 export const HKD_TNCN_REDUCTION_RATE = 0.3;
 
+/** Giảm 20% mức tỷ lệ GTGT của hộ, cá nhân kinh doanh. Chỉ áp dụng năm 2026. */
+export const HKD_VAT_CUT_RATE = 0.2;
+export const HKD_VAT_CUT_YEAR = 2026;
+export const HKD_VAT_CUT_FROM = "01/7/2025";
+export const HKD_VAT_CUT_TO = "31/12/2026";
+
+export const HKD_VAT_CUT_EXCLUSIONS = [
+  "Viễn thông",
+  "Hoạt động tài chính, ngân hàng, chứng khoán, bảo hiểm",
+  "Kinh doanh bất động sản",
+  "Sản phẩm kim loại",
+  "Sản phẩm khai khoáng, trừ than",
+  "Hàng hóa, dịch vụ chịu thuế tiêu thụ đặc biệt, trừ xăng",
+] as const;
+
+export type HkdVatRelief = "duoc_giam" | "khong_giam" | "hon_hop";
+
 export const HKD_INDUSTRY_PRESETS = [
   {
     id: "phan_phoi_cung_cap_hang_hoa",
@@ -234,6 +265,7 @@ export function hkdCitationLine(year: TaxYear): string {
     CITATIONS.hkdPit,
     year === 2027 ? CITATIONS.hkd2027Choice : null,
     CITATIONS.hkdReduction,
+    year === 2026 ? CITATIONS.vatCut2026 : CITATIONS.vatCutEnds,
   ]
     .filter(Boolean)
     .join("; ");

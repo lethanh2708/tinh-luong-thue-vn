@@ -2,8 +2,11 @@ import {
   HKD_INDUSTRY_PRESETS,
   HKD_REVENUE_THRESHOLDS,
   HKD_TNCN_REDUCTION_RATE,
+  HKD_VAT_CUT_RATE,
+  HKD_VAT_CUT_YEAR,
   hkdChooseMethodCeiling,
   type HkdIndustryId,
+  type HkdVatRelief,
   type TaxYear,
 } from "./tax-2026";
 import { CITATIONS, HKD_INCOME_TAX_RATES, hkdCitationLine } from "./legal";
@@ -22,6 +25,10 @@ export type HkdInput = {
   year: TaxYear;
   method?: HkdMethod;
   costs?: number;
+  /** Chỉ có ý nghĩa với năm 2026. Năm 2027 luôn dùng tỷ lệ thông thường. */
+  vatRelief?: HkdVatRelief;
+  /** Doanh thu thuộc diện được giảm GTGT, dùng khi vatRelief = hon_hop. */
+  vatEligibleRevenue?: number;
 };
 
 export type HkdResult = {
@@ -36,6 +43,9 @@ export type HkdResult = {
   methodLabel: string;
   canChooseMethod: boolean;
   gtgtRate: number;
+  gtgtRateApplied: number;
+  vatRelief: HkdVatRelief | "khong_ap_dung";
+  vatEligibleRevenue: number;
   tncnRate: number;
   incomeTaxRate: number;
   gtgt: number;
@@ -128,6 +138,9 @@ export function calcHkdTax(input: HkdInput): HkdResult {
       methodLabel: "Không phải nộp",
       canChooseMethod,
       gtgtRate: 0,
+      gtgtRateApplied: 0,
+      vatRelief: "khong_ap_dung",
+      vatEligibleRevenue: 0,
       tncnRate: 0,
       incomeTaxRate: 0,
       gtgt: 0,
@@ -142,7 +155,15 @@ export function calcHkdTax(input: HkdInput): HkdResult {
   const requested = input.method ?? (canChooseMethod ? "ty_le" : "thu_nhap");
   const method: HkdMethod = canChooseMethod ? requested : "thu_nhap";
   const incomeTaxRate = incomeTaxRateForRevenue(r);
-  const gtgt = industry.gtgtExempt ? 0 : r * industry.gtgtRate;
+  const vat = calcHkdVat({
+    revenue: r,
+    baseRate: industry.gtgtExempt ? 0 : industry.gtgtRate,
+    year,
+    relief: input.vatRelief,
+    eligibleRevenue: input.vatEligibleRevenue,
+    exempt: industry.gtgtExempt,
+  });
+  const gtgt = vat.amount;
 
   let tncnBeforeReduction = 0;
   let tncnRate = 0;
@@ -166,7 +187,8 @@ export function calcHkdTax(input: HkdInput): HkdResult {
   const tncn = tncnBeforeReduction - tncnReduction;
 
   const notes = [
-    "GTGT tính theo tỷ lệ ngành trên toàn bộ doanh thu khi doanh thu trên 1 tỷ. Đại lý bảo hiểm, xổ số, bán hàng đa cấp không chịu GTGT.",
+    "GTGT tính theo tỷ lệ ngành trên toàn bộ doanh thu khi doanh thu trên 1 tỷ.",
+    vat.note,
     method === "ty_le"
       ? "TNCN theo tỷ lệ = tỷ lệ ngành × (doanh thu − 1 tỷ)."
       : "TNCN theo thu nhập = (doanh thu − chi phí) × thuế suất 15% / 17% / 20% tùy mức doanh thu.",
@@ -192,6 +214,9 @@ export function calcHkdTax(input: HkdInput): HkdResult {
     methodLabel,
     canChooseMethod,
     gtgtRate: industry.gtgtExempt ? 0 : industry.gtgtRate,
+    gtgtRateApplied: vat.appliedRate,
+    vatRelief: vat.relief,
+    vatEligibleRevenue: vat.eligibleRevenue,
     tncnRate,
     incomeTaxRate,
     gtgt,
@@ -199,6 +224,76 @@ export function calcHkdTax(input: HkdInput): HkdResult {
     tncnReduction,
     tncn,
     total: gtgt + tncn,
-    note: notes.join(" "),
+    note: notes.filter(Boolean).join(" "),
   };
+}
+
+function calcHkdVat(input: {
+  revenue: number;
+  baseRate: number;
+  year: TaxYear;
+  relief?: HkdVatRelief;
+  eligibleRevenue?: number;
+  exempt: boolean;
+}): {
+  amount: number;
+  appliedRate: number;
+  relief: HkdVatRelief | "khong_ap_dung";
+  eligibleRevenue: number;
+  note: string;
+} {
+  if (input.exempt || input.baseRate === 0) {
+    return {
+      amount: 0,
+      appliedRate: 0,
+      relief: "khong_ap_dung",
+      eligibleRevenue: 0,
+      note: "Nhóm này không tính GTGT trên máy tính. Điểm đại lý cần đối chiếu thêm văn bản.",
+    };
+  }
+
+  const cutApplies = input.year === HKD_VAT_CUT_YEAR;
+  const relief: HkdVatRelief = cutApplies
+    ? (input.relief ?? "khong_giam")
+    : "khong_giam";
+  const reducedRate = input.baseRate * (1 - HKD_VAT_CUT_RATE);
+
+  if (!cutApplies || relief === "khong_giam") {
+    return {
+      amount: input.revenue * input.baseRate,
+      appliedRate: input.baseRate,
+      relief: cutApplies ? "khong_giam" : "khong_ap_dung",
+      eligibleRevenue: 0,
+      note: cutApplies
+        ? `Năm 2026, phần không thuộc diện giảm vẫn tính GTGT theo tỷ lệ thường ${formatRate(input.baseRate)}. Căn cứ: ${CITATIONS.vatCut2026}.`
+        : `Năm 2027 dùng tỷ lệ GTGT thông thường. ${CITATIONS.vatCutEnds}.`,
+    };
+  }
+
+  if (relief === "duoc_giam") {
+    return {
+      amount: input.revenue * reducedRate,
+      appliedRate: reducedRate,
+      relief,
+      eligibleRevenue: input.revenue,
+      note: `Năm 2026, hàng hóa, dịch vụ thuộc diện giảm được giảm 20% mức tỷ lệ %, còn ${formatRate(reducedRate)}. Căn cứ: ${CITATIONS.vatCut2026}.`,
+    };
+  }
+
+  const eligible = Math.min(
+    input.revenue,
+    Math.max(0, input.eligibleRevenue ?? 0)
+  );
+  const rest = input.revenue - eligible;
+  return {
+    amount: eligible * reducedRate + rest * input.baseRate,
+    appliedRate: input.baseRate,
+    relief,
+    eligibleRevenue: eligible,
+    note: `Năm 2026, doanh thu hỗn hợp: phần được giảm tính ${formatRate(reducedRate)}, phần còn lại tính ${formatRate(input.baseRate)}. Căn cứ: ${CITATIONS.vatCut2026}.`,
+  };
+}
+
+function formatRate(rate: number): string {
+  return `${(rate * 100).toLocaleString("vi-VN")}%`;
 }

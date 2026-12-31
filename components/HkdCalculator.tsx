@@ -9,7 +9,13 @@ import {
   parseVndInput,
 } from "@/lib/format";
 import { calcHkdTax, resolveHkdGroup, type HkdMethod } from "@/lib/hkd";
-import { HKD_INDUSTRY_PRESETS, type HkdIndustryId } from "@/lib/tax-2026";
+import {
+  HKD_INDUSTRY_PRESETS,
+  HKD_VAT_CUT_EXCLUSIONS,
+  type HkdIndustryId,
+  type HkdVatRelief,
+} from "@/lib/tax-2026";
+import { CITATIONS } from "@/lib/legal";
 import { defaultTaxYear, type TaxYear } from "@/lib/year";
 
 export function HkdCalculator() {
@@ -20,6 +26,8 @@ export function HkdCalculator() {
     HKD_INDUSTRY_PRESETS[0].id
   );
   const [method, setMethod] = useState<HkdMethod>("ty_le");
+  const [vatRelief, setVatRelief] = useState<HkdVatRelief>("duoc_giam");
+  const [eligibleRaw, setEligibleRaw] = useState("");
 
   useEffect(() => {
     setYear(defaultTaxYear());
@@ -35,8 +43,10 @@ export function HkdCalculator() {
         year,
         method,
         costs: parseVndInput(costsRaw),
+        vatRelief,
+        vatEligibleRevenue: parseVndInput(eligibleRaw),
       }),
-    [revenue, industryId, year, method, costsRaw]
+    [revenue, industryId, year, method, costsRaw, vatRelief, eligibleRaw]
   );
 
   const needCosts = result.method === "thu_nhap";
@@ -99,6 +109,73 @@ export function HkdCalculator() {
         </fieldset>
       ) : null}
 
+      {year === 2026 && revenue > 1_000_000_000 ? (
+        <fieldset className="space-y-2">
+          <legend className="text-base font-medium text-ink">
+            Giảm 20% tỷ lệ GTGT năm 2026
+          </legend>
+          <p className="text-sm leading-relaxed text-ink-muted">
+            Từ 01/7/2025 đến hết 31/12/2026, hộ kinh doanh được giảm 20% mức tỷ lệ
+            GTGT với hàng hóa, dịch vụ thuộc diện giảm. Ví dụ bán hàng 2 tỷ: tỷ lệ
+            1% còn 0,8%, GTGT 16 triệu thay vì 20 triệu. {CITATIONS.vatCut2026}.
+          </p>
+          <label className="flex items-start gap-3 text-base">
+            <input
+              type="radio"
+              className="mt-1 h-5 w-5"
+              checked={vatRelief === "duoc_giam"}
+              onChange={() => setVatRelief("duoc_giam")}
+            />
+            <span>Toàn bộ doanh thu thuộc diện được giảm</span>
+          </label>
+          <label className="flex items-start gap-3 text-base">
+            <input
+              type="radio"
+              className="mt-1 h-5 w-5"
+              checked={vatRelief === "khong_giam"}
+              onChange={() => setVatRelief("khong_giam")}
+            />
+            <span>Không thuộc diện giảm, tính tỷ lệ thường</span>
+          </label>
+          <label className="flex items-start gap-3 text-base">
+            <input
+              type="radio"
+              className="mt-1 h-5 w-5"
+              checked={vatRelief === "hon_hop"}
+              onChange={() => setVatRelief("hon_hop")}
+            />
+            <span>Vừa có phần được giảm, vừa có phần không được giảm</span>
+          </label>
+          {vatRelief === "hon_hop" ? (
+            <label className="block space-y-1.5">
+              <span className="text-base font-medium text-ink">
+                Doanh thu thuộc diện được giảm (đồng)
+              </span>
+              <input
+                type="text"
+                inputMode="numeric"
+                value={eligibleRaw}
+                onChange={(e) => setEligibleRaw(formatVndInput(e.target.value))}
+                className="field-input"
+                autoComplete="off"
+              />
+            </label>
+          ) : null}
+          <p className="text-sm leading-relaxed text-ink-muted">
+            Không được giảm: {HKD_VAT_CUT_EXCLUSIONS.join("; ")}. Hàng đang chịu
+            thuế suất 5% hoặc không chịu thuế GTGT cũng không được giảm theo cách
+            này.
+          </p>
+        </fieldset>
+      ) : null}
+
+      {year === 2027 ? (
+        <p className="text-sm leading-relaxed text-ink-muted">
+          Năm 2027 tính GTGT theo tỷ lệ thông thường. Chính sách giảm 20% mức tỷ
+          lệ đã hết hiệu lực hết ngày 31/12/2026.
+        </p>
+      ) : null}
+
       {needCosts ? (
         <label className="block space-y-1.5">
           <span className="text-base font-medium text-ink">
@@ -150,6 +227,14 @@ export function HkdCalculator() {
               <td className="px-3 py-2">GTGT</td>
               <td className="px-3 py-2 text-right">{formatVnd(result.gtgt)}</td>
             </tr>
+            {result.vatRelief === "duoc_giam" || result.vatRelief === "hon_hop" ? (
+              <tr className="border-b border-ink/5">
+                <td className="px-3 py-2">Doanh thu được giảm GTGT</td>
+                <td className="px-3 py-2 text-right">
+                  {formatVnd(result.vatEligibleRevenue)}
+                </td>
+              </tr>
+            ) : null}
             <tr className="border-b border-ink/5">
               <td className="px-3 py-2">TNCN trước giảm</td>
               <td className="px-3 py-2 text-right">

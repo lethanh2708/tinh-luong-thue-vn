@@ -186,6 +186,68 @@ describe("thuế hộ kinh doanh", () => {
     expect(r.gtgt).toBe(1_200_000_000);
   });
 
+  it("2026 bán hàng 2 tỷ thuộc diện giảm: GTGT còn 16 triệu", () => {
+    const r = calcHkdTax({
+      revenue: 2_000_000_000,
+      industryId: "phan_phoi_cung_cap_hang_hoa",
+      year: 2026,
+      method: "ty_le",
+      vatRelief: "duoc_giam",
+    });
+    expect(r.gtgt).toBe(16_000_000);
+    expect(r.gtgtRateApplied).toBe(0.008);
+    expect(r.tncn).toBe(3_500_000);
+    expect(r.total).toBe(19_500_000);
+  });
+
+  it("2026 bán hàng 2 tỷ không thuộc diện giảm: GTGT vẫn 20 triệu", () => {
+    const r = calcHkdTax({
+      revenue: 2_000_000_000,
+      industryId: "phan_phoi_cung_cap_hang_hoa",
+      year: 2026,
+      method: "ty_le",
+      vatRelief: "khong_giam",
+    });
+    expect(r.gtgt).toBe(20_000_000);
+    expect(r.total).toBe(23_500_000);
+  });
+
+  it("2026 doanh thu hỗn hợp: nửa được giảm, nửa không", () => {
+    const r = calcHkdTax({
+      revenue: 2_000_000_000,
+      industryId: "phan_phoi_cung_cap_hang_hoa",
+      year: 2026,
+      method: "ty_le",
+      vatRelief: "hon_hop",
+      vatEligibleRevenue: 1_000_000_000,
+    });
+    expect(r.gtgt).toBe(18_000_000);
+    expect(r.vatEligibleRevenue).toBe(1_000_000_000);
+  });
+
+  it("2027 không giảm tỷ lệ GTGT dù chọn thuộc diện giảm", () => {
+    const r = calcHkdTax({
+      revenue: 2_000_000_000,
+      industryId: "phan_phoi_cung_cap_hang_hoa",
+      year: 2027,
+      method: "ty_le",
+      vatRelief: "duoc_giam",
+    });
+    expect(r.gtgt).toBe(20_000_000);
+    expect(r.vatRelief).toBe("khong_ap_dung");
+  });
+
+  it("doanh thu 1 tỷ vẫn GTGT bằng 0 dù chọn giảm", () => {
+    const r = calcHkdTax({
+      revenue: 1_000_000_000,
+      industryId: "phan_phoi_cung_cap_hang_hoa",
+      year: 2026,
+      vatRelief: "duoc_giam",
+    });
+    expect(r.gtgt).toBe(0);
+    expect(r.total).toBe(0);
+  });
+
   it("đại lý không chịu GTGT, TNCN 5% trên phần vượt 1 tỷ", () => {
     const r = calcHkdTax({
       revenue: 2_000_000_000,

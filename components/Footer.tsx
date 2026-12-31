@@ -1,10 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CookieSettingsButton } from "@/components/CookieNotice";
 import { FollowButtons } from "@/components/FollowButtons";
 import { CHANNEL } from "@/lib/channel";
 import { DISCLAIMER_VI } from "@/lib/tax-2026";
 
 const footerLinks = [
+  { href: "/goc-nguoi-di-lam", label: "Góc người đi làm" },
+  { href: "/lich-viec-can-lam", label: "Lịch cả năm" },
   { href: "/gioi-thieu", label: "Giới thiệu" },
   { href: "/video", label: "Video" },
   { href: "/huong-dan", label: "Hướng dẫn" },
@@ -29,6 +32,19 @@ export function Footer() {
             <p className="text-sm text-white/70">{CHANNEL.tagline}</p>
           </div>
         </div>
+        <p className="text-sm leading-relaxed text-white/75">
+          Trang thông tin của kênh {CHANNEL.name}. Đây không phải trang của cơ
+          quan nhà nước, không cấp giấy tờ và không làm hồ sơ thay bạn. Liên hệ:{" "}
+          <a
+            href={CHANNEL.facebook}
+            className="text-gold underline-offset-4 hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            facebook.com/taichinhthucte
+          </a>
+          .
+        </p>
         <FollowButtons compact />
         <nav className="flex flex-wrap gap-x-4 gap-y-2 text-base">
           {footerLinks.map((l) => (
@@ -41,6 +57,7 @@ export function Footer() {
             </Link>
           ))}
         </nav>
+        <CookieSettingsButton />
         <div>
           <p className="font-medium text-white">Miễn trừ trách nhiệm</p>
           <p className="mt-2 text-sm leading-relaxed">{DISCLAIMER_VI}</p>

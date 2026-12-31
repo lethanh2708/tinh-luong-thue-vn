@@ -21,7 +21,8 @@ export default function LienHePage() {
 
       <section className="card space-y-4 text-lg leading-relaxed text-ink-muted">
         <p>
-          Cách liên hệ chính: nhắn tin qua trang Facebook của{" "}
+          Trang không nhận hồ sơ thuế, bảo hiểm hay giấy tờ tùy thân. Cách liên
+          hệ chính: nhắn tin qua trang Facebook của{" "}
           <strong className="text-ink">{CHANNEL.name}</strong>.
         </p>
         <p>

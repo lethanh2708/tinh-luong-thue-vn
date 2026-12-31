@@ -18,6 +18,16 @@ const guides = [
     title: "Thuế hộ kinh doanh",
     desc: "Ngưỡng 1 tỷ, cách tính theo tỷ lệ hoặc thu nhập, giảm 30% TNCN.",
   },
+  {
+    href: "/goc-nguoi-di-lam",
+    title: "Góc người đi làm",
+    desc: "Hướng dẫn từng bước về thuế, bảo hiểm, lương, nghỉ việc và giấy tờ.",
+  },
+  {
+    href: "/lich-viec-can-lam",
+    title: "Lịch việc cần làm cả năm",
+    desc: "Các hạn theo tháng, có căn cứ và đường dẫn tới bài liên quan.",
+  },
 ];
 
 export default function HuongDanIndexPage() {

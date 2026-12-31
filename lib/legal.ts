@@ -46,6 +46,65 @@ export const CITATIONS = {
     "Nghị quyết 204/2025/QH15 hết hiệu lực hết ngày 31/12/2026; từ 01/01/2027 áp dụng lại tỷ lệ thông thường",
   mealPitExempt2027:
     "Luật 33/2026/QH16 khoản 1 Điều 3, bổ sung khoản 5a Điều 5 Luật Thuế TNCN 109/2025/QH15, hiệu lực 01/01/2027",
+  pitSettlementDeadline:
+    "Nghị định 252/2026/NĐ-CP khoản 5 Điều 10; hạn trùng ngày nghỉ thì tính ngày làm việc liền kề sau ngày nghỉ theo khoản 7 Điều 3",
+  hkdRevenueNotice:
+    "Nghị định 68/2026/NĐ-CP điểm a khoản 1 Điều 8, ngưỡng sửa thành 01 tỷ đồng bởi Nghị định 141/2026/NĐ-CP",
+  labourNotice:
+    "Bộ luật Lao động 45/2019/QH14 khoản 1 và khoản 2 Điều 35",
+  labourProbation:
+    "Bộ luật Lao động 45/2019/QH14 Điều 24, Điều 25, Điều 26 và Điều 27",
+  labourLeave: "Bộ luật Lao động 45/2019/QH14 Điều 113 và Điều 114",
+  labourOvertime: "Bộ luật Lao động 45/2019/QH14 Điều 98",
+  labourLatePay: "Bộ luật Lao động 45/2019/QH14 khoản 4 Điều 97",
+  labourBonus: "Bộ luật Lao động 45/2019/QH14 Điều 104",
+  labourWrongfulEnd: "Bộ luật Lao động 45/2019/QH14 khoản 1 Điều 41",
+  labourEndPay: "Bộ luật Lao động 45/2019/QH14 khoản 1 Điều 48",
+  labourSeverance: "Bộ luật Lao động 45/2019/QH14 Điều 46 và Điều 47",
+  unemploymentBenefit:
+    "Luật Việc làm 74/2025/QH15 Điều 38 và Điều 39, hiệu lực 01/01/2026",
+  bhxhLumpSum: "Luật Bảo hiểm xã hội 41/2024/QH15 Điều 70",
+  bhytContinuous:
+    "Nghị định 188/2025/NĐ-CP điểm a khoản 1 Điều 18 và khoản 2 Điều 18; Luật Bảo hiểm y tế điểm d khoản 1 Điều 22",
+  accidentReport2027:
+    "Luật 57/2026/QH16 bổ sung điểm g khoản 1 Điều 6 và khoản 1a Điều 12 Luật An toàn, vệ sinh lao động, hiệu lực 01/03/2027",
+  holiday2027:
+    "Luật 52/2026/QH16 khoản 8 Điều 1, sửa Điều 112 Bộ luật Lao động, hiệu lực 01/03/2027",
+  idCardRenew: "Luật Căn cước 26/2023/QH15 Điều 21",
+  bankIdExpiry:
+    "Thông tư 17/2024/TT-NHNN khoản 3 Điều 19, áp dụng từ 01/01/2025",
+  cicLookup:
+    "Thông tư 15/2023/TT-NHNN khoản 1 Điều 13 và khoản 1 Điều 18",
+  depositCivil: "Bộ luật Dân sự 91/2015/QH13 Điều 328",
+  housingLease: "Luật Nhà ở 27/2023/QH15 Điều 163 và Điều 172",
+  personalDataLaw:
+    "Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15, hiệu lực 01/01/2026; Nghị định 356/2025/NĐ-CP",
+  websiteLicense:
+    "Nghị định 147/2024/NĐ-CP khoản 22 Điều 3, khoản 17 Điều 3, khoản 2 và khoản 3 Điều 24",
+} as const;
+
+/** Mốc người đi làm dùng lại trên hướng dẫn và lịch. Chỉ gồm số đã đối chiếu. */
+export const WORKER_FIGURES = {
+  dependentRegisterBy: "trước ngày 31/12 của năm tính thuế",
+  pitOrgDeadline: "ngày cuối cùng của tháng thứ 3 sau năm tính thuế",
+  pitPersonDeadline: "ngày cuối cùng của tháng thứ 4 sau năm tính thuế",
+  hkdNoticeDeadline: "chậm nhất ngày 31/01 năm sau",
+  unemploymentRate: 0.6,
+  unemploymentCapMultiple: 5,
+  unemploymentFileMonths: 3,
+  noticeIndefiniteDays: 45,
+  noticeFixedDays: 30,
+  noticeShortWorkingDays: 3,
+  probationPayMin: 0.85,
+  annualLeaveDays: 12,
+  overtimeWeekday: 1.5,
+  overtimeWeeklyRest: 2,
+  overtimeHoliday: 3,
+  latePayInterestFromDays: 15,
+  endContractPayWorkingDays: 14,
+  endContractPayMaxDays: 30,
+  bhytGapDays: 90,
+  cicNegativeYears: 5,
 } as const;
 
 export const VERIFICATION_NOTES = {
@@ -251,7 +310,10 @@ export const HKD_INDUSTRY_PRESETS = [
 export type HkdIndustryId = (typeof HKD_INDUSTRY_PRESETS)[number]["id"];
 
 export const DISCLAIMER_VI =
-  "Kết quả trên trang này chỉ để tham khảo, không phải tư vấn thuế, bảo hiểm hay tài chính. Số liệu theo các văn bản được ghi chú trên từng trang; hãy đối chiếu văn bản gốc hoặc hỏi cơ quan thuế trước khi quyết định.";
+  "Nội dung trên trang này là thông tin chung để tham khảo, không phải tư vấn thuế, bảo hiểm, pháp lý hay tài chính cho từng người, và không cam kết một kết quả cụ thể. Số liệu theo các văn bản được ghi chú trên từng trang; hãy đối chiếu văn bản gốc hoặc hỏi cơ quan có thẩm quyền trước khi quyết định.";
+
+export const GUIDE_DISCLAIMER_VI =
+  "Đây là thông tin chung, không phải tư vấn pháp lý, thuế hay bảo hiểm cho trường hợp riêng của bạn. Quy định có thể đổi; hãy đối chiếu văn bản gốc hoặc hỏi cơ quan thuế, bảo hiểm xã hội, thanh tra lao động hoặc luật sư trước khi làm hồ sơ.";
 
 export function hkdChooseMethodCeiling(year: TaxYear): number {
   return year === 2027

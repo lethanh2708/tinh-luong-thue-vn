@@ -7,10 +7,10 @@ import { CHANNEL } from "@/lib/channel";
 
 const links = [
   { href: "/tinh-luong", label: "Tính lương" },
+  { href: "/goc-nguoi-di-lam", label: "Góc người đi làm" },
+  { href: "/lich-viec-can-lam", label: "Lịch cả năm" },
   { href: "/thue-ho-kinh-doanh", label: "Thuế hộ kinh doanh" },
-  { href: "/luong-toi-thieu", label: "Lương tối thiểu" },
   { href: "/video", label: "Video" },
-  { href: "/huong-dan", label: "Hướng dẫn" },
 ];
 
 export function Header() {
@@ -34,14 +34,14 @@ export function Header() {
         </Link>
         <button
           type="button"
-          className="rounded-lg border border-gold/40 px-3 py-2 text-sm font-medium text-gold md:hidden"
+          className="rounded-lg border border-gold/40 px-3 py-2 text-sm font-medium text-gold lg:hidden"
           aria-expanded={open}
           aria-controls="site-nav"
           onClick={() => setOpen((v) => !v)}
         >
           {open ? "Đóng" : "Menu"}
         </button>
-        <nav className="hidden items-center gap-x-4 text-base text-white/90 md:flex">
+        <nav className="hidden items-center gap-x-3 text-base text-white/90 lg:flex">
           {links.map((l) => (
             <Link
               key={l.href}
@@ -56,7 +56,7 @@ export function Header() {
       {open ? (
         <nav
           id="site-nav"
-          className="border-t border-white/10 px-4 py-3 md:hidden"
+          className="border-t border-white/10 px-4 py-3 lg:hidden"
         >
           <ul className="mx-auto flex max-w-5xl flex-col gap-1">
             {links.map((l) => (

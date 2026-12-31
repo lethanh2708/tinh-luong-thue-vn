@@ -31,6 +31,11 @@ const tools = [
     title: "Thư viện video",
     desc: "Video công khai của kênh, nhóm theo chủ đề.",
   },
+  {
+    href: "/goc-nguoi-di-lam",
+    title: "Góc người đi làm",
+    desc: "Hướng dẫn từng bước, có căn cứ và ngày cập nhật.",
+  },
 ];
 
 export default function GioiThieuPage() {
@@ -64,9 +69,9 @@ export default function GioiThieuPage() {
           tính lương, thuế và thư viện video.
         </p>
         <p>
-          Nội dung chỉ để tham khảo, không phải lời khuyên tài chính, không tư
-          vấn mua bán hay hứa hẹn làm giàu. Mọi quyết định về tiền bạc là của mỗi
-          người.
+          Nội dung là thông tin chung để tham khảo, không phải tư vấn thuế, pháp
+          lý hay tài chính cho từng người, không nhận làm hồ sơ, và không hứa
+          một kết quả cụ thể. Mọi quyết định về tiền bạc là của mỗi người.
         </p>
         <p>
           Giọng đọc và hình minh họa trên kênh được tạo bằng công cụ AI. Nội dung

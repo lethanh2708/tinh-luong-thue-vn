@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
+import { CookieNotice } from "@/components/CookieNotice";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { OptionalScripts } from "@/components/OptionalScripts";
 import { CHANNEL } from "@/lib/channel";
 import "./globals.css";
 
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     default: `${CHANNEL.name} — tính lương, thuế và chuyện tiền bạc đời thường`,
     template: `%s | ${CHANNEL.name}`,
   },
-  description: `Trang chính thức của ${CHANNEL.name}: tính lương Gross sang Net, thuế TNCN, thuế hộ kinh doanh, lương tối thiểu vùng và thư viện video.`,
+  description: `Trang của kênh ${CHANNEL.name}: tính lương Gross sang Net, thuế hộ kinh doanh, hướng dẫn cho người đi làm và thư viện video. Thông tin chung, không phải tư vấn riêng.`,
   icons: {
     icon: "/logo.png",
   },
@@ -53,18 +54,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="vi" className={beVietnam.variable}>
-      <head>
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9768397948479783"
-          crossOrigin="anonymous"
-        />
-      </head>
       <body className="flex min-h-screen flex-col font-sans">
         <Header />
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">{children}</main>
         <Footer />
-        <Analytics />
+        <CookieNotice />
+        <OptionalScripts />
       </body>
     </html>
   );

@@ -1,11 +1,15 @@
 import type { MetadataRoute } from "next";
 import { CHANNEL } from "@/lib/channel";
+import { WORKER_GUIDES } from "@/lib/worker-guides";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = CHANNEL.siteUrl;
   const paths = [
     "",
     "/tinh-luong",
+    "/goc-nguoi-di-lam",
+    "/lich-viec-can-lam",
+    ...WORKER_GUIDES.map((g) => `/goc-nguoi-di-lam/${g.slug}`),
     "/thue-ho-kinh-doanh",
     "/luong-toi-thieu",
     "/video",

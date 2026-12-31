@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AdSlot } from "@/components/AdSlot";
 import { HkdCalculator } from "@/components/HkdCalculator";
-import { CITATIONS } from "@/lib/legal";
+import { CITATIONS, LEGAL_CHECKED_ON } from "@/lib/legal";
 
 export const metadata: Metadata = {
   title: "Thuế hộ kinh doanh",
@@ -21,7 +21,8 @@ export default function ThueHkdPage() {
           Doanh thu từ 1 tỷ trở xuống thì không chịu GTGT và không phải nộp TNCN.
           Trên mức đó, GTGT tính theo tỷ lệ ngành trên toàn bộ doanh thu; TNCN
           tính theo tỷ lệ trên phần vượt 1 tỷ hoặc theo thu nhập, tùy nhóm doanh
-          thu và năm. Văn bản gốc: {CITATIONS.hkdBase}.{" "}
+          thu và năm. Văn bản gốc: {CITATIONS.hkdBase}. Số bạn nhập chỉ tính trên
+          máy của bạn. Số liệu đối chiếu ngày {LEGAL_CHECKED_ON}.{" "}
           <Link
             href="/huong-dan/thue-ho-kinh-doanh-2026"
             className="text-accent underline-offset-4 hover:underline"

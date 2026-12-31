@@ -35,7 +35,7 @@ export const WORKER_CALENDAR: CalendarMonth[] = [
         when: "Chậm nhất 31/01",
         title: "Hộ kinh doanh thông báo doanh thu năm trước",
         detail:
-          "Hộ, cá nhân kinh doanh tự xác định doanh thu năm từ 01 tỷ đồng trở xuống phải thông báo doanh thu thực tế với cơ quan thuế chậm nhất ngày 31/01 năm sau. Với doanh thu năm 2026, mốc luật định là 31/01/2027. Ngày này là Chủ nhật, nên nên nộp trước.",
+          "Hộ, cá nhân kinh doanh tự xác định doanh thu năm từ 01 tỷ đồng trở xuống phải thông báo doanh thu thực tế với cơ quan thuế chậm nhất ngày 31/01 năm sau. Với doanh thu năm 2026, mốc luật định là 31/01/2027. Ngày này là Chủ nhật, nên nộp trước.",
         citation: CITATIONS.hkdRevenueNotice,
         href: "/thue-ho-kinh-doanh",
         linkLabel: "Xem thuế hộ kinh doanh",

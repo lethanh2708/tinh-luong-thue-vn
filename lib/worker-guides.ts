@@ -58,7 +58,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       "Giấy tờ chứng minh điều kiện về tuổi, học tập, khả năng lao động hoặc thu nhập, nếu luật yêu cầu cho nhóm đó.",
     ],
     deadlines: [
-      `Đăng ký cùng hồ sơ chứng minh ${WORKER_FIGURES.dependentRegisterBy}. Chữ trong nghị định là “trước ngày 31/12”, nên nên làm xong trước ngày đó.`,
+      `Đăng ký cùng hồ sơ chứng minh ${WORKER_FIGURES.dependentRegisterBy}. Chữ trong nghị định là “trước ngày 31/12”, nên làm xong trước ngày đó.`,
       "Nếu chưa tính giảm trừ trong năm, vẫn được tính từ tháng phát sinh nghĩa vụ nuôi dưỡng khi quyết toán, theo điểm a khoản 2 Điều 48.",
     ],
     mistakes: [

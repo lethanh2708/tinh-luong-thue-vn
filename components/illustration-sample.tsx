@@ -433,17 +433,9 @@ function Receipt({
   h: number;
   title: string;
 }) {
-  const bottom = y + h;
-  const teeth = Math.max(6, Math.round(w / 16));
-  const step = w / teeth;
-  let edge = `M ${x} ${y} H ${x + w} V ${bottom - 8}`;
-  for (let i = 0; i < teeth; i += 1) {
-    edge += ` l ${-step / 2} 8 l ${-step / 2} -8`;
-  }
-  edge += " Z";
   return (
     <g>
-      <path d={edge} fill={IVORY} stroke={INK} strokeWidth="1.6" />
+      <rect x={x} y={y} width={w} height={h} rx="4" fill={IVORY} stroke={INK} strokeWidth="1.6" />
       <text data-sheet-name={title} x={x + 14} y={y + 28} fill={INK} fontSize={SAMPLE_FS} fontWeight="700">
         {title}
       </text>

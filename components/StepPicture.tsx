@@ -1,3 +1,12 @@
+import {
+  ExampleStamp,
+  PaperSheet,
+  PhoneButton,
+  PhoneDevice,
+  SAMPLE_FS,
+  SampleDefs,
+  TapMark,
+} from "@/components/illustration-sample";
 import { STEP_SCENES, type SceneDraw } from "@/lib/step-scenes";
 
 const INK = "#181818";
@@ -32,12 +41,129 @@ export function StepPicture({
         className="h-auto w-full"
       >
         <rect width={VB_W} height={VB_H} fill={CREAM} />
-        <Scene draw={scene.draw} n={stepNumber} />
+        {scene.look === "sample" ? (
+          <SampleScene draw={scene.draw} n={stepNumber} />
+        ) : (
+          <Scene draw={scene.draw} n={stepNumber} />
+        )}
       </svg>
       <figcaption className="border-t border-ink/10 px-3 py-2">
         <p className="text-base font-semibold text-ink">Hình minh họa</p>
       </figcaption>
     </figure>
+  );
+}
+
+function SampleScene({ draw, n }: { draw: SceneDraw; n: number }) {
+  if (draw.kind === "phone") return <SamplePhone draw={draw} n={n} />;
+  if (draw.kind === "docs") return <SampleDocs draw={draw} n={n} />;
+  if (draw.kind === "form") return <SampleForm draw={draw} n={n} />;
+  return <Scene draw={draw} n={n} />;
+}
+
+function SamplePhone({
+  draw,
+  n,
+}: {
+  draw: Extract<SceneDraw, { kind: "phone" }>;
+  n: number;
+}) {
+  const phoneX = 14;
+  const phoneY = 8;
+  const phoneW = 250;
+  const btnX = 34;
+  const btnW = 210;
+  const btnH = 52;
+  const firstY = 82;
+  const gap = 60;
+  const tapCy = firstY + btnH / 2;
+  return (
+    <g fontFamily="Be Vietnam Pro, sans-serif">
+      <SampleDefs />
+      <PhoneDevice x={phoneX} y={phoneY} w={phoneW} h={300} title={draw.screen}>
+        {draw.rows.map((row, i) => (
+          <PhoneButton
+            key={row}
+            x={btnX}
+            y={firstY + i * gap}
+            w={btnW}
+            h={btnH}
+            label={row}
+            active={i === draw.tap}
+          />
+        ))}
+      </PhoneDevice>
+      <TapMark
+        cx={btnX + btnW / 2}
+        cy={tapCy}
+        rx={btnW / 2 + 16}
+        ry={btnH / 2 + 12}
+        labelX={276}
+        labelY={176}
+      />
+      <Badge n={n} />
+    </g>
+  );
+}
+
+function SampleDocs({
+  draw,
+  n,
+}: {
+  draw: Extract<SceneDraw, { kind: "docs" }>;
+  n: number;
+}) {
+  const rotations = [-2, 1.5, 3];
+  return (
+    <g fontFamily="Be Vietnam Pro, sans-serif">
+      <SampleDefs />
+      {draw.items.slice(0, 3).map((item, i) => (
+        <PaperSheet
+          key={item}
+          x={36 + i * 10}
+          y={28 + i * 92}
+          w={300}
+          h={108}
+          rotate={rotations[i] ?? 0}
+          title={item}
+        />
+      ))}
+      <Badge n={n} />
+    </g>
+  );
+}
+
+function SampleForm({
+  draw,
+  n,
+}: {
+  draw: Extract<SceneDraw, { kind: "form" }>;
+  n: number;
+}) {
+  return (
+    <g fontFamily="Be Vietnam Pro, sans-serif">
+      <SampleDefs />
+      <PaperSheet x={36} y={10} w={328} h={338} rotate={-2} title={draw.title} motto>
+        <ExampleStamp x={322} y={128} />
+        {draw.fields.map((field, i) => (
+          <g key={field.label}>
+            <text x={62} y={196 + i * 46} fill="#6B645A" fontSize={SAMPLE_FS} fontWeight="700">
+              {field.label}
+            </text>
+            <text
+              x={62}
+              y={220 + i * 46}
+              fill="#181818"
+              fontSize="20"
+              fontStyle="italic"
+            >
+              {field.value}
+            </text>
+          </g>
+        ))}
+      </PaperSheet>
+      <Badge n={n} />
+    </g>
   );
 }
 

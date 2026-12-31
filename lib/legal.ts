@@ -19,7 +19,8 @@ export const CITATIONS = {
   familyDeduction:
     "Luật Thuế TNCN 109/2025/QH15 Điều 10; Nghị quyết 110/2025/UBTVQH15",
   pitBrackets: "Luật Thuế TNCN 109/2025/QH15 khoản 2 Điều 9",
-  dependentIncome: "Thông tư 87/2026/TT-BTC Điều 3, hiệu lực 01/7/2026",
+  dependentIncome:
+    "Thông tư 87/2026/TT-BTC khoản 1 Điều 3, hiệu lực 01/7/2026: thu nhập bình quân tháng không vượt quá 03 triệu đồng",
   dependentRegister: "Nghị định 253/2026/NĐ-CP điểm a khoản 2 Điều 48",
   otherDeductions: "Nghị định 253/2026/NĐ-CP Điều 46 và Điều 49",
   medicalTuitionSettlement: "Nghị định 253/2026/NĐ-CP khoản 3 Điều 51",
@@ -116,6 +117,21 @@ export const WORKER_FIGURES = {
   overtimeNightOtExtra: 0.2,
   wrongfulEndMinMonths: 2,
   lumpSumPensionMinYears: 15,
+  lumpSumDisabilityPercent: 81,
+  lumpSumWaitMonths: 12,
+  lumpSumMaxYearsIfWait: 20,
+  unemploymentStartWorkingDay: 11,
+  unemploymentAvgMonths: 6,
+  bhytContinuousYears: 5,
+  bhytCopayBaseMonths: 6,
+  probationManagerDays: 180,
+  probationSkipUnderMonths: 1,
+  leaveCombineMaxYears: 3,
+  latePayForceMajeureDays: 30,
+  idRenewGraceYears: 2,
+  bankIdNoticeDays: 30,
+  cicFreeLookupsPerYear: 1,
+  housingNoticeDays: 30,
   idRenewAges: [14, 25, 40, 60],
 } as const;
 

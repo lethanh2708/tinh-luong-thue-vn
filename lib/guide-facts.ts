@@ -1,3 +1,5 @@
+import { WORKER_FIGURES } from "./legal";
+
 /** Tóm tắt ngắn đầu mỗi bài: ai, hạn, giấy tờ, nộp ở đâu. */
 export const GUIDE_FACTS: Record<
   string,
@@ -23,19 +25,19 @@ export const GUIDE_FACTS: Record<
   },
   "rut-bhxh-mot-lan": {
     who: "Người đã dừng đóng bảo hiểm và thuộc một trường hợp luật cho nhận một lần.",
-    deadline: "Tùy trường hợp. Có trường hợp phải chờ đủ 12 tháng không tham gia.",
+    deadline: `Tùy trường hợp. Có trường hợp phải chờ đủ ${WORKER_FIGURES.lumpSumWaitMonths} tháng không tham gia.`,
     papers: "Giấy tờ tùy thân, sổ bảo hiểm và giấy tờ chứng minh trường hợp đề nghị.",
     where: "Cơ quan bảo hiểm xã hội.",
   },
   "tro-cap-that-nghiep": {
     who: "Người mất việc đúng điều kiện và đã đóng bảo hiểm thất nghiệp.",
-    deadline: "Nộp hồ sơ trong 3 tháng kể từ ngày chấm dứt hợp đồng.",
+    deadline: `Nộp hồ sơ trong ${WORKER_FIGURES.unemploymentFileMonths} tháng kể từ ngày chấm dứt hợp đồng.`,
     papers: "Mẫu số 10, giấy tờ chấm dứt hợp đồng và sổ bảo hiểm xã hội.",
     where: "Tổ chức dịch vụ việc làm công, hoặc Cổng Dịch vụ công Quốc gia.",
   },
   "quyen-loi-bhyt": {
     who: "Người có thẻ bảo hiểm y tế.",
-    deadline: "Gián đoạn trong vòng 90 ngày vẫn được tính liên tục khi xét mốc 5 năm.",
+    deadline: `Gián đoạn trong vòng ${WORKER_FIGURES.bhytGapDays} ngày vẫn được tính liên tục khi xét mốc ${WORKER_FIGURES.bhytContinuousYears} năm.`,
     papers: "Thẻ bảo hiểm y tế và giấy tờ tùy thân.",
     where: "Cơ sở khám, chữa bệnh; việc cấp thẻ hỏi cơ quan bảo hiểm xã hội.",
   },
@@ -59,7 +61,7 @@ export const GUIDE_FACTS: Record<
   },
   "cong-ty-cham-tra-luong": {
     who: "Người chưa được trả lương đúng hạn.",
-    deadline: "Chậm từ 15 ngày trở lên thì được đề nghị đền bù tiền lãi.",
+    deadline: `Chậm từ ${WORKER_FIGURES.latePayInterestFromDays} ngày trở lên thì được đề nghị đền bù tiền lãi.`,
     papers: "Hợp đồng, phiếu lương, tin nhắn đã hỏi công ty.",
     where: "Hỏi công ty trước. Nếu không trả, mang giấy tờ đến cơ quan lao động.",
   },
@@ -71,7 +73,7 @@ export const GUIDE_FACTS: Record<
   },
   "nghi-viec-dung-luat": {
     who: "Người muốn thôi việc.",
-    deadline: "Báo trước 45 ngày, 30 ngày hoặc 3 ngày làm việc, tùy loại hợp đồng.",
+    deadline: `Báo trước ${WORKER_FIGURES.noticeIndefiniteDays} ngày, ${WORKER_FIGURES.noticeFixedDays} ngày hoặc ${WORKER_FIGURES.noticeShortWorkingDays} ngày làm việc, tùy loại hợp đồng.`,
     papers: "Hợp đồng và thông báo nghỉ việc.",
     where: "Gửi cho người sử dụng lao động, giữ bản lưu.",
   },
@@ -89,13 +91,13 @@ export const GUIDE_FACTS: Record<
   },
   "doi-can-cuoc-het-han": {
     who: "Người đến tuổi cấp đổi thẻ căn cước, hoặc giấy tờ sắp hết hiệu lực.",
-    deadline: "Cấp đổi khi đủ 14, 25, 40 và 60 tuổi. Ngân hàng báo trước ít nhất 30 ngày.",
+    deadline: `Cấp đổi khi đủ ${WORKER_FIGURES.idRenewAges.join(", ")} tuổi. Ngân hàng báo trước ít nhất ${WORKER_FIGURES.bankIdNoticeDays} ngày.`,
     papers: "Thẻ căn cước hiện có.",
     where: "Cơ quan quản lý căn cước, rồi cập nhật với ngân hàng trên kênh chính thức.",
   },
   "tra-no-xau-cic": {
     who: "Người muốn xem thông tin tín dụng của chính mình.",
-    deadline: "Được xem miễn phí một lần trong một năm.",
+    deadline: `Được xem miễn phí ${WORKER_FIGURES.cicFreeLookupsPerYear} lần trong một năm.`,
     papers: "Giấy tờ tùy thân theo yêu cầu của kênh tra cứu chính thức.",
     where: "Kênh chính thức của Trung tâm Thông tin tín dụng Quốc gia.",
   },

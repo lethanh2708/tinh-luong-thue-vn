@@ -7,6 +7,8 @@ export type StepScene = {
   /** Câu mô tả ảnh, dùng làm chữ thay ảnh */
   alt: string;
   draw: SceneDraw;
+  /** Chỉ 3 hình mẫu dùng style mới; các hình còn lại giữ style hiện tại đến khi được duyệt. */
+  look?: "sample";
 };
 
 export type SceneDraw =
@@ -89,6 +91,7 @@ export const STEP_SCENES: Record<string, StepScene[]> = {
     },
     {
       alt: "Màn hình ứng dụng thuế, mục Đăng ký thuế được khoanh đỏ, bước sau là kê khai hồ sơ đăng ký thuế",
+      look: "sample",
       draw: {
         kind: "phone",
         screen: "Ứng dụng thuế",
@@ -259,6 +262,7 @@ export const STEP_SCENES: Record<string, StepScene[]> = {
     },
     {
       alt: "Hồ sơ gồm sổ bảo hiểm xã hội, văn bản đề nghị hưởng một lần và căn cước",
+      look: "sample",
       draw: {
         kind: "docs",
         items: [
@@ -294,7 +298,7 @@ export const STEP_SCENES: Record<string, StepScene[]> = {
       },
     },
     {
-      alt: "Quầy tổ chức dịch vụ việc làm công, nộp Mẫu số 10, quyết định thôi việc và sổ bảo hiểm xã hội trong 3 tháng",
+      alt: `Quầy tổ chức dịch vụ việc làm công, nộp Mẫu số 10, quyết định thôi việc và sổ bảo hiểm xã hội trong ${WORKER_FIGURES.unemploymentFileMonths} tháng`,
       draw: {
         kind: "office",
         place: "Dịch vụ việc làm công",
@@ -324,7 +328,7 @@ export const STEP_SCENES: Record<string, StepScene[]> = {
         leftTitle: "Quyết định",
         left: ["Mức hưởng", "7.200.000 đồng"],
         rightTitle: "Lương đã đóng",
-        right: ["6 tháng gần nhất", "12.000.000 đồng"],
+        right: [`${WORKER_FIGURES.unemploymentAvgMonths} tháng gần nhất`, "12.000.000 đồng"],
       },
     },
   ],
@@ -348,7 +352,7 @@ export const STEP_SCENES: Record<string, StepScene[]> = {
       },
     },
     {
-      alt: "Lịch ghi gián đoạn trong vòng 90 ngày vẫn được tính liên tục",
+      alt: `Lịch ghi gián đoạn trong vòng ${WORKER_FIGURES.bhytGapDays} ngày vẫn được tính liên tục`,
       draw: {
         kind: "calendar",
         mark: "Đổi việc",
@@ -461,13 +465,14 @@ export const STEP_SCENES: Record<string, StepScene[]> = {
   "tang-ca": [
     {
       alt: "Sổ ghi ngày thứ Ba, làm thêm 18 giờ đến 20 giờ, ngày thường",
+      look: "sample",
       draw: {
-        kind: "notebook",
+        kind: "form",
         title: "Sổ làm thêm",
-        lines: [
-          "Ngày: thứ Ba",
-          "Giờ: 18 giờ đến 20 giờ",
-          "Loại ngày: ngày thường",
+        fields: [
+          { label: "Ngày", value: "Thứ Ba" },
+          { label: "Giờ", value: "18 giờ đến 20 giờ" },
+          { label: "Loại ngày", value: "Ngày thường" },
         ],
       },
     },
@@ -532,7 +537,7 @@ export const STEP_SCENES: Record<string, StepScene[]> = {
       },
     },
     {
-      alt: "Lịch ghi chậm từ 15 ngày trở lên thì được đề nghị đền bù tiền lãi",
+      alt: `Lịch ghi chậm từ ${WORKER_FIGURES.latePayInterestFromDays} ngày trở lên thì được đề nghị đền bù tiền lãi`,
       draw: {
         kind: "calendar",
         mark: "Chậm lương",

@@ -150,7 +150,7 @@ export function GrossNetCalculator() {
         <span className="block text-sm text-ink-muted">
           Mỗi người phụ thuộc được giảm trừ {formatVnd(DEPENDENT_DEDUCTION)}
           /tháng. Người phụ thuộc cần không có thu nhập hoặc thu nhập bình quân
-          tháng không quá {formatVnd(DEPENDENT_INCOME_CAP)} (TT 87/2026).
+          tháng không quá {formatVnd(DEPENDENT_INCOME_CAP)} (Thông tư 87/2026/TT-BTC khoản 1 Điều 3).
         </span>
       </label>
 

@@ -1,3 +1,5 @@
+import { WORKER_FIGURES } from "./legal";
+
 /** Việc cụ thể bên cạnh từng bước. Số dòng phải khớp số bước của bài. */
 export const GUIDE_ACTIONS: Record<string, string[]> = {
   "dang-ky-nguoi-phu-thuoc": [
@@ -29,20 +31,20 @@ export const GUIDE_ACTIONS: Record<string, string[]> = {
   ],
   "tro-cap-that-nghiep": [
     "Khi nghỉ, xin giấy chấm dứt hợp đồng và giấy xác nhận đã đóng bảo hiểm.",
-    "Trong 3 tháng, mang giấy tờ đến nơi tiếp nhận hồ sơ thất nghiệp và nộp đủ.",
+    `Trong ${WORKER_FIGURES.unemploymentFileMonths} tháng, mang giấy tờ đến nơi tiếp nhận hồ sơ thất nghiệp và nộp đủ.`,
     "Mỗi tháng, làm thông báo tìm việc đúng hướng dẫn trên giấy hẹn.",
     "Khi có quyết định, đối chiếu mức hưởng với lương đã đóng 6 tháng gần nhất.",
   ],
   "quyen-loi-bhyt": [
     "Xem thẻ còn hạn và họ tên khớp giấy tờ tùy thân.",
     "Khi đi khám, đưa thẻ và giấy tờ tùy thân tại quầy tiếp nhận.",
-    "Nếu đổi việc, hỏi công ty mới ngày bắt đầu đóng lại để không bị đứt quá 90 ngày.",
+    "Nếu đổi việc, hỏi công ty mới ngày bắt đầu đóng lại để không bị đứt quá thời hạn gián đoạn luật định.",
     "Giữ hóa đơn viện phí trong một túi, phòng khi cần đối chiếu.",
   ],
   "thu-viec": [
     "Đọc hợp đồng: số ngày thử việc, tên công việc, và số lương thử việc.",
-    "Đối chiếu số ngày với loại việc: 60, 30 hoặc 6 ngày làm việc, hoặc mức riêng của người quản lý.",
-    "Tính 85% lương của công việc đó. Lương thử việc không được thấp hơn mức này.",
+    `Đối chiếu số ngày với loại việc: ${WORKER_FIGURES.probationCollegeDays}, ${WORKER_FIGURES.probationMidDays} hoặc ${WORKER_FIGURES.probationOtherWorkingDays} ngày làm việc, hoặc mức riêng của người quản lý.`,
+    `Tính ${Math.round(WORKER_FIGURES.probationPayMin * 100)}% lương của công việc đó. Lương thử việc không được thấp hơn mức này.`,
     "Khi hết hạn, xin thông báo kết quả bằng giấy hoặc tin nhắn.",
   ],
   "phep-nam": [
@@ -53,14 +55,14 @@ export const GUIDE_ACTIONS: Record<string, string[]> = {
   ],
   "tang-ca": [
     "Ghi sổ: ngày, giờ bắt đầu, giờ kết thúc, và hôm đó là ngày thường, ngày nghỉ hay ngày lễ.",
-    "Trên phiếu lương, tìm dòng làm thêm và so với mức 150%, 200% hoặc 300%.",
+    `Trên phiếu lương, tìm dòng làm thêm và so với mức ${Math.round(WORKER_FIGURES.overtimeWeekday * 100)}%, ${Math.round(WORKER_FIGURES.overtimeWeeklyRest * 100)}% hoặc ${Math.round(WORKER_FIGURES.overtimeHoliday * 100)}%.`,
     "Nếu có làm đêm, kiểm tra đã cộng thêm phần làm đêm chưa.",
     "Nếu bị cắt tiền làm thêm, nhắn công ty và giữ phiếu lương tháng đó.",
   ],
   "cong-ty-cham-tra-luong": [
     "Ghi ngày đáng lẽ nhận lương và số tiền còn thiếu.",
     "Nhắn công ty, ghi rõ tháng lương và số tiền. Giữ tin nhắn.",
-    "Nếu đã chậm từ 15 ngày, nhắn thêm: đề nghị trả lương và khoản đền bù theo luật.",
+    `Nếu đã chậm từ ${WORKER_FIGURES.latePayInterestFromDays} ngày, nhắn thêm: đề nghị trả lương và khoản đền bù theo luật.`,
     "Nếu vẫn không được trả, bạn có thể nghỉ mà không cần báo trước, trừ trường hợp bất khả kháng.",
     "Mang hợp đồng, phiếu lương và tin nhắn đến cơ quan lao động nếu công ty vẫn không trả.",
   ],
@@ -72,7 +74,7 @@ export const GUIDE_ACTIONS: Record<string, string[]> = {
   ],
   "nghi-viec-dung-luat": [
     "Xem hợp đồng thuộc loại không xác định thời hạn, từ 12 đến 36 tháng, hay dưới 12 tháng.",
-    "Ghi ngày báo trước: 45 ngày, 30 ngày, hoặc 3 ngày làm việc.",
+    `Ghi ngày báo trước: ${WORKER_FIGURES.noticeIndefiniteDays} ngày, ${WORKER_FIGURES.noticeFixedDays} ngày, hoặc ${WORKER_FIGURES.noticeShortWorkingDays} ngày làm việc.`,
     "Gửi thông báo nghỉ việc và giữ bản chụp.",
     "Ngày nghỉ, đề nghị thanh toán lương và ngày phép còn lại.",
     "Xin giấy xác nhận thời gian đóng bảo hiểm xã hội và bảo hiểm thất nghiệp.",
@@ -91,7 +93,7 @@ export const GUIDE_ACTIONS: Record<string, string[]> = {
     "Hỏi cơ quan bảo hiểm xã hội về hồ sơ chế độ tai nạn lao động.",
   ],
   "doi-can-cuoc-het-han": [
-    "Tính tuổi. Nếu sắp đủ 14, 25, 40 hoặc 60, xem thẻ có thuộc trường hợp được dùng tiếp đến mốc sau hay không.",
+    `Tính tuổi. Nếu sắp đủ ${WORKER_FIGURES.idRenewAges.join(", ")}, xem thẻ có thuộc trường hợp được dùng tiếp đến mốc sau hay không.`,
     "Làm thủ tục cấp đổi tại cơ quan quản lý căn cước theo hướng dẫn chính thức.",
     "Có thẻ mới thì cập nhật trên ứng dụng chính thức của ngân hàng hoặc mang thẻ ra quầy.",
     "Không bấm đường dẫn trong tin nhắn lạ. Không đọc mã xác thực cho người gọi đến.",

@@ -69,6 +69,13 @@ describe("góc người đi làm", () => {
     }
   });
 
+  it("chỉ 3 hình mẫu dùng style mới", () => {
+    const samples = Object.values(STEP_SCENES)
+      .flat()
+      .filter((scene) => scene.look === "sample");
+    expect(samples).toHaveLength(3);
+  });
+
   it("ẩn hai video có chữ chuyển khoản khỏi danh sách trên trang", () => {
     expect(HIDDEN_VIDEO_IDS).toEqual(["0nNIuaaXKkk", "vf2mg_M9Q4M"]);
     expect(ALL_VIDEOS.some((video) => video.title.toLowerCase().includes("chuyển khoản"))).toBe(

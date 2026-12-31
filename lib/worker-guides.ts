@@ -1,4 +1,10 @@
-import { CITATIONS, LEGAL_CHECKED_ON, WORKER_FIGURES } from "./legal";
+import {
+  CITATIONS,
+  LEGAL_CHECKED_ON,
+  MEDICAL_DEDUCTION_CAP_YEAR,
+  TUITION_DEDUCTION_CAP_YEAR,
+  WORKER_FIGURES,
+} from "./legal";
 
 export const GUIDE_GROUPS = [
   "Lương và thuế",
@@ -100,7 +106,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
     mistakes: [
       "Vứt hóa đơn viện phí, học phí rồi mới nhớ ra khi quyết toán.",
       "Có hai nơi trả lương nhưng chỉ quyết toán một nơi.",
-      "Nghĩ khoản y tế 23 triệu và học phí 24 triệu được trừ ngay trên lương tháng. Hai khoản này chỉ tính khi tự quyết toán năm.",
+      `Nghĩ khoản y tế ${MEDICAL_DEDUCTION_CAP_YEAR.toLocaleString("vi-VN")} đồng và học phí ${TUITION_DEDUCTION_CAP_YEAR.toLocaleString("vi-VN")} đồng được trừ ngay trên lương tháng. Hai khoản này chỉ tính khi tự quyết toán năm.`,
     ],
     citations: [
       CITATIONS.pitSettlementDeadline,
@@ -168,7 +174,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       "Người đang cân nhắc giữa nhận một lần và giữ thời gian đóng để chờ lương hưu.",
     ],
     steps: [
-      "Xem mình có thuộc một trong các trường hợp: đủ tuổi hưu nhưng chưa đủ 15 năm đóng; ra nước ngoài định cư; mắc bệnh thuộc danh mục; suy giảm khả năng lao động từ 81% trở lên; hoặc đã đóng trước ngày luật có hiệu lực, sau 12 tháng không đóng bắt buộc cũng không đóng tự nguyện, và chưa đủ 20 năm.",
+      `Xem mình có thuộc một trong các trường hợp: đủ tuổi hưu nhưng chưa đủ ${WORKER_FIGURES.lumpSumPensionMinYears} năm đóng; ra nước ngoài định cư; mắc bệnh thuộc danh mục; suy giảm khả năng lao động từ ${WORKER_FIGURES.lumpSumDisabilityPercent}% trở lên; hoặc đã đóng trước ngày luật có hiệu lực, sau ${WORKER_FIGURES.lumpSumWaitMonths} tháng không đóng bắt buộc cũng không đóng tự nguyện, và chưa đủ ${WORKER_FIGURES.lumpSumMaxYearsIfWait} năm.`,
       "Hỏi cơ quan bảo hiểm xã hội để xác nhận điều kiện trước khi nộp hồ sơ.",
       "Nộp hồ sơ theo hướng dẫn của cơ quan bảo hiểm xã hội.",
       "Đọc kỹ quyết định về số năm được tính và số tiền.",
@@ -178,7 +184,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       "Giấy tờ chứng minh trường hợp đề nghị, ví dụ giấy tờ định cư hoặc giấy tờ y tế theo danh mục.",
     ],
     deadlines: [
-      "Trường hợp sau 12 tháng không tham gia bảo hiểm bắt buộc và không tham gia tự nguyện chỉ áp dụng với người có thời gian đóng trước ngày Luật Bảo hiểm xã hội 2024 có hiệu lực, và thời gian đóng chưa đủ 20 năm.",
+      `Trường hợp sau ${WORKER_FIGURES.lumpSumWaitMonths} tháng không tham gia bảo hiểm bắt buộc và không tham gia tự nguyện chỉ áp dụng với người có thời gian đóng trước ngày Luật Bảo hiểm xã hội 2024 có hiệu lực, và thời gian đóng chưa đủ ${WORKER_FIGURES.lumpSumMaxYearsIfWait} năm.`,
     ],
     mistakes: [
       "Nghĩ cứ nghỉ việc là được rút ngay.",
@@ -217,17 +223,17 @@ export const WORKER_GUIDES: WorkerGuide[] = [
     ],
     deadlines: [
       `Nộp đủ hồ sơ trong ${WORKER_FIGURES.unemploymentFileMonths} tháng kể từ ngày chấm dứt hợp đồng.`,
-      "Thời điểm hưởng là ngày làm việc thứ 11 kể từ ngày nộp đủ hồ sơ, nếu đủ điều kiện.",
+      `Thời điểm hưởng là ngày làm việc thứ ${WORKER_FIGURES.unemploymentStartWorkingDay} kể từ ngày nộp đủ hồ sơ, nếu đủ điều kiện.`,
     ],
     mistakes: [
       "Nghỉ ngang, không báo trước, rồi vẫn nghĩ mình được hưởng.",
-      "Để quá 3 tháng mới nộp hồ sơ.",
+      `Để quá ${WORKER_FIGURES.unemploymentFileMonths} tháng mới nộp hồ sơ.`,
       "Quên thông báo tìm việc trong thời gian đang hưởng.",
     ],
     citations: [
       CITATIONS.unemploymentBenefit,
       "Nghị định 374/2025/NĐ-CP khoản 1 và khoản 2 Điều 14: hồ sơ gồm Mẫu số 10, giấy tờ chấm dứt hợp đồng và sổ bảo hiểm xã hội; nộp cho tổ chức dịch vụ việc làm công",
-      `Mức hưởng hằng tháng bằng ${WORKER_FIGURES.unemploymentRate * 100}% bình quân tiền lương đóng bảo hiểm thất nghiệp của 6 tháng gần nhất, tối đa ${WORKER_FIGURES.unemploymentCapMultiple} lần lương tối thiểu vùng.`,
+      `Mức hưởng hằng tháng bằng ${WORKER_FIGURES.unemploymentRate * 100}% bình quân tiền lương đóng bảo hiểm thất nghiệp của ${WORKER_FIGURES.unemploymentAvgMonths} tháng gần nhất, tối đa ${WORKER_FIGURES.unemploymentCapMultiple} lần lương tối thiểu vùng.`,
       CITATIONS.minWage2027,
     ],
     guideVideoId: null,
@@ -260,10 +266,10 @@ export const WORKER_GUIDES: WorkerGuide[] = [
     ],
     deadlines: [
       `Gián đoạn tham gia trong vòng ${WORKER_FIGURES.bhytGapDays} ngày vẫn được tính là liên tục khi xét mốc 5 năm. Gián đoạn dài hơn thì không được tính như vậy.`,
-      "Người tham gia đủ 5 năm liên tục và có số tiền cùng chi trả trong năm lớn hơn 6 tháng lương cơ sở thì được quỹ thanh toán 100% chi phí trong phạm vi được hưởng, theo điều kiện của nghị định.",
+      `Người tham gia đủ ${WORKER_FIGURES.bhytContinuousYears} năm liên tục và có số tiền cùng chi trả trong năm lớn hơn ${WORKER_FIGURES.bhytCopayBaseMonths} tháng lương cơ sở thì được quỹ thanh toán 100% chi phí trong phạm vi được hưởng, theo điều kiện của nghị định.`,
     ],
     mistakes: [
-      "Để thẻ hết hạn hoặc gián đoạn quá 90 ngày rồi mới đi làm lại thẻ.",
+      `Để thẻ hết hạn hoặc gián đoạn quá ${WORKER_FIGURES.bhytGapDays} ngày rồi mới đi làm lại thẻ.`,
       "Nghĩ mọi khoản viện phí đều được bảo hiểm trả hết.",
       "Đưa ảnh thẻ và giấy tờ cho người lạ trên mạng.",
     ],
@@ -284,12 +290,12 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       "Thử việc có thời hạn tối đa và mức lương tối thiểu. Trong thời gian thử việc, mỗi bên được hủy thỏa thuận mà không cần báo trước.",
     appliesTo: [
       "Người mới vào làm và được thỏa thuận thử việc.",
-      "Không áp dụng thử việc với hợp đồng lao động dưới 1 tháng.",
+      `Không áp dụng thử việc với hợp đồng lao động dưới ${WORKER_FIGURES.probationSkipUnderMonths} tháng.`,
     ],
     steps: [
       "Đọc hợp đồng: thời gian thử việc, công việc và lương thử việc.",
-      "Đối chiếu thời hạn với loại công việc: không quá 60 ngày nếu cần trình độ từ cao đẳng trở lên; không quá 30 ngày nếu trung cấp, công nhân kỹ thuật, nhân viên nghiệp vụ; không quá 6 ngày làm việc với công việc khác. Người quản lý doanh nghiệp có mức riêng, không quá 180 ngày.",
-      "Lương thử việc do hai bên thỏa thuận nhưng ít nhất bằng 85% mức lương của công việc đó.",
+      `Đối chiếu thời hạn với loại công việc: không quá ${WORKER_FIGURES.probationCollegeDays} ngày nếu cần trình độ từ cao đẳng trở lên; không quá ${WORKER_FIGURES.probationMidDays} ngày nếu trung cấp, công nhân kỹ thuật, nhân viên nghiệp vụ; không quá ${WORKER_FIGURES.probationOtherWorkingDays} ngày làm việc với công việc khác. Người quản lý doanh nghiệp có mức riêng, không quá ${WORKER_FIGURES.probationManagerDays} ngày.`,
+      `Lương thử việc do hai bên thỏa thuận nhưng ít nhất bằng ${Math.round(WORKER_FIGURES.probationPayMin * 100)}% mức lương của công việc đó.`,
       "Khi hết hạn, công ty phải báo kết quả. Đạt thì tiếp tục hợp đồng hoặc ký hợp đồng lao động.",
     ],
     documents: [
@@ -302,7 +308,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
     ],
     mistakes: [
       "Nhận việc nhiều tháng mà công ty vẫn gọi là thử việc.",
-      "Chấp nhận lương thử việc thấp hơn 85% lương của công việc đó.",
+      `Chấp nhận lương thử việc thấp hơn ${Math.round(WORKER_FIGURES.probationPayMin * 100)}% lương của công việc đó.`,
       "Nghỉ ngang rồi nghĩ mình vẫn phải bồi thường như khi đã ký hợp đồng chính thức. Trong thử việc, luật cho mỗi bên hủy mà không phải bồi thường.",
     ],
     citations: [CITATIONS.labourProbation],
@@ -313,15 +319,15 @@ export const WORKER_GUIDES: WorkerGuide[] = [
     group: "Quyền lợi khi làm việc",
     title: "Phép năm",
     summary:
-      "Làm đủ 12 tháng thì được nghỉ hằng năm hưởng nguyên lương. Khi thôi việc mà chưa nghỉ hết, những ngày còn lại được trả lương.",
+      `Làm đủ 12 tháng thì được nghỉ hằng năm hưởng nguyên lương. Khi thôi việc mà chưa nghỉ hết, những ngày còn lại được trả lương.`,
     appliesTo: [
       "Người lao động làm việc theo hợp đồng lao động.",
       "Người sắp nghỉ việc và còn ngày phép chưa dùng.",
     ],
     steps: [
-      "Xem hợp đồng và nội quy về số ngày phép. Mức luật định với điều kiện bình thường là 12 ngày làm việc khi làm đủ 12 tháng.",
+      `Xem hợp đồng và nội quy về số ngày phép. Mức luật định với điều kiện bình thường là ${WORKER_FIGURES.annualLeaveDays} ngày làm việc khi làm đủ 12 tháng.`,
       "Làm chưa đủ 12 tháng thì số ngày nghỉ tính theo tỷ lệ số tháng đã làm.",
-      "Cứ đủ 5 năm làm việc cho một người sử dụng lao động thì được thêm 1 ngày.",
+      `Cứ đủ ${WORKER_FIGURES.leaveBonusEveryYears} năm làm việc cho một người sử dụng lao động thì được thêm ${WORKER_FIGURES.leaveBonusDays} ngày.`,
       "Khi thôi việc, đề nghị thanh toán lương cho những ngày phép chưa nghỉ.",
     ],
     documents: [
@@ -329,7 +335,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       "Bảng theo dõi ngày phép hoặc xác nhận của công ty.",
     ],
     deadlines: [
-      "Luật cho phép thỏa thuận nghỉ thành nhiều lần hoặc nghỉ gộp tối đa 3 năm một lần. Không có một ngày cuối năm bắt buộc mọi người phải nghỉ hết phép.",
+      `Luật cho phép thỏa thuận nghỉ thành nhiều lần hoặc nghỉ gộp tối đa ${WORKER_FIGURES.leaveCombineMaxYears} năm một lần. Không có một ngày cuối năm bắt buộc mọi người phải nghỉ hết phép.`,
       "Khi thôi việc hoặc mất việc, ngày phép chưa nghỉ được thanh toán cùng các khoản khi chấm dứt hợp đồng.",
     ],
     mistakes: [
@@ -352,8 +358,8 @@ export const WORKER_GUIDES: WorkerGuide[] = [
     ],
     steps: [
       "Ghi lại ngày, giờ làm thêm và loại ngày: ngày thường, ngày nghỉ hằng tuần hay ngày lễ.",
-      "Đối chiếu phiếu lương với mức tối thiểu: ngày thường ít nhất 150%, ngày nghỉ hằng tuần ít nhất 200%, ngày lễ ít nhất 300%. Với người hưởng lương ngày, mức 300% chưa kể tiền lương ngày lễ.",
-      "Làm việc ban đêm được trả thêm ít nhất 30%. Làm thêm vào ban đêm còn được cộng thêm 20% theo Điều 98.",
+      `Đối chiếu phiếu lương với mức tối thiểu: ngày thường ít nhất ${Math.round(WORKER_FIGURES.overtimeWeekday * 100)}%, ngày nghỉ hằng tuần ít nhất ${Math.round(WORKER_FIGURES.overtimeWeeklyRest * 100)}%, ngày lễ ít nhất ${Math.round(WORKER_FIGURES.overtimeHoliday * 100)}%. Với người hưởng lương ngày, mức ${Math.round(WORKER_FIGURES.overtimeHoliday * 100)}% chưa kể tiền lương ngày lễ.`,
+      `Làm việc ban đêm được trả thêm ít nhất ${Math.round(WORKER_FIGURES.overtimeNightExtra * 100)}%. Làm thêm vào ban đêm còn được cộng thêm ${Math.round(WORKER_FIGURES.overtimeNightOtExtra * 100)}% theo Điều 98.`,
       "Nếu bị cắt tiền làm thêm để bù khoản khác, hỏi lại bằng văn bản và giữ phiếu lương.",
     ],
     documents: [
@@ -361,7 +367,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       "Bảng chấm công hoặc tin nhắn phân công làm thêm, nếu có.",
     ],
     deadlines: [
-      "Tiền làm thêm được trả cùng kỳ lương. Nếu chậm trả lương từ 15 ngày trở lên, xem thêm hướng dẫn về chậm lương.",
+      `Tiền làm thêm được trả cùng kỳ lương. Nếu chậm trả lương từ ${WORKER_FIGURES.latePayInterestFromDays} ngày trở lên, xem thêm hướng dẫn về chậm lương.`,
     ],
     mistakes: [
       "Nhận tiền làm thêm bằng đúng lương giờ bình thường.",
@@ -376,7 +382,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
     group: "Quyền lợi khi làm việc",
     title: "Công ty chậm trả lương",
     summary:
-      "Lương phải trả đúng kỳ. Nếu chậm từ 15 ngày trở lên, người lao động được đền bù ít nhất bằng tiền lãi theo mức luật định.",
+      `Lương phải trả đúng kỳ. Nếu chậm từ ${WORKER_FIGURES.latePayInterestFromDays} ngày trở lên, người lao động được đền bù ít nhất bằng tiền lãi theo mức luật định.`,
     appliesTo: [
       "Người lao động chưa được trả lương đúng thời hạn đã thỏa thuận.",
       "Người đang cân nhắc nghỉ việc vì công ty không trả đủ lương hoặc trả không đúng hạn.",
@@ -384,7 +390,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
     steps: [
       "Ghi lại ngày đáng lẽ được trả lương, số tiền còn thiếu và các lần đã hỏi công ty.",
       "Hỏi công ty bằng văn bản hoặc tin nhắn có lưu lại.",
-      "Nếu chậm từ 15 ngày trở lên, đề nghị khoản đền bù ít nhất bằng tiền lãi theo khoản 4 Điều 97.",
+      `Nếu chậm từ ${WORKER_FIGURES.latePayInterestFromDays} ngày trở lên, đề nghị khoản đền bù ít nhất bằng tiền lãi theo khoản 4 Điều 97.`,
       "Nếu không được trả đủ lương hoặc trả không đúng thời hạn, người lao động có quyền đơn phương chấm dứt hợp đồng mà không cần báo trước, trừ trường hợp bất khả kháng theo khoản 4 Điều 97.",
       "Nếu công ty vẫn không trả, mang hợp đồng, phiếu lương và tin nhắn đến cơ quan quản lý lao động hoặc hòa giải, khởi kiện theo hướng dẫn của cơ quan đó.",
     ],
@@ -393,8 +399,8 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       "Sao kê hoặc tin nhắn chứng minh đã đến kỳ trả lương.",
     ],
     deadlines: [
-      "Vì bất khả kháng, sau khi đã tìm mọi biện pháp, công ty không được chậm quá 30 ngày.",
-      "Chậm từ 15 ngày trở lên thì phải đền bù ít nhất bằng tiền lãi của số tiền trả chậm.",
+      `Vì bất khả kháng, sau khi đã tìm mọi biện pháp, công ty không được chậm quá ${WORKER_FIGURES.latePayForceMajeureDays} ngày.`,
+      `Chậm từ ${WORKER_FIGURES.latePayInterestFromDays} ngày trở lên thì phải đền bù ít nhất bằng tiền lãi của số tiền trả chậm.`,
     ],
     mistakes: [
       "Chỉ nhắc miệng, không giữ bằng chứng.",
@@ -447,9 +453,9 @@ export const WORKER_GUIDES: WorkerGuide[] = [
     ],
     steps: [
       "Xem hợp đồng thuộc loại nào: không xác định thời hạn, từ 12 đến 36 tháng, hay dưới 12 tháng.",
-      "Báo trước ít nhất 45 ngày, 30 ngày hoặc 3 ngày làm việc, tương ứng với ba loại hợp đồng trên.",
+      `Báo trước ít nhất ${WORKER_FIGURES.noticeIndefiniteDays} ngày, ${WORKER_FIGURES.noticeFixedDays} ngày hoặc ${WORKER_FIGURES.noticeShortWorkingDays} ngày làm việc, tương ứng với ba loại hợp đồng trên.`,
       "Gửi thông báo bằng cách có thể lưu lại.",
-      "Khi nghỉ, đề nghị thanh toán lương, ngày phép chưa nghỉ và các khoản còn lại. Thời hạn thanh toán thường là 14 ngày làm việc, một số trường hợp không quá 30 ngày.",
+      `Khi nghỉ, đề nghị thanh toán lương, ngày phép chưa nghỉ và các khoản còn lại. Thời hạn thanh toán thường là ${WORKER_FIGURES.endContractPayWorkingDays} ngày làm việc, một số trường hợp không quá ${WORKER_FIGURES.endContractPayMaxDays} ngày.`,
       "Xin xác nhận thời gian đóng bảo hiểm xã hội và bảo hiểm thất nghiệp.",
     ],
     documents: [
@@ -458,7 +464,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       "Phiếu lương các tháng gần nhất.",
     ],
     deadlines: [
-      "Báo trước ít nhất 45 ngày với hợp đồng không xác định thời hạn; ít nhất 30 ngày với hợp đồng từ 12 đến 36 tháng; ít nhất 3 ngày làm việc với hợp đồng dưới 12 tháng.",
+      `Báo trước ít nhất ${WORKER_FIGURES.noticeIndefiniteDays} ngày với hợp đồng không xác định thời hạn; ít nhất ${WORKER_FIGURES.noticeFixedDays} ngày với hợp đồng từ 12 đến 36 tháng; ít nhất ${WORKER_FIGURES.noticeShortWorkingDays} ngày làm việc với hợp đồng dưới 12 tháng.`,
       "Được nghỉ không cần báo trước trong các trường hợp khoản 2 Điều 35, trong đó có việc không được trả đủ lương hoặc trả lương không đúng thời hạn, trừ trường hợp bất khả kháng.",
     ],
     mistakes: [
@@ -479,7 +485,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
     group: "Khi nghỉ việc",
     title: "Bị sa thải hoặc bị ép nghỉ trái luật",
     summary:
-      "Nếu công ty đơn phương chấm dứt hợp đồng trái luật, người lao động có các quyền tại Điều 41, gồm được nhận lại làm việc và được trả thêm ít nhất 2 tháng lương.",
+      `Nếu công ty đơn phương chấm dứt hợp đồng trái luật, người lao động có các quyền tại Điều 41, gồm được nhận lại làm việc và được trả thêm ít nhất ${WORKER_FIGURES.wrongfulEndMinMonths} tháng lương.`,
     appliesTo: [
       "Người bị cho nghỉ mà không đúng căn cứ, trình tự luật định.",
       "Người bị ép ký đơn thôi việc và muốn giữ bằng chứng.",
@@ -488,7 +494,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       "Giữ quyết định cho nghỉ, tin nhắn, email và hợp đồng. Đừng ký giấy khi chưa đọc.",
       "Hỏi công ty bằng văn bản về lý do và căn cứ chấm dứt hợp đồng.",
       "Nếu cho rằng việc cho nghỉ là trái luật, liên hệ tổ chức đại diện người lao động, hòa giải viên lao động hoặc cơ quan quản lý lao động.",
-      "Theo Điều 41, nếu đơn phương chấm dứt trái luật, công ty phải nhận người lao động trở lại, trả lương và đóng bảo hiểm những ngày không được làm việc, và trả thêm ít nhất 2 tháng tiền lương theo hợp đồng.",
+      `Theo Điều 41, nếu đơn phương chấm dứt trái luật, công ty phải nhận người lao động trở lại, trả lương và đóng bảo hiểm những ngày không được làm việc, và trả thêm ít nhất ${WORKER_FIGURES.wrongfulEndMinMonths} tháng tiền lương theo hợp đồng.`,
     ],
     documents: [
       "Hợp đồng lao động và quyết định hoặc thông báo chấm dứt.",
@@ -546,13 +552,13 @@ export const WORKER_GUIDES: WorkerGuide[] = [
     group: "Giấy tờ và ngân hàng",
     title: "Đổi thẻ căn cước khi đến tuổi cấp đổi",
     summary:
-      "Thẻ căn cước phải cấp đổi khi đủ 14, 25, 40 và 60 tuổi. Nếu giấy tờ hết hiệu lực, ngân hàng phải tạm dừng giao dịch thanh toán và rút tiền cho đến khi khách cập nhật.",
+      `Thẻ căn cước phải cấp đổi khi đủ ${WORKER_FIGURES.idRenewAges.join(", ")} tuổi. Nếu giấy tờ hết hiệu lực, ngân hàng phải tạm dừng giao dịch thanh toán và rút tiền cho đến khi khách cập nhật.`,
     appliesTo: [
       "Công dân đã được cấp thẻ căn cước và sắp hoặc đã đến tuổi cấp đổi.",
       "Người có tài khoản ngân hàng và nhận được thông báo giấy tờ sắp hết hiệu lực.",
     ],
     steps: [
-      "Xem tuổi của mình có trùng mốc 14, 25, 40 hoặc 60 hay không. Thẻ cấp, cấp đổi hoặc cấp lại trong 2 năm trước tuổi cấp đổi thì có giá trị đến tuổi cấp đổi tiếp theo.",
+      `Xem tuổi của mình có trùng mốc ${WORKER_FIGURES.idRenewAges.join(", ")} hay không. Thẻ cấp, cấp đổi hoặc cấp lại trong ${WORKER_FIGURES.idRenewGraceYears} năm trước tuổi cấp đổi thì có giá trị đến tuổi cấp đổi tiếp theo.`,
       "Làm thủ tục cấp đổi tại cơ quan quản lý căn cước theo hướng dẫn chính thức.",
       "Sau khi có thẻ mới, cập nhật với ngân hàng trên ứng dụng chính thức hoặc tại quầy. Chỉ làm trên kênh chính thức.",
       "Không bấm đường dẫn lạ yêu cầu “cập nhật căn cước”, và không đưa mã xác thực cho người gọi đến.",
@@ -562,7 +568,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       "Giấy tờ ngân hàng yêu cầu khi cập nhật, theo hướng dẫn của chính ngân hàng đó.",
     ],
     deadlines: [
-      "Ngân hàng phải báo cho khách ít nhất 30 ngày trước ngày giấy tờ tùy thân hết hiệu lực.",
+      `Ngân hàng phải báo cho khách ít nhất ${WORKER_FIGURES.bankIdNoticeDays} ngày trước ngày giấy tờ tùy thân hết hiệu lực.`,
       "Khi giấy tờ hết hiệu lực, ngân hàng tạm dừng giao dịch thanh toán và rút tiền trên tài khoản thanh toán.",
     ],
     mistakes: [
@@ -599,7 +605,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       "Giấy tờ tùy thân theo yêu cầu của kênh tra cứu chính thức.",
     ],
     deadlines: [
-      "Khách hàng vay được khai thác miễn phí thông tin tín dụng của chính mình một lần trong một năm.",
+      `Khách hàng vay được khai thác miễn phí thông tin tín dụng của chính mình ${WORKER_FIGURES.cicFreeLookupsPerYear} lần trong một năm.`,
       `Thông tin tiêu cực chỉ được cung cấp tối đa ${WORKER_FIGURES.cicNegativeYears} năm kể từ ngày kết thúc thông tin tiêu cực đó, trừ trường hợp phục vụ cơ quan quản lý nhà nước.`,
     ],
     mistakes: [
@@ -635,7 +641,7 @@ export const WORKER_GUIDES: WorkerGuide[] = [
       "Ảnh hiện trạng phòng và biên bản bàn giao, nếu có.",
     ],
     deadlines: [
-      "Bên đơn phương chấm dứt hợp đồng thuê nhà ở phải báo trước ít nhất 30 ngày, trừ khi các bên có thỏa thuận khác.",
+      `Bên đơn phương chấm dứt hợp đồng thuê nhà ở phải báo trước ít nhất ${WORKER_FIGURES.housingNoticeDays} ngày, trừ khi các bên có thỏa thuận khác.`,
       "Không có một hạn chung buộc chủ nhà phải trả cọc trong bao nhiêu ngày nếu hợp đồng không ghi. Nên ghi hạn trong tin nhắn đòi tiền.",
     ],
     mistakes: [
